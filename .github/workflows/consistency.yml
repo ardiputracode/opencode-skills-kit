@@ -1,0 +1,25 @@
+name: Consistency
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Repository consistency
+        run: node scripts/check-consistency.mjs
+      - name: Design token contrast
+        run: node project-template/docs/ui/tools/contrast-check.mjs project-template/docs/ui/DESIGN-SPEC.md
+      - name: Contrast tool tests
+        run: node --test tests/contrast-check.test.mjs

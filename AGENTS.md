@@ -19,8 +19,10 @@ This repository is an **OpenCode skills kit**, not an application. It contains M
 - `templates/AGENTS.project.md`: always-on rules for user projects.
 - `project-template/docs/ui/`: UI docs copied into each project (`DESIGN-SPEC`, `RULES`, `QA`, `APP-MAP.template`, `tools/contrast-check.mjs`).
 - `scripts/check-consistency.mjs`: repository consistency checker.
+- `tests/`: tests for the shipped contrast tool.
+- `.github/workflows/`: CI checks (consistency, contrast, tests).
 - `extras/`: archive, not installed.
-- `README.md` (user documentation), `CHANGELOG.md`, `VERSION`.
+- `README.md` (user documentation), `CHANGELOG.md`, `VERSION`, `LICENSE`.
 
 ## Language
 
@@ -29,7 +31,7 @@ Everything in this repository is written in **English**. The only exception is e
 ## Change rules
 
 1. **The actual content is the source of truth.** Read the file you will change and the relevant README section before editing. Do not invent OpenCode behavior; if unsure, mark it unverified.
-2. **One fact, one place.** The skill list appears in `templates/AGENTS.project.md` (section 6), both `tasks/` files (workflow-skill list / `EXCLUDED_SKILLS`), `README.md`, and `scripts/check-consistency.mjs`. When you add, rename, or remove a skill, update all of them in the same change.
+2. **One fact, one place.** The skill list appears in `templates/AGENTS.project.md` (section 6), both `tasks/` files (workflow-skill list / `EXCLUDED_SKILLS`), and `README.md`; `scripts/check-consistency.mjs` verifies it dynamically. When you add, rename, or remove a skill, update those documents in the same change.
 3. **Skill rules.** `name` equals the directory name; kebab-case ID; `description` is 1–3 sentences and at most 1024 characters; minimal frontmatter. Do not add `metadata.opencode/autoinvoke` or `disable-model-invocation` (only `git-commit-push` uses them). Do not rename a skill ID unless the migration is deliberate and recorded. Keep skill bodies short; long detail belongs in `project-template/` or the README.
 4. **`tasks/`.** Edit as little as possible and keep CRLF. If a rule inside changes, bump the version in the file name, the title, and every cross-reference.
 5. **Template AGENTS.** Keep it in English (see the Language section). References to `tasks/` inside it must make clear that those files live in the kit repository, not in the user's project.
@@ -42,6 +44,7 @@ Everything in this repository is written in **English**. The only exception is e
 ## Before reporting done
 
 - [ ] `node scripts/check-consistency.mjs` passes (or the failures are explained).
+- [ ] `node --test tests/contrast-check.test.mjs` passes.
 - [ ] The skill list is identical everywhere (rule 2).
 - [ ] `CHANGELOG.md`, `VERSION`, and the README title agree.
 - [ ] No changes outside the request; changes to `tasks/` and `templates/` are named explicitly in the report.
@@ -53,5 +56,5 @@ From the repository root (PowerShell), after the checks pass and only when the u
 ```powershell
 $v = (Get-Content VERSION).Trim()
 New-Item -ItemType Directory -Force dist | Out-Null
-Compress-Archive -Force -DestinationPath "dist\opencode-skills-full-v$v.zip" -Path skills,tasks,templates,project-template,extras,README.md,CHANGELOG.md,VERSION
+Compress-Archive -Force -DestinationPath "dist\opencode-skills-full-v$v.zip" -Path skills,tasks,templates,project-template,extras,README.md,CHANGELOG.md,VERSION,LICENSE
 ```

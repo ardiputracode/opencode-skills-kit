@@ -1,33 +1,16 @@
-# OpenCode Skills — Full Set (v3.8)
+# OpenCode Skills — Full Set (v3.9)
+
+[![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
 A coordinated set of eight reusable skills for repository Q&A, feature planning and implementation, bug fixing, UI redesign, model handoff, token discipline, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
 
-## Repository layout and maintenance
+## Quick start
 
-This repository is the kit itself. Two different `AGENTS.md` files are involved:
+1. Install the skills globally (recommended) — see [Install](#install).
+2. Copy `templates/AGENTS.project.md` into your project as `AGENTS.md` — see [AGENTS.md](#agentsmd-recommended).
+3. Ask for work explicitly, for example: `Use the feature-workflow skill: add a Copy button to the result panel.`
 
-- `AGENTS.md` (repo root): rules for the AI that **maintains this repository** (consistency, versions, changelog). OpenCode reads it automatically when you open this repo.
-- `templates/AGENTS.project.md`: the **product**. Copy it into each project you work on, as that project's `AGENTS.md`.
-
-```text
-AGENTS.md                      maintenance rules for this repo
-README.md  CHANGELOG.md  VERSION
-skills/<id>/SKILL.md           the 8 workflow skills
-tasks/                         Create/Update prompts for codebase-guide
-templates/AGENTS.project.md    AGENTS.md to copy into projects
-project-template/docs/ui/      UI docs to copy into projects
-scripts/check-consistency.mjs  repo consistency check
-extras/                        archive, not installed
-```
-
-Before committing a change to the kit: `node scripts/check-consistency.mjs`. It checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, and that `VERSION`, the README title and `CHANGELOG.md` agree. Test skill changes in a throwaway project, not in this repo.
-
-## Changelog
-
-Full release notes are kept in [CHANGELOG.md](./CHANGELOG.md).
-
-- **v3.8** — New `ui-workflow` skill (small UI change, full redesign via `feature-planning`, `docs/ui/APP-MAP.md` creation), `project-template/docs/ui/` (`DESIGN-SPEC.md`, `RULES.md`, `QA.md`, `APP-MAP.template.md`, `tools/contrast-check.mjs`), `tasks/` with the Create/Update codebase-guide prompts (v5.5), small edits to `feature-workflow`, `bugfix-workflow`, and `feature-planning`, extended `templates/AGENTS.project.md`, and `scripts/check-consistency.mjs`.
-- Older versions (3.7 and earlier) are listed in CHANGELOG.md.
+Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 ## Included skills
 
@@ -46,7 +29,9 @@ Full release notes are kept in [CHANGELOG.md](./CHANGELOG.md).
 
 ## Install
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.8` directory.
+Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer.
+
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.9` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -72,6 +57,10 @@ Copy-Item -Recurse -Force ".\skills\*" $dest
 mkdir -p ~/.config/opencode/skills
 cp -R skills/* ~/.config/opencode/skills/
 ```
+
+### Using these skills with generated codebase skills
+
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_5.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eight workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.5 prompts also exclude these eight skills explicitly, so a project-level install is safe too. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ### UI docs (needed only for `ui-workflow`)
 
@@ -196,6 +185,8 @@ Rules of thumb:
 
 ### UI redesign, step by step (one session per phase)
 
+A standalone copy of this sequence is in `skills/ui-workflow/UI-REDESIGN-SESSIONS.md`.
+
 Local or small-context models lose the rules in a long session, so a redesign is split into short sessions. Persistent memory between sessions is the files, not the chat: `docs/ui/APP-MAP.md` (what the UI contains, status per screen), `docs/plans/ui-redesign.md` (tasks with checkboxes) and, if a session stopped mid-task, `.opencode/handoff.md`. Start every session in **Build** mode from the repository root.
 
 Optional before Session 1: create `codebase-guide` with the Create prompt (see "Keeping codebase-guide current"). Optional after the last session: run the Update prompt in its own session.
@@ -309,3 +300,29 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - Do not run destructive commands, deploy, modify production data, or change Git history unless the user explicitly authorizes the specific action.
 - If a skill does not appear, check the path, exact filename `SKILL.md`, folder name, frontmatter, and OpenCode skill permissions/configuration.
 - When maintaining this package, preserve the eight skill IDs unless a deliberate migration is intended.
+
+## Repository layout and maintenance
+
+This repository is the kit itself. Two different `AGENTS.md` files are involved:
+
+- `AGENTS.md` (repo root): rules for the AI that **maintains this repository** (consistency, versions, changelog). OpenCode reads it automatically when you open this repo.
+- `templates/AGENTS.project.md`: the **product**. Copy it into each project you work on, as that project's `AGENTS.md`.
+
+```text
+AGENTS.md                      maintenance rules for this repo
+README.md  CHANGELOG.md  VERSION  LICENSE
+skills/<id>/SKILL.md           the 8 workflow skills
+tasks/                         Create/Update prompts for codebase-guide
+templates/AGENTS.project.md    AGENTS.md to copy into projects
+project-template/docs/ui/      UI docs to copy into projects
+scripts/check-consistency.mjs  repo consistency check
+tests/                         contrast tool tests (repo only)
+.github/workflows/             CI checks (repo only)
+extras/                        archive, not installed
+```
+
+Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, and that `VERSION`, the README title and `CHANGELOG.md` agree. The second covers the shipped contrast tool. CI also runs the token contrast check against `DESIGN-SPEC.md`. Test skill changes in a throwaway project, not in this repo.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

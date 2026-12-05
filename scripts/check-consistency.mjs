@@ -71,10 +71,13 @@ if (!new RegExp(`^## ${version.replace(/\./g, '\\.')}\\b`, 'm').test(read('CHANG
 else pass(`CHANGELOG.md has entry for ${version}`);
 
 // 6. UI documents required in the project template.
-for (const f of ['RULES.md', 'DESIGN-SPEC.md', 'QA.md', 'APP-MAP.template.md', 'tools/contrast-check.mjs']) {
-  if (!existsSync(join(root, 'project-template/docs/ui', f))) fail(`project-template/docs/ui/${f} missing`);
+const uiFiles = ['RULES.md', 'DESIGN-SPEC.md', 'QA.md', 'APP-MAP.template.md', 'tools/contrast-check.mjs'];
+const missingUi = uiFiles.filter((f) => !existsSync(join(root, 'project-template/docs/ui', f)));
+if (missingUi.length) {
+  for (const f of missingUi) fail(`project-template/docs/ui/${f} missing`);
+} else {
+  pass('project-template/docs/ui files present');
 }
-pass('project-template/docs/ui files present');
 
 console.log(`\n${fails} fail, ${warns} warn`);
 process.exit(fails ? 1 : 0);

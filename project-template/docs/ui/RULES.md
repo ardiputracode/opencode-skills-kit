@@ -24,7 +24,7 @@
 ## Decision conflicts — which rule wins
 - Visual polish vs. critical defect: max **3 visual iterations per screen**. After that, log remaining cosmetic issues. But *critical* defects (broken feature, console error, horizontal overflow, unreadable text, contrast failure on core text) must be fixed — if they cannot be, final status is PARTIALLY COMPLETED, not silent stop.
 - Redesign freedom vs. preservation: preservation wins.
-- Ask vs. assume: see PROMPT.md.
+- Ask vs. assume: ask when a missing decision changes behavior, data, or scope; otherwise state the assumption and record it in APP-MAP §10.
 
 ## Definition of Done (measurable)
 - [ ] Build passes; existing tests no worse than baseline.

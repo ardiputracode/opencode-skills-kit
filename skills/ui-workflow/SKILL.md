@@ -31,7 +31,7 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 ## B. Redesign
 
-Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens group A, 6 screens group B, 7 regression + QA, 8 close-out. Put the per-screen checklist in APP-MAP §4 (status column) instead of making a task per screen. After approval, implement through `feature-workflow`, **one task per session**, and use `handoff` when switching sessions or models.
+Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens group A, 6 screens group B, 7 regression + QA, 8 close-out. Put the per-screen checklist in APP-MAP §4 (status column) instead of making a task per screen. After approval, implement through `feature-workflow`, **one task per session**, and use `handoff` when switching sessions or models. A standalone session-by-session guide is in `UI-REDESIGN-SESSIONS.md` (same folder).
 
 Phases:
 

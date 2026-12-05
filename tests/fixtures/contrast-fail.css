@@ -1,0 +1,20 @@
+/* Minimal token set for the failure test; pairs with missing tokens are reported as WARN and skipped. */
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #000000;
+  --text: #000000;
+  --text-2: #000000;
+  --text-muted: #000000;
+  --text-accent: #000000;
+}
+
+:root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --text: #000000;
+  --text-2: #000000;
+  --text-muted: #000000;
+  --text-accent: #000000;
+}
