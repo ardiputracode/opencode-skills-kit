@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.11
+- Fixed `ui-workflow` vs redesign session guide conflict: replaced "5 screens group A / 6 screens group B" with one screens task (per-screen checklist in APP-MAP §4, ticked only after every screen is Verified, one screen per session). README "step by step" now links to `UI-REDESIGN-SESSIONS.md` as the single source of truth instead of shipping an outdated inline copy.
+- `ui-ux-pro-max` added to `EXCLUDED_SKILLS` in the Update task so the Update prompt never audits, stamps, or edits it.
+- Moved `UI-REDESIGN-SESSIONS.md` from `skills/ui-workflow/` to `project-template/docs/ui/` so it ships with `docs/ui/` and is not mistaken for a skill; references in `ui-workflow` and README updated.
+- README: clarified that `scripts/` and `tests/` are repo only (not in the extracted ZIP).
+- `ui-workflow` "Other design skills": forbids `--persist`/`--tokens` from another design skill; new tokens only for roles without a token (e.g. chart series colors), added to both themes.
+- `templates/AGENTS.project.md` section 10: one line that `ui-ux-pro-max` is optional input only and `--persist`/`--tokens` must not create a second token source.
+
+## 3.10
+- **Other design skills are optional input, not authority.** `ui-workflow` has a new section: if a separate design skill such as `ui-ux-pro-max` is installed, it may suggest palettes, fonts, or layouts, but `DESIGN-SPEC.md` still wins. A suggestion must be translated into tokens for both themes and pass `contrast-check.mjs`. APP-MAP updates, QA tiers, `Verified` statuses, branch safety, and the report format still come from `ui-workflow`, and the agent never installs software for that skill (for example Python for its search script).
+- README: noted the same rule and the Python requirement under "UI change or redesign".
+
 ## 3.9
 - Completed the 3.8 entry with the details that were previously only in the README.
 - Fixed broken references: the 3.2 entry now points to the Git safety section in `README.md`; removed the nonexistent `PROMPT.md` reference from `project-template/docs/ui/RULES.md`; corrected `AGENTS.md` so it no longer claims the skill list is stored in `scripts/check-consistency.mjs`.

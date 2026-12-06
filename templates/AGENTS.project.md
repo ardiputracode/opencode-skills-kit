@@ -180,6 +180,7 @@ Applies to every UI, CSS, or layout change, including redesigns through the `ui-
 
 - Before **any UI/CSS/layout change**, read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md`. If `APP-MAP.md` does not exist yet (only `APP-MAP.template.md`), fill it from the actual code before changing the UI.
 - Use the existing design tokens (CSS variables). Do not hardcode colors and do not add a second theme mechanism.
+- A separate design skill such as `ui-ux-pro-max` is optional input only: `DESIGN-SPEC.md` wins, and `--persist`/`--tokens` must not create a second token source.
 - Follow the conventions in APP-MAP §8 for new screens/components.
 - Do not break any feature in APP-MAP §5. If you add, move, or remove a feature/screen, update APP-MAP in the same change.
 - A new runtime dependency needs justification (reason, function, why existing ones are not enough, risk) and approval per section 7. Dev dependencies for QA (Playwright, axe-core) are considered approved when the user asks for a redesign through `ui-workflow`.

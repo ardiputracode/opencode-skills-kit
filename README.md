@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.9)
+# OpenCode Skills — Full Set (v3.11)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -29,9 +29,9 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 ## Install
 
-Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer.
+Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.9` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.10` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -60,7 +60,7 @@ cp -R skills/* ~/.config/opencode/skills/
 
 ### Using these skills with generated codebase skills
 
-The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_5.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eight workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.5 prompts also exclude these eight skills explicitly, so a project-level install is safe too. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_5.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eight workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.5 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ### UI docs (needed only for `ui-workflow`)
 
@@ -162,6 +162,8 @@ The plan is approved. Use feature-workflow to implement task 1 only, following u
 
 Repeat per task in a new session. See the next section for the full sequence. Run the contrast check yourself at any time: `node docs/ui/tools/contrast-check.mjs <token css file>`.
 
+Optional: a separate design-intelligence skill, such as `ui-ux-pro-max`, can suggest palettes, fonts, and layout patterns. `DESIGN-SPEC.md` still wins — translate a suggestion into tokens for both themes and run the contrast check. That skill needs Python 3.x for its search script; if Python is missing, skip it.
+
 ### Keeping codebase-guide current (tasks/)
 
 Two prompts maintain the project knowledge skills in `<repo>/.opencode/skills/` (`codebase-guide` and, rarely, a few specialized ones). They are prompts, not skills, and you run them explicitly:
@@ -185,57 +187,7 @@ Rules of thumb:
 
 ### UI redesign, step by step (one session per phase)
 
-A standalone copy of this sequence is in `skills/ui-workflow/UI-REDESIGN-SESSIONS.md`.
-
-Local or small-context models lose the rules in a long session, so a redesign is split into short sessions. Persistent memory between sessions is the files, not the chat: `docs/ui/APP-MAP.md` (what the UI contains, status per screen), `docs/plans/ui-redesign.md` (tasks with checkboxes) and, if a session stopped mid-task, `.opencode/handoff.md`. Start every session in **Build** mode from the repository root.
-
-Optional before Session 1: create `codebase-guide` with the Create prompt (see "Keeping codebase-guide current"). Optional after the last session: run the Update prompt in its own session.
-
-**Session 1 — Inspect (APP-MAP, no UI code changes)**
-
-```text
-Use the ui-workflow skill, section C: create docs/ui/APP-MAP.md from the code. Do not change UI code.
-```
-
-Before continuing, check APP-MAP §5 (feature list) yourself. Missing features here mean missing regression tests later. Ask the agent to add anything it missed.
-
-**Session 2 — Plan**
-
-```text
-Use the ui-workflow skill, section B: redesign the whole app. Start with feature-planning and save the plan to docs/plans/ui-redesign.md. Do not implement anything yet.
-```
-
-Read the plan (max 8 tasks: baseline, tokens + themes, app shell + navigation, screens in groups, regression + QA, close-out). Request changes, or approve in the next session.
-
-**Sessions 3, 4, 5, ... — one plan task per session**
-
-```text
-The plan is approved. Use feature-workflow to implement task <N> only, following ui-workflow. Stop after its verification and report.
-```
-
-Typical order: baseline (task 1 or 2) → tokens, Light/Dark/System, anti-flash → app shell and navigation → screens, one group per session → regression. The agent ticks a task only after its verification passes. For a very large screen, give it its own session.
-
-**Last session — Regression and close-out**
-
-```text
-Use ui-workflow: finish the remaining plan tasks. Click-test every feature ID in docs/ui/APP-MAP.md section 5, run QA Tier 2 on the critical screens, update APP-MAP, then give the compact final report from docs/ui/QA.md.
-```
-
-**Starting a new session after a break**
-
-```text
-Read docs/plans/ui-redesign.md and docs/ui/APP-MAP.md. Continue with the next unchecked task using ui-workflow. Do not re-explore the whole project.
-```
-
-If the previous session stopped on a failure (Loop Guard), use instead: `Use the handoff skill in READ mode and continue from .opencode/handoff.md.`
-
-Tips:
-
-- **Checkpoint per task.** After you have reviewed a task, commit it yourself: `@git-commit-push Commit the current task changes. Do not push.` That gives you a rollback point per phase.
-- **Context.** If a session slows down or the agent forgets rules, run `/compact` or open a new session with the "after a break" prompt above.
-- **Model choice.** Inspection (session 1) and regression (last session) benefit most from a stronger model; the middle sessions are mostly mechanical and run fine on a local model.
-- **No browser or no vision.** The agent marks screens `Not Verified` instead of pretending. Open the screenshots in `.ui-review/screenshots/` yourself.
-- **Small project** (a single-page web app): you can merge tokens, shell and screens into one session and use QA Tier 1 only.
+The full one-session-per-phase sequence lives in `UI-REDESIGN-SESSIONS.md` (copied into your project with `project-template/docs/ui/`). Follow it exactly: one screens task with a per-screen checklist in APP-MAP §4, one screen per session, and tick the screens task only after every screen is Verified.
 
 ### Bug
 

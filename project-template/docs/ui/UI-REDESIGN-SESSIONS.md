@@ -63,8 +63,6 @@ Use ui-workflow: finish the remaining plan tasks. Tick the screens task only aft
 Read docs/plans/ui-redesign.md and docs/ui/APP-MAP.md. Continue with the next unchecked task using ui-workflow. Do not re-explore the whole project.
 ```
 
-If the next unchecked task is the screens task and it is partially done, use the per-screen prompt above and name the next screen instead.
-
 If the previous session stopped on a failure (Loop Guard), use instead: `Use the handoff skill in READ mode and continue from .opencode/handoff.md.`
 
 Tips:

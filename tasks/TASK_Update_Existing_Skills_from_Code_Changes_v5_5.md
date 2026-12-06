@@ -16,7 +16,7 @@ This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Co
 - `OUTPUT_LANGUAGE`: keep each existing skill's language; do not translate unchanged text. Keep paths, symbols, and commands as they are.
 - `TARGET_DIR`: `.opencode/skills/` (fixed).
 - `SCOPE`: all skills under `TARGET_DIR` except `EXCLUDED_SKILLS`, or a list of skill IDs to limit edits. Cross-skill impact is still checked.
-- `EXCLUDED_SKILLS`: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, and `ui-workflow`. These are generic workflow skills, not codebase knowledge. Never audit, stamp, or edit them, and never count them as `SAME PURPOSE` when judging a new skill.
+- `EXCLUDED_SKILLS`: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, `ui-workflow`, and `ui-ux-pro-max`. These are generic workflow skills and separately installed design skills, not codebase knowledge. Never audit, stamp, or edit them, and never count them as `SAME PURPOSE` when judging a new skill.
 - `BASELINE_OVERRIDE`: optional commit or tag. It must resolve to a valid commit and must really represent the state the skills were last audited against.
 - `CHANGE_CONTEXT`: optional developer summary of what changed. A lead only, never evidence.
 - `AUDIT_MODE`: `auto` (default), `incremental`, or `full`. See Phase 1.

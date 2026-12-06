@@ -22,6 +22,15 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 5. Never claim a screen is verified unless it was actually run and, for visuals, the screenshot was actually viewed. Otherwise write `Not Verified` and say why.
 6. Update `docs/ui/APP-MAP.md` in the same change (screens, features, token location, one line in §11).
 
+## Other design skills
+
+A separate design skill (for example `ui-ux-pro-max`) may be installed. Treat it as optional input, not authority:
+
+- `DESIGN-SPEC.md` wins. Ideas for palettes, fonts, or layouts are not tokens: if no token fits, add tokens to both themes and run `contrast-check.mjs`.
+- Never pass `--persist` or `--tokens` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), and add them to both themes.
+- This skill's process still applies: APP-MAP updates, QA tiers, `Verified` statuses, branch safety, and the report format.
+- Never install software for it. If it needs a missing runtime (for example Python for a search script), say so and continue without it.
+
 ## A. Small change
 
 1. Restate the change in 3 lines or fewer. Find the existing component, shared styles, and tokens (`rg` first).
@@ -31,7 +40,7 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 ## B. Redesign
 
-Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens group A, 6 screens group B, 7 regression + QA, 8 close-out. Put the per-screen checklist in APP-MAP §4 (status column) instead of making a task per screen. After approval, implement through `feature-workflow`, **one task per session**, and use `handoff` when switching sessions or models. A standalone session-by-session guide is in `UI-REDESIGN-SESSIONS.md` (same folder).
+Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens (one task; per-screen checklist lives in APP-MAP §4 status column), 6 regression + QA, 7 close-out. After approval, implement through `feature-workflow`, **one task per session**; the screens task stays unticked until every screen in APP-MAP §4 is Verified, and each screen gets its own session. Use `handoff` when switching sessions or models. A standalone session-by-session guide is in `UI-REDESIGN-SESSIONS.md`.
 
 Phases:
 
