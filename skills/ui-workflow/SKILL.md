@@ -40,7 +40,7 @@ A separate design skill (for example `ui-ux-pro-max`) may be installed. Treat it
 
 ## B. Redesign
 
-Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens (one task; per-screen checklist lives in APP-MAP §4 status column), 6 regression + QA, 7 close-out. After approval, implement through `feature-workflow`, **one task per session**; the screens task stays unticked until every screen in APP-MAP §4 is Verified, and each screen gets its own session. Use `handoff` when switching sessions or models. A standalone session-by-session guide is in `project-template/docs/ui/UI-REDESIGN-SESSIONS.md`.
+Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens (one task; per-screen checklist lives in APP-MAP §4 status column), 6 regression + QA, 7 close-out. After approval, implement through `feature-workflow`, **one task per session**; the screens task stays unticked until every screen in APP-MAP §4 is Verified, and each screen gets its own session. Use `handoff` when switching sessions or models. A standalone session-by-session guide is in `docs/ui/UI-REDESIGN-SESSIONS.md` (shipped from `project-template/docs/ui/` in this kit).
 
 Phases:
 

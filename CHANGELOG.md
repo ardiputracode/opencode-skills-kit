@@ -1,7 +1,13 @@
 # Changelog
 
+## 3.13
+- `skills/ui-workflow/SKILL.md`: references `docs/ui/UI-REDESIGN-SESSIONS.md` (path in user projects) instead of `project-template/docs/ui/UI-REDESIGN-SESSIONS.md`, with a note that it ships from `project-template/docs/ui/` in this kit.
+- README: keeps the kit-internal `project-template/docs/ui/UI-REDESIGN-SESSIONS.md` path.
+- Added `project-template/docs/ui/README.md` as an index of `docs/ui/` contents, including `UI-REDESIGN-SESSIONS.md` and `tools/contrast-check.mjs`.
+- CHANGELOG 3.12 entry translated to English.
+
 ## 3.12
-- `skills/ui-workflow/SKILL.md` dan `README.md`: referensi `UI-REDESIGN-SESSIONS.md` ditulis dengan path lengkap `project-template/docs/ui/UI-REDESIGN-SESSIONS.md` agar tidak ambigu.
+- `skills/ui-workflow/SKILL.md` now references `docs/ui/UI-REDESIGN-SESSIONS.md` (shipped from `project-template/docs/ui/` in this kit) instead of a kit-internal `project-template/` path, so it works in user projects. README keeps the kit-internal path.
 
 ## 3.11
 - Fixed `ui-workflow` vs redesign session guide conflict: replaced "5 screens group A / 6 screens group B" with one screens task (per-screen checklist in APP-MAP §4, ticked only after every screen is Verified, one screen per session). README "step by step" now links to `UI-REDESIGN-SESSIONS.md` as the single source of truth instead of shipping an outdated inline copy.
