@@ -187,7 +187,7 @@ Rules of thumb:
 
 ### UI redesign, step by step (one session per phase)
 
-The full one-session-per-phase sequence lives in `UI-REDESIGN-SESSIONS.md` (copied into your project with `project-template/docs/ui/`). Follow it exactly: one screens task with a per-screen checklist in APP-MAP §4, one screen per session, and tick the screens task only after every screen is Verified.
+The full one-session-per-phase sequence lives in `project-template/docs/ui/UI-REDESIGN-SESSIONS.md` (copied into your project with `project-template/docs/ui/`). Follow it exactly: one screens task with a per-screen checklist in APP-MAP §4, one screen per session, and tick the screens task only after every screen is Verified.
 
 ### Bug
 
