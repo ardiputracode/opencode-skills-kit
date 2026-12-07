@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.11)
+# OpenCode Skills — Full Set (v3.12)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -31,7 +31,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.11` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.12` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 

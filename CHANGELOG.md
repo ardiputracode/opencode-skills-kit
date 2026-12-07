@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.12
+- `skills/ui-workflow/SKILL.md` dan `README.md`: referensi `UI-REDESIGN-SESSIONS.md` ditulis dengan path lengkap `project-template/docs/ui/UI-REDESIGN-SESSIONS.md` agar tidak ambigu.
+
 ## 3.11
 - Fixed `ui-workflow` vs redesign session guide conflict: replaced "5 screens group A / 6 screens group B" with one screens task (per-screen checklist in APP-MAP §4, ticked only after every screen is Verified, one screen per session). README "step by step" now links to `UI-REDESIGN-SESSIONS.md` as the single source of truth instead of shipping an outdated inline copy.
 - `ui-ux-pro-max` added to `EXCLUDED_SKILLS` in the Update task so the Update prompt never audits, stamps, or edits it.
