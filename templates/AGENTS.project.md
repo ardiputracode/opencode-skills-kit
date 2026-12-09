@@ -5,12 +5,13 @@ These instructions apply to coding agents that create, modify, or refactor code 
 ## 1. Language Conventions
 
 1. **Function, variable, class, module, and parameter names:** use clear, descriptive English.
-2. **Comments inside source code:** MUST be written in short, clear, natural Indonesian.
-3. **File, class, and function documentation in source code:** write in Indonesian; keep identifiers and technical terms in English.
+2. **Comments inside source code:** MUST be written in short, clear, natural English.
+3. **File, class, and function documentation in source code:** write in English; keep identifiers and technical terms in English.
 4. **Error messages and logs:** use English consistently.
 5. **All user-visible application text:** MUST be English (including buttons, labels, menus, placeholders, tooltips, dialogs, notifications, validation messages, status text, onboarding, installer, and help text).
+6. **All other written output:** plans (`docs/plans/`), handoff notes, changelog entries, commit messages (subject and body), and project documents MUST be written in English, unless the user explicitly asks for Indonesian in that request.
 
-> The code examples in sections 2 and 3 contain Indonesian comments on purpose: they show the required comment language.
+> The code examples in sections 2 and 3 contain English comments on purpose: they show the required comment language.
 
 ### User-facing text exceptions
 
@@ -30,7 +31,7 @@ The header must answer:
 
 Requirements:
 
-- Write it **in Indonesian**, using the valid comment format for the file's programming language.
+- Write it **in English**, using the valid comment format for the file's programming language.
 - Keep it concise (usually **2–6 lines of explanation**); add detail only when needed.
 - Place it as close to the start of the file as possible, **after** a shebang, encoding declaration, copyright/license header, or any special directive that must come first (for example `#Requires`). Do not break the syntax or the mandatory ordering of that language.
 - Describe the **actual behavior of the code**, not plans or claims that are not implemented.
@@ -42,9 +43,9 @@ Requirements:
 
 ```javascript
 /**
- * Tujuan: Mengelola sinkronisasi file dari direktori sumber ke tujuan.
- * Tanggung jawab: Memvalidasi path, menentukan perubahan, dan memverifikasi hasil salin.
- * Efek samping: Membuat atau memperbarui file di direktori tujuan.
+ * Purpose: Managing file synchronization from the source directory to the destination.
+ * Responsibility: Validating paths, determining changes, and verifying copy results.
+ * Side effects: Creating or updating files in the destination directory.
  */
 ```
 
@@ -52,9 +53,9 @@ Requirements:
 
 ```powershell
 <#
-Tujuan: Menjalankan proses sinkronisasi direktori berdasarkan konfigurasi pengguna.
-Tanggung jawab: Memvalidasi path, memulai penyalinan, dan mencatat hasil verifikasi.
-Efek samping: Mengubah konten direktori tujuan dan menghasilkan file log.
+Purpose: Running the directory synchronization process based on user configuration.
+Responsibility: Validating paths, starting the copy, and recording verification results.
+Side effects: Changing the contents of the destination directory and generating a log file.
 #>
 ```
 
@@ -65,7 +66,7 @@ Efek samping: Mengubah konten direktori tujuan dan menghasilkan file log.
 - You MUST document **new or changed** functions/methods that have nontrivial logic, take important parameters, are used by other modules, or have side effects.
 - Explain the **purpose/use**, important parameters, the return value (if any), and relevant side effects or error behavior.
 - Use the idiomatic documentation format of the language, for example JSDoc, Python docstrings, PowerShell comment-based help, or XML documentation.
-- Explanation language: **Indonesian**. Identifiers (`sourcePath`, `destinationPath`, `Promise`, `SHA-256`, and so on) stay **English**.
+- Explanation language: **English**. Identifiers (`sourcePath`, `destinationPath`, `Promise`, `SHA-256`, and so on) stay **English**.
 - Very simple functions (for example a one-line getter) do not need long comments when the name makes the intent clear.
 
 ### Comments inside code
@@ -79,21 +80,21 @@ Efek samping: Mengubah konten direktori tujuan dan menghasilkan file log.
 
 ```javascript
 /**
- * Menyalin file yang berubah dan memverifikasi integritas hasilnya.
- * @param {string} sourcePath - Path direktori sumber.
- * @param {string} destinationPath - Path direktori tujuan.
- * @returns {Promise<void>} Selesai setelah verifikasi berhasil.
- * @throws {Error} Jika penyalinan atau verifikasi gagal.
+ * Copying changed files and verifying the integrity of the results.
+ * @param {string} sourcePath - Source directory path.
+ * @param {string} destinationPath - Destination directory path.
+ * @returns {Promise<void>} Resolves after verification succeeds.
+ * @throws {Error} If copying or verification fails.
  */
 async function syncChangedFiles(sourcePath, destinationPath) {
-  // Validasi path sebelum operasi tulis untuk mencegah tujuan yang tidak aman.
+  // Validate paths before the write operation to prevent an unsafe destination.
   validatePaths(sourcePath, destinationPath);
 
-  // Hindari penyalinan ulang jika konten file sudah identik.
+  // Avoid re-copying if the file contents are already identical.
   const changes = await findChangedFiles(sourcePath, destinationPath);
   await copyFiles(changes);
 
-  // Pastikan file di tujuan cocok dengan sumber setelah proses salin.
+  // Make sure the file at the destination matches the source after the copy process.
   await verifyHashes(changes);
 }
 ```
@@ -116,8 +117,8 @@ async function syncChangedFiles(sourcePath, destinationPath) {
 Before reporting the work as done, check the source files you **created or changed**:
 
 - [ ] There is an **explanatory header at the top** of every file that can hold comments; the header describes the actual purpose and responsibility.
-- [ ] Relevant functions/methods have **Indonesian** documentation with parameters, output, and side effects as needed.
-- [ ] Nontrivial logic blocks have **Indonesian** explanatory comments, without excessive commenting.
+- [ ] Relevant functions/methods have **English** documentation with parameters, output, and side effects as needed.
+- [ ] Nontrivial logic blocks have **English** explanatory comments, without excessive commenting.
 - [ ] Identifier names, error messages, logs, and user-visible application text use **English** according to the rules.
 - [ ] The structure is modular and maintainable without overengineering.
 - [ ] Outdated or incorrect old comments were fixed or removed.
@@ -172,7 +173,7 @@ The full version is in the `token-discipline` skill.
 - Do only the Git actions the user requested: "commit" is not permission to push, and "update the changelog" is not permission to commit. Edit the changelog only when asked or required by project policy.
 - Do not run `git add .` or `git add -A`. Do not force-push, amend, rebase, or reset unless explicitly asked.
 - Do not stage `.opencode/handoff.md`.
-- Write commit messages in English with a subject and a body (a change summary plus `Added:`, `Fixed:`, `Improved:` bullets taken from the staged diff), unless the change is trivial.
+- Write commit messages in English with a subject and a body (a change summary plus `Added:`, `Fixed:`, `Improved:` bullets taken from the staged diff), unless the change is trivial or the user explicitly asks for Indonesian.
 
 ## 10. UI Work Rules
 

@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.13)
+# OpenCode Skills — Full Set (v3.14)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -31,7 +31,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.13` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.14` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -247,7 +247,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 
 ## Notes
 
-- Changelog entries follow the language and format already used by the repository. Commit messages are in English.
+- Changelog entries follow the format already used by the repository and are written in English; commit messages (subject and body) are in English too. Indonesian is used only when the user explicitly asks for it.
 - Do not put secrets, access tokens, credentials, or `.env` contents in plans, reports, logs, or handoff notes.
 - Do not run destructive commands, deploy, modify production data, or change Git history unless the user explicitly authorizes the specific action.
 - If a skill does not appear, check the path, exact filename `SKILL.md`, folder name, frontmatter, and OpenCode skill permissions/configuration.

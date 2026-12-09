@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.14
+- `templates/AGENTS.project.md`: code comments, file headers, and function documentation are now written in English instead of Indonesian (sections 1, 2, 3, and 5, including the examples). The rules themselves are unchanged, only the language.
+- `AGENTS.md` (repository root): removed the Indonesian-text exception, since the template examples are now in English too.
+- English-by-default rule for all written output: `templates/AGENTS.project.md` sections 1 and 9, `skills/feature-planning/SKILL.md`, `skills/git-commit-push/SKILL.md` (changelog entries and commit messages), `skills/handoff/SKILL.md`, root `AGENTS.md`, and `README.md` now state that plans, handoff notes, changelog entries, commit messages, and project documents are written in English unless the user explicitly asks for Indonesian.
+
 ## 3.13
 - `skills/ui-workflow/SKILL.md`: references `docs/ui/UI-REDESIGN-SESSIONS.md` (path in user projects) instead of `project-template/docs/ui/UI-REDESIGN-SESSIONS.md`, with a note that it ships from `project-template/docs/ui/` in this kit.
 - README: keeps the kit-internal `project-template/docs/ui/UI-REDESIGN-SESSIONS.md` path.

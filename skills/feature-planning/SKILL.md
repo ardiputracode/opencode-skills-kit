@@ -30,7 +30,7 @@ For a UI redesign, `ui-workflow` section B gives the task template and saves the
 4. **Describe the design.** Cover only applicable items: data model/schema and migration or compatibility impact; public interfaces and API signatures; UI flow and empty/loading/error states; validation, authorization, error handling, performance, and security.
 5. **Create ordered tasks.** Use at most 8 tasks. Each task must identify the files or components likely to change and a concrete verification method. Discover test/build commands from the repository; do not invent them.
 6. **Record risks and open questions.** List up to 5 material risks or unresolved decisions. Do not pad the list with generic concerns.
-7. **Save the plan.** Use the repository's existing plan/spec directory if one exists; otherwise use `docs/plans/<feature-name>.md`. Keep the plan to about 60 lines or fewer. Do not overwrite an unrelated existing plan; inspect a matching plan and update it only when the user is continuing that same feature.
+7. **Save the plan.** Use the repository's existing plan/spec directory if one exists; otherwise use `docs/plans/<feature-name>.md`. Keep the plan to about 60 lines or fewer. Do not overwrite an unrelated existing plan; inspect a matching plan and update it only when the user is continuing that same feature. Write the plan in English unless the user explicitly asks for Indonesian.
 8. **Mark it as draft.** Set `Status: draft` until the user approves. Do not treat silence or a request to “show the plan” as approval.
 9. **Stop and wait.** Report the plan path, summarize the goal/design/tasks/risks briefly, and ask the user to approve or request changes. Do not start implementation in this skill.
 

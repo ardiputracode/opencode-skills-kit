@@ -26,7 +26,7 @@ This repository is an **OpenCode skills kit**, not an application. It contains M
 
 ## Language
 
-Everything in this repository is written in **English**. The only exception is example text that has to be Indonesian to illustrate a rule, for example the Indonesian code-comment examples in `templates/AGENTS.project.md` sections 2–3 (they show the comment language that user projects require). Do not translate those examples, and do not add other Indonesian text.
+Everything in this repository is written in **English**, unless the user explicitly asks for Indonesian in that request. Do not add Indonesian text otherwise.
 
 ## Change rules
 
@@ -38,7 +38,7 @@ Everything in this repository is written in **English**. The only exception is e
 6. **Documentation.** Every behavior change needs a `CHANGELOG.md` entry and a `README.md` update when usage changes. Bump `VERSION` (patch: wording; minor: new skill or feature; major: rename or remove a skill) and keep the README title `(vX.Y)` in sync.
 7. **`.mjs` scripts.** English header comment (purpose, responsibility, side effects), English identifiers and messages, no dependencies.
 8. **Windows/PowerShell.** Write multi-line files with the edit/write tools, not heredocs or redirects. Keep the existing encoding and line endings. Run commands one at a time and check each result.
-9. **Git.** Only the actions the user requested. No automatic commit or push, no `git add .`. Commit messages in English: subject plus body.
+9. **Git.** Only the actions the user requested. No automatic commit or push, no `git add .`. Commit messages in English (subject plus body), unless the user explicitly asks for Indonesian.
 10. **Be honest about verification.** The skills are untested in real OpenCode unless the user reports test results. Do not write "tested" without evidence. Test in a throwaway project, not by running the skills in this repository.
 
 ## Before reporting done

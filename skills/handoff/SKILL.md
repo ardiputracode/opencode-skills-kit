@@ -20,7 +20,7 @@ Use WRITE when the user asks for a handoff/model switch, or when a `token-discip
 3. Inspect only the relevant diff or error details needed to describe the current state. Do not paste large logs or code.
 4. Create or update `.opencode/handoff.md` (about 50 lines or fewer). Create the `.opencode` directory if it does not exist. Preserve useful prior history when updating an existing note; do not erase failed attempts.
 5. Redact secrets and credential-bearing values from errors, paths, URLs, logs, and examples. Never include `.env` contents, tokens, private keys, or passwords.
-6. Use this template, omitting sections that genuinely do not apply:
+6. Use this template, omitting sections that genuinely do not apply. Write the note in English unless the user explicitly asks for Indonesian:
 
 ```markdown
 # Handoff
