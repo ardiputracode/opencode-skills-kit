@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.15
+- `tasks/` prompts bumped from v5.5 to v5.6 (both files renamed; README and template references updated): the creation prompt (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md`) now always stops at a new mandatory Phase 3.5 approval gate — it presents the proposed skill inventory (candidate matrix, CREATE/SKIP decisions, exact files) and writes nothing until the user explicitly approves it (or an approved subset). The approval step is recorded in the final report, Phase 4 requires it, and the update prompt must not start while a creation approval is pending. Creation output language is now English unless the user explicitly asks for Indonesian.
+- `README.md`: the *Keeping codebase-guide current* section now documents how to run the creation prompt step by step, including the Phase 3.5 approval gate, what gets created, and the new-session step afterwards.
+
 ## 3.14
 - `templates/AGENTS.project.md`: code comments, file headers, and function documentation are now written in English instead of Indonesian (sections 1, 2, 3, and 5, including the examples). The rules themselves are unchanged, only the language.
 - `AGENTS.md` (repository root): removed the Indonesian-text exception, since the template examples are now in English too.

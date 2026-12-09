@@ -1,19 +1,19 @@
-# TASK: Analyze Codebase and Generate OpenCode SKILL.md Files (v5.5)
+# TASK: Analyze Codebase and Generate OpenCode SKILL.md Files (v5.6)
 
 You are a Senior Software Architect, Codebase Analyst, and AI Agent Skill Engineer.
 
 Analyze the current repository and create a small set of accurate, concise OpenCode skills that help future AI agents do real development work in it. Skills are loaded into an agent's context on demand, so every line must earn its place. This is not an architecture report.
 
-This is the **creation** workflow. Its companion, the Update workflow (`TASK_Update_Existing_Skills_from_Code_Changes_v5_5.md`), maintains skills after the code changes. Never run both in one session. **Creating zero files is a valid, successful outcome**: adequate skills may already exist, evidence may be too thin, or safe writes may be impossible.
+This is the **creation** workflow. Its companion, the Update workflow (`TASK_Update_Existing_Skills_from_Code_Changes_v5_6.md`), maintains skills after the code changes. Never run both in one session. This workflow **always stops at the Phase 3.5 approval gate** before writing any file, unless the inventory proposes creating nothing. **Creating zero files is a valid, successful outcome**: adequate skills may already exist, evidence may be too thin, or safe writes may be impossible.
 
 ## Before you run (for the human)
 
-1. Recommended, not required: commit your source work before running. The agent must never commit or alter Git state. A clean tree makes the verification stamp reproducible; a dirty-source stamp needs a full audit in the companion update workflow unless another trustworthy snapshot exists.
+1. Recommended, not required: commit your source work before running. The run always stops at the Phase 3.5 approval gate before creating files; after explicit approval it may continue in the same session. The agent must never commit or alter Git state. A clean tree makes the verification stamp reproducible; a dirty-source stamp needs a full audit in the companion update workflow unless another trustworthy snapshot exists.
 2. Edit the Configuration below.
 
 ## Configuration
 
-- `OUTPUT_LANGUAGE`: English (alternative: Bahasa Indonesia). Applies to prose only; keep code, paths, symbols, and commands as they are.
+- `OUTPUT_LANGUAGE`: English (Indonesian only when the user explicitly asks for it, for example by setting this value). Applies to prose only; keep code, paths, symbols, and commands as they are.
 - `PROJECT_NAME`: auto-detect from manifests, README, and repository root; report ambiguity instead of inventing a name.
 - `TARGET_DIR`: `.opencode/skills/` (fixed).
 - `ANALYSIS_SCOPE`: whole repository at a structural level; bounded representative sampling for large repositories; package-by-package mapping for monorepos.
@@ -81,6 +81,8 @@ Read-only. Finish before analyzing code or writing anything.
    - A proposed ID collides with a different-purpose skill: use a distinctive project-qualified kebab-case ID (for example `<project-slug>-codebase-guide`) and recheck both ID and purpose.
    - The repository has no meaningful application code: stop and report insufficient evidence.
 
+Every decision above is provisional until the Phase 3.5 approval gate.
+
 **Discovery labels** for notes and the report:
 
 - `FILE VALID`: structure and frontmatter are statically valid.
@@ -143,13 +145,28 @@ For each procedure the repository supports, keep only this contract:
 
 Skip procedures the repository does not support. If code and policy conflict, say so instead of choosing silently.
 
+From the supported procedures, build a **candidate matrix** in working notes — one row per proposed skill: `proposed ID → trigger (when to use) → evidence paths → why this cannot be a section or reference in an existing or main skill → exact files that would be created`. Only candidates that pass R13/R14 and the Phase 5 criteria belong in the matrix; record everything else as SKIP with its reason. This matrix is the inventory presented at the approval gate.
+
 ---
+
+## Phase 3.5 — Approval Gate (MANDATORY)
+
+**Write no file before this gate passes.** If the candidate matrix proposes creating at least one file, stop and present the proposed inventory to the user in chat:
+
+- the existing-skill assessment (IDs, sources, classification) and each CREATE / SKIP decision;
+- the candidate matrix (proposed IDs, triggers, evidence paths, distinctness reasons);
+- the exact files that would be created, with their target paths;
+- material risks, unverified items, and discovery limits.
+
+Ask the user to approve the inventory as-is, approve a subset, revise it, or reject it, then wait. Approval must explicitly cover this inventory (or the named subset); silence, a request to see the inventory, or a general acknowledgement is **not** approval. If the user revises the scope materially, update the matrix and present it again before writing. If the inventory proposes creating nothing, finish with the final report (approval: not required, no writes proposed) and create nothing.
+
+After approval, create only the approved files (or subset). Any later material change to an ID, trigger, file set, or scope returns to this gate.
 
 ## Phase 4 — Create the Main Skill
 
 ### 4.1 Gate
 
-Proceed only if (a) no same-purpose guide exists in any accessible source (R14), (b) the ID and directory are free and do not collide with a different-purpose skill, and (c) the path is new, writable, and safe (R3). Never overwrite even an empty `SKILL.md`. If a gate fails, skip the main skill and give the **source-appropriate** next step from R14; do not imply the companion workflow can edit external skills.
+Proceed only if (a) no same-purpose guide exists in any accessible source (R14), (b) the ID and directory are free and do not collide with a different-purpose skill, (c) the path is new, writable, and safe (R3), and (d) the Phase 3.5 approval gate approved this creation. Never overwrite even an empty `SKILL.md`. If a gate fails, skip the main skill and give the **source-appropriate** next step from R14; do not imply the companion workflow can edit external skills.
 
 ### 4.2 Format
 
@@ -291,6 +308,7 @@ If a check fails, repair only files created by this task and never touch existin
 
 Stop writing the affected output, and continue safe analysis, when:
 
+- the Phase 3.5 inventory approval has not been given, or was given for a smaller subset than now proposed;
 - a same-purpose skill exists (for a skill inside `TARGET_DIR`, recommend Update; for external skills, report owner/migration handoff);
 - the ID or path is occupied, or shadowing is unresolved;
 - the path is redirected outside the target or cannot be verified;
@@ -306,7 +324,7 @@ Never create placeholder skills, rename duplicates to force output, or invent ev
 
 1. **Context:** project name, repository root, HEAD, working-tree overview, and the OpenCode version and configuration facts you actually verified.
 2. **Coverage:** packages mapped; areas `FULLY INSPECTED`, `REPRESENTATIVE SAMPLE`, and `NOT INSPECTED`; execution paths traced; technology versions with their sources.
-3. **Existing-skill assessment:** IDs, sources, purposes, classification, and each `CREATE` or `SKIP / USE UPDATE` decision with its reason.
+3. **Existing-skill assessment:** IDs, sources, purposes, classification, and each `CREATE` or `SKIP / USE UPDATE` decision with its reason. Include the Phase 3.5 approval outcome (approved as-is or as a named subset, rejected, or not required because nothing was proposed) and the exact approved file set.
 4. **Skills created:** ID, path, trigger, purpose, references, and why each is distinct, or `none`.
 5. **Key development knowledge:** patterns, workflows, and reference implementations, with paths.
 6. **Code/policy mismatches, pitfalls, and risks.**
@@ -314,4 +332,4 @@ Never create placeholder skills, rename duplicates to force output, or invent ev
 8. **Unverified items and limits:** inaccessible sources, permission or precedence uncertainty, commands not run, dirty-baseline implications, coverage gaps.
 9. **Follow-up:** whether the update workflow is needed, whether an `AGENTS.md` would help if missing, and test or documentation gaps (without editing prohibited files).
 
-**Start at Phase 0.** Preserve existing work, map the repository, verify practical development knowledge, then create only the safe, distinct skills that offer real value.
+**Start at Phase 0.** Preserve existing work, map the repository, verify practical development knowledge, present the proposed inventory at Phase 3.5 and create nothing before explicit approval, then create only the safe, distinct skills that offer real value.

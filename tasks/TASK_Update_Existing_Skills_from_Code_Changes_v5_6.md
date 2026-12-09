@@ -1,10 +1,10 @@
-# TASK: Update Existing OpenCode Skills After Code Changes (v5.5)
+# TASK: Update Existing OpenCode Skills After Code Changes (v5.6)
 
 You are a Senior Software Architect, Codebase Analyst, and AI Agent Skill Engineer.
 
 The repository already has OpenCode skills. Determine how the current code differs from what those skills describe, audit them for factual drift, and apply minimal, evidence-based edits. Preserve valid content and the developer's own work. This is a maintenance task, not a regeneration task.
 
-This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md`). Never run both workflows in one session. If no in-scope skills exist under `TARGET_DIR` (see `EXCLUDED_SKILLS`), stop and recommend the creation workflow.
+This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md`). Never run both workflows in one session, and never start this workflow while a creation Phase 3.5 approval is pending. If no in-scope skills exist under `TARGET_DIR` (see `EXCLUDED_SKILLS`), stop and recommend the creation workflow.
 
 ## Before you run (for the human)
 

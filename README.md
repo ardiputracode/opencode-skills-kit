@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.14)
+# OpenCode Skills — Full Set (v3.15)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -31,7 +31,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.14` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.15` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -60,7 +60,7 @@ cp -R skills/* ~/.config/opencode/skills/
 
 ### Using these skills with generated codebase skills
 
-The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_5.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eight workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.5 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_6.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eight workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.6 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ### UI docs (needed only for `ui-workflow`)
 
@@ -168,14 +168,23 @@ Optional: a separate design-intelligence skill, such as `ui-ux-pro-max`, can sug
 
 Two prompts maintain the project knowledge skills in `<repo>/.opencode/skills/` (`codebase-guide` and, rarely, a few specialized ones). They are prompts, not skills, and you run them explicitly:
 
-- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md`
-- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_5.md`
+- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md`
+- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_6.md`
 
 ```text
-Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_5.md and execute it. Start at Phase 0.
+Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md and execute it. Start at Phase 0.
 ```
 
 (Use `@` with the file path, or paste the file's content. Edit `OUTPUT_LANGUAGE` at the top first if you want Bahasa Indonesia prose.)
+
+#### Creating a codebase guide, step by step
+
+1. Open the **target project repository** in OpenCode, in a dedicated session (one prompt per session; never combine with `ui-workflow` or the Update prompt). Commit your source first if you can, so the verification stamp is reproducible.
+2. Send the prompt above, adjusting the `@...` path to where this kit is checked out (or paste the file's content). The task file is a prompt, not a skill or slash command — you run it by asking explicitly in chat.
+3. Phases 0–3 analyze read-only: the agent inventories existing skills, maps the repository from its real code, traces execution paths, and builds a candidate matrix. Then **Phase 3.5 stops before writing anything** and presents the proposed inventory: existing-skill assessment, candidate matrix (IDs, triggers, evidence, reasons), the exact files it would create, and material risks/unverified items.
+4. Reply explicitly: approve the inventory as-is, approve a subset, revise it, or reject it. Silence or asking to see the inventory is not approval; a material revision is presented again before any write.
+5. Only after approval does the agent create the approved files under `<repo>/.opencode/skills/`: usually `codebase-guide/SKILL.md`, optionally up to four specialized skills and their `references/*.md`. Creating zero files is a valid outcome. The task installs nothing, runs no builds or tests, modifies no source code, and never commits.
+6. Start a new OpenCode session so the skill list refreshes, review the generated files like a diff, and commit them separately if you want. For later maintenance, run the Update prompt in a separate session after structural, schema, policy, or public-contract changes.
 
 Rules of thumb:
 
