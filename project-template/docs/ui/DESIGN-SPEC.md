@@ -2,6 +2,8 @@
 
 Single source of truth for visuals. Implement as CSS variables (or the project's existing token/theme system). No hardcoded colors in components. Dark is NOT inverted Light; each theme has its own surfaces, shadows and accent intensity.
 
+This is the bundled starter identity, not a mandatory brand. To create a project-specific spec from APP-MAP and your requested style, colors, or fonts, use `design-spec` and `docs/ui/CREATE-DESIGN-SPEC.md`. Review and approve the proposed replacement before writing; spec creation does not implement UI changes.
+
 All token pairs in section 9 were checked with `docs/ui/tools/contrast-check.mjs` and pass. After changing any token, rerun `node docs/ui/tools/contrast-check.mjs <token css file>` and adjust the token, not the rule, if one fails.
 
 ## 1. Identity

@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.16
+- Added skill `design-spec`: creates or updates a project-specific `docs/ui/DESIGN-SPEC.md` from requested themes, styles, colors, fonts, density, layout, or references. It requires a current APP-MAP (routing to `ui-workflow` section C first if missing/stale), separates observed/requested/proposed/unknown facts, presents the design and exact file change for explicit approval, and writes only the spec file — no UI code, dependencies, second token source, or APP-MAP status changes. Spec approval does not authorize implementation.
+- Added `project-template/docs/ui/CREATE-DESIGN-SPEC.md` with ready-to-use brief and approval prompts, an output contract for sections 1–9 plus compatibility/verification, and the verification boundary for the bundled contrast check. The starter `DESIGN-SPEC.md`, UI docs README, and redesign session guide now point to it; `ui-workflow` routes missing/custom specs to `design-spec`.
+- `templates/AGENTS.project.md`: added `design-spec` to the nine workflow skills and routing table, with a documentation-only boundary in section 10. `scripts/check-consistency.mjs` now also requires `CREATE-DESIGN-SPEC.md` in the template.
+- `tasks/` prompts bumped from v5.6 to v5.7 (both files renamed; README and template references updated) only to classify/exclude `design-spec` as a workflow skill alongside `ui-workflow`.
+
 ## 3.15
 - `tasks/` prompts bumped from v5.5 to v5.6 (both files renamed; README and template references updated): the creation prompt (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md`) now always stops at a new mandatory Phase 3.5 approval gate — it presents the proposed skill inventory (candidate matrix, CREATE/SKIP decisions, exact files) and writes nothing until the user explicitly approves it (or an approved subset). The approval step is recorded in the final report, Phase 4 requires it, and the update prompt must not start while a creation approval is pending. Creation output language is now English unless the user explicitly asks for Indonesian.
 - `README.md`: the *Keeping codebase-guide current* section now documents how to run the creation prompt step by step, including the Phase 3.5 approval gate, what gets created, and the new-session step afterwards.

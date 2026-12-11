@@ -1,10 +1,10 @@
-# TASK: Update Existing OpenCode Skills After Code Changes (v5.6)
+# TASK: Update Existing OpenCode Skills After Code Changes (v5.7)
 
 You are a Senior Software Architect, Codebase Analyst, and AI Agent Skill Engineer.
 
 The repository already has OpenCode skills. Determine how the current code differs from what those skills describe, audit them for factual drift, and apply minimal, evidence-based edits. Preserve valid content and the developer's own work. This is a maintenance task, not a regeneration task.
 
-This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md`). Never run both workflows in one session, and never start this workflow while a creation Phase 3.5 approval is pending. If no in-scope skills exist under `TARGET_DIR` (see `EXCLUDED_SKILLS`), stop and recommend the creation workflow.
+This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md`). Never run both workflows in one session, and never start this workflow while a creation Phase 3.5 approval is pending. If no in-scope skills exist under `TARGET_DIR` (see `EXCLUDED_SKILLS`), stop and recommend the creation workflow.
 
 ## Before you run (for the human)
 
@@ -16,7 +16,7 @@ This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Co
 - `OUTPUT_LANGUAGE`: keep each existing skill's language; do not translate unchanged text. Keep paths, symbols, and commands as they are.
 - `TARGET_DIR`: `.opencode/skills/` (fixed).
 - `SCOPE`: all skills under `TARGET_DIR` except `EXCLUDED_SKILLS`, or a list of skill IDs to limit edits. Cross-skill impact is still checked.
-- `EXCLUDED_SKILLS`: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, `ui-workflow`, and `ui-ux-pro-max`. These are generic workflow skills and separately installed design skills, not codebase knowledge. Never audit, stamp, or edit them, and never count them as `SAME PURPOSE` when judging a new skill.
+- `EXCLUDED_SKILLS`: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, `design-spec`, `ui-workflow`, and `ui-ux-pro-max`. These are generic workflow skills and separately installed design skills, not codebase knowledge. Never audit, stamp, or edit them, and never count them as `SAME PURPOSE` when judging a new skill.
 - `BASELINE_OVERRIDE`: optional commit or tag. It must resolve to a valid commit and must really represent the state the skills were last audited against.
 - `CHANGE_CONTEXT`: optional developer summary of what changed. A lead only, never evidence.
 - `AUDIT_MODE`: `auto` (default), `incremental`, or `full`. See Phase 1.
@@ -76,7 +76,7 @@ Read-only. Finish before editing anything.
    - **V2:** the skill ID comes from the path, not frontmatter (`name` is only a display label). Sources include directory `SKILL.md` at any depth, flat Markdown files, and `skills` entries in config (local directories or HTTP catalogs). Permissions are ordered `permissions` rules (`action: skill`, the last matching rule wins), also settable under `agents.<id>.permissions`; `deny` hides and blocks, `ask` gates loading. Both `metadata.opencode/autoinvoke: false` and `disable-model-invocation: true` hide a skill from model discovery without blocking explicit loading; when both fields are set, `metadata.opencode/autoinvoke` takes precedence. A skill without a `description` is not advertised to the model.
    - **V2 precedence** (same ID: the later source wins; listed low to high): built-in; `.claude/skills`; `.agents/skills`; `~/.config/opencode/skills`; project `.opencode/skills`; explicit `skills` config entries. A project skill therefore silently overrides a same-ID skill from the lower sources, and can itself be overridden by a config-listed source.
    - **Unknown version:** use the conservative directory-based layout, report unresolved precedence and permissions, and never claim live discovery or invocation from a static scan.
-6. **Policies.** Read applicable `AGENTS.md` (including nested ones), `CLAUDE.md`, README, and CONTRIBUTING as context. When present, also read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md` (maintained by the `ui-workflow` skill). Do not edit them.
+6. **Policies.** Read applicable `AGENTS.md` (including nested ones), `CLAUDE.md`, README, and CONTRIBUTING as context. When present, also read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md` (maintained by the `ui-workflow` and `design-spec` skills). Do not edit them.
 7. **Scope.** `SCOPE` may limit which skills you edit, but check whether new or renamed IDs would conflict with any known skill and whether changed references affect out-of-scope files. Report needed out-of-scope edits instead of making them.
 
 **Discovery labels** for notes and the report: `FILE VALID`, `LIKELY DISCOVERABLE`, `PERMISSION-LIMITED`, `DISCOVERY UNVERIFIED`. A valid file is not proof of discovery or invocation.

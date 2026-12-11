@@ -128,7 +128,7 @@ Before reporting the work as done, check the source files you **created or chang
 
 ## 6. Workflow Skills and Rule Priority
 
-This project uses eight workflow skills: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, and `ui-workflow`. Sections 6–10 govern how to use them.
+This project uses nine workflow skills: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, `design-spec`, and `ui-workflow`. Sections 6–10 govern how to use them.
 
 - **Sections 1–5 apply in every workflow** and win over any skill or rule in sections 6–10, unless the user explicitly says otherwise.
 - File headers, function documentation, and comments (sections 2–3) in files that are actually created or changed are part of the deliverable, not scope creep. Do not touch other files just to add headers or comments. When editing a source file, read the top of the file so the header can be checked.
@@ -143,12 +143,13 @@ This project uses eight workflow skills: `token-discipline`, `project-qa`, `feat
 | Question about how the project works (no edits) | `project-qa` |
 | Large, cross-module, risky, or unclear feature (thresholds are in the skill) | `feature-planning`, then wait for approval |
 | Small low-risk feature, or implementing an approved plan | `feature-workflow` |
+| Create/update a design spec from APP-MAP and requested style, colors, fonts, or references (documentation only; approve before writing) | `design-spec` |
 | Changing the look: redesign, theme, layout, CSS, UI components (large redesign: `feature-planning` first) | `ui-workflow` |
 | Bug, error, crash, failing test | `bugfix-workflow` |
 | Switching model/session or resuming work | `handoff` (WRITE / READ) |
 | Changelog, commit, push, only when explicitly requested | `git-commit-push` (not shown in the skill list; load by ID) |
 
-Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_6.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
+Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
 
 ## 7. Exploration and Execution Efficiency
 
@@ -180,6 +181,7 @@ The full version is in the `token-discipline` skill.
 Applies to every UI, CSS, or layout change, including redesigns through the `ui-workflow` skill (supporting files are in `docs/ui/`). Sections 1–5 still win if they conflict with this section.
 
 - Before **any UI/CSS/layout change**, read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md`. If `APP-MAP.md` does not exist yet (only `APP-MAP.template.md`), fill it from the actual code before changing the UI.
+- For a missing or custom design spec, use `design-spec` after APP-MAP is current. It reads APP-MAP, proposes the design and exact file changes, and waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md` (see `docs/ui/CREATE-DESIGN-SPEC.md`). This documentation-only step does not authorize UI changes or trigger redesign branch/build/rendered-QA requirements; implementation still follows the normal approval and verification rules.
 - Use the existing design tokens (CSS variables). Do not hardcode colors and do not add a second theme mechanism.
 - A separate design skill such as `ui-ux-pro-max` is optional input only: `DESIGN-SPEC.md` wins, and `--persist`/`--tokens` must not create a second token source.
 - Follow the conventions in APP-MAP §8 for new screens/components.

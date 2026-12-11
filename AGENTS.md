@@ -14,7 +14,7 @@ This repository is an **OpenCode skills kit**, not an application. It contains M
 
 ## Repository map
 
-- `skills/<id>/SKILL.md`: 8 workflow skills (English, kept short because they are loaded into model context).
+- `skills/<id>/SKILL.md`: 9 workflow skills (English, kept short because they are loaded into model context).
 - `tasks/`: Create and Update prompts for `codebase-guide` (the version is in the file name).
 - `templates/AGENTS.project.md`: always-on rules for user projects.
 - `project-template/docs/ui/`: UI docs copied into each project (`DESIGN-SPEC`, `RULES`, `QA`, `APP-MAP.template`, `tools/contrast-check.mjs`).

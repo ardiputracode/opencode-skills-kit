@@ -12,6 +12,7 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 - **A. Small UI change:** one component or screen, at most 3 files, no new navigation or theme work.
 - **B. Redesign:** several screens, a new layout or navigation, theme system, or a new design system. This is a large feature: start with `feature-planning` and wait for approval.
 - **C. APP-MAP missing** (only `APP-MAP.template.md` exists) or clearly stale: do section C before A or B.
+- **Design spec missing or a custom direction requested:** after APP-MAP is current, use `design-spec` to propose/create/update `docs/ui/DESIGN-SPEC.md` and wait for its approval before A or B. Do not invent a spec or replace the bundled palette automatically. Spec approval is not implementation approval.
 
 ## Always (A and B)
 
@@ -26,7 +27,7 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 A separate design skill (for example `ui-ux-pro-max`) may be installed. Treat it as optional input, not authority:
 
-- `DESIGN-SPEC.md` wins. Ideas for palettes, fonts, or layouts are not tokens: if no token fits, add tokens to both themes and run `contrast-check.mjs`.
+- `DESIGN-SPEC.md` wins. Use `design-spec` for an approved change of visual direction; optional suggestions alone cannot override it. Ideas for palettes, fonts, or layouts are not tokens: if no token fits, add tokens to both themes and run `contrast-check.mjs`.
 - Never pass `--persist` or `--tokens` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), and add them to both themes.
 - This skill's process still applies: APP-MAP updates, QA tiers, `Verified` statuses, branch safety, and the report format.
 - Never install software for it. If it needs a missing runtime (for example Python for a search script), say so and continue without it.

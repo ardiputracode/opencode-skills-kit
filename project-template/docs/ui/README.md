@@ -6,7 +6,8 @@ This folder holds the UI design system and QA reference for the project. It is c
 
 | File | Purpose |
 |---|---|
-| `DESIGN-SPEC.md` | Design tokens (Midnight Indigo dark + Cool Neutral light), theme mechanics, anti-flash script, token pair list. |
+| `DESIGN-SPEC.md` | Design authority: starter Midnight Indigo dark + Cool Neutral light tokens, theme mechanics, anti-flash script, token pair list; customizable through `design-spec`. |
+| `CREATE-DESIGN-SPEC.md` | Ready-to-use brief/approval prompts and output contract for `design-spec`: learn from APP-MAP, propose a requested theme/color/font direction, approve, then write the spec only. |
 | `RULES.md` | Non-negotiable UI rules: honesty, preservation, safety, dependencies, decision conflicts, Definition of Done. |
 | `QA.md` | Verification and report: QA Tier 1 / Tier 2, theme tests, contrast check, regression. |
 | `APP-MAP.template.md` | Template for the project's `APP-MAP.md` — UI inventory, screen statuses, feature IDs, regression baseline. |
@@ -17,4 +18,4 @@ This folder holds the UI design system and QA reference for the project. It is c
 
 The `docs/ui/` folder is not part of any skill. It is copied into your project from the kit's `project-template/docs/ui/` so it is not mistaken for a skill and so the Update task never audits or edits it.
 
-The `ui-workflow` skill references `docs/ui/UI-REDESIGN-SESSIONS.md` and `docs/ui/tools/contrast-check.mjs` at runtime. The README in this kit repo uses the kit-internal path `project-template/docs/ui/...`; in your project the path is always `docs/ui/...`.
+The `design-spec` skill references `docs/ui/CREATE-DESIGN-SPEC.md`; `ui-workflow` references `docs/ui/UI-REDESIGN-SESSIONS.md`. Both use `docs/ui/tools/contrast-check.mjs`. The README in this kit repo uses the kit-internal path `project-template/docs/ui/...`; in your project the path is always `docs/ui/...`.

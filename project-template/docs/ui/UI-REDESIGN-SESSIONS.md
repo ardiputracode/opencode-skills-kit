@@ -4,7 +4,7 @@ Step-by-step guide for redesigning a whole app with the `ui-workflow` skill. For
 
 ## Before you start
 
-1. The eight skills are installed (project-level `.opencode/skills/` or global), and a new OpenCode session was started so the skill list is refreshed.
+1. The nine skills are installed (project-level `.opencode/skills/` or global), and a new OpenCode session was started so the skill list is refreshed.
 2. `docs/ui/` is copied into your project from `project-template/docs/ui/`.
 3. The project's `AGENTS.md` is `templates/AGENTS.project.md` (or merged with your own).
 4. Commit your own work first if you want a clean checkpoint. The agent creates the `ui-redesign` branch; it must leave uncommitted work alone and must not stash, reset, or clean the working tree. If the project is not a Git repository, make a backup copy before starting.
@@ -22,6 +22,10 @@ Use the ui-workflow skill, section C: create docs/ui/APP-MAP.md from the code. D
 ```
 
 Before continuing, check APP-MAP §5 (feature list) yourself. Missing features here mean missing regression tests later. Ask the agent to add anything it missed.
+
+**Optional separate session — Custom design spec (after Inspect, before Plan)**
+
+For a custom theme, palette, typography, or other visual preferences, use `design-spec` now. It reads APP-MAP, presents a concrete direction, and writes only `docs/ui/DESIGN-SPEC.md` after explicit approval. Brief/approval prompts and the spec contract are in `docs/ui/CREATE-DESIGN-SPEC.md`. Skip this session to keep the existing spec. Spec approval does not approve redesign implementation; continue with the planning gate below.
 
 **Session 2 — Plan**
 

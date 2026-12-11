@@ -1,8 +1,8 @@
-# OpenCode Skills — Full Set (v3.15)
+# OpenCode Skills — Full Set (v3.16)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
-A coordinated set of eight reusable skills for repository Q&A, feature planning and implementation, bug fixing, UI redesign, model handoff, token discipline, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
+A coordinated set of nine reusable skills for repository Q&A, feature planning and implementation, bug fixing, project-specific design-spec creation, UI redesign, model handoff, token discipline, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
 
 ## Quick start
 
@@ -23,6 +23,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 | `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix. |
 | `handoff` | The user requests a handoff, or work must stop under the Loop Guard | Writes or reads `.opencode/handoff.md`; does not reset or clean the working tree. |
 | `git-commit-push` | The user explicitly requests changelog, commit, push, or a clearly specified combination | Performs only the Git actions the user authorized; never assumes push. |
+| `design-spec` | Creating or updating `docs/ui/DESIGN-SPEC.md` from a requested theme, style, colors, fonts, or references | Reads APP-MAP first; waits for explicit approval; writes only the spec, never UI code or a second token source. |
 | `ui-workflow` | Redesigning or restyling the UI, themes, layout, tokens, components; creating `docs/ui/APP-MAP.md` | Preserves all features; tokens only; verifies rendered result; never claims Verified without a test. |
 
 `codebase-guide` and any project-generated skills are not included. If a repository has a codebase guide, the workflows load it once as optional project context (see `token-discipline`, rule 2).
@@ -31,7 +32,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.15` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.16` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -60,9 +61,9 @@ cp -R skills/* ~/.config/opencode/skills/
 
 ### Using these skills with generated codebase skills
 
-The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_6.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eight workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.6 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these nine workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.7 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
-### UI docs (needed only for `ui-workflow`)
+### UI docs (needed for `design-spec` and `ui-workflow`)
 
 Copy `project-template\docs\ui` into the repository as `docs\ui` (PowerShell):
 
@@ -71,7 +72,7 @@ New-Item -ItemType Directory -Force -Path "<your-repo>\docs" | Out-Null
 Copy-Item -Recurse -Force ".\project-template\docs\ui" "<your-repo>\docs\ui"
 ```
 
-Then ask the agent to run `ui-workflow` section C to fill `docs/ui/APP-MAP.md` from the real code. Check the feature list (APP-MAP §5) yourself before any redesign starts. The `ui-workflow` skill itself goes in the skills folder like the other seven; the UI docs are per project.
+Then ask the agent to run `ui-workflow` section C to fill `docs/ui/APP-MAP.md` from the real code. Check the feature list (APP-MAP §5) yourself before any redesign starts. Both UI skills go in the skills folder like the other seven; the UI docs are per project.
 
 ### AGENTS.md (recommended)
 
@@ -136,6 +137,29 @@ Review the generated plan (normally under `docs/plans/`). Approve or request cha
 The plan is approved. Use feature-workflow to implement it.
 ```
 
+### Creating or updating a design spec
+
+Use `design-spec` when you want the visual direction to follow your requested theme, style, colors, fonts, density, or references instead of keeping the bundled starter palette. `docs/ui/APP-MAP.md` must be current first; if it is missing or stale, run `ui-workflow` section C before this skill. The ready-to-use brief/approval prompts and output contract are in `project-template/docs/ui/CREATE-DESIGN-SPEC.md` (copied into a project as `docs/ui/CREATE-DESIGN-SPEC.md`).
+
+```text
+Use the design-spec skill to create or update docs/ui/DESIGN-SPEC.md.
+Learn the application from docs/ui/APP-MAP.md. My preferences: minimal industrial,
+emerald primary with cool neutral surfaces, Inter UI font, compact density,
+subtle shadows, Light/Dark/System (default System). Propose unspecified details,
+ask only for important missing decisions, and present the design and exact file
+changes for approval before writing. Do not change UI code.
+```
+
+After reviewing the proposal:
+
+```text
+I approve the proposed design and the stated creation/update of docs/ui/DESIGN-SPEC.md.
+Write that spec only, run the available token contrast check, and report what remains unverified.
+Do not implement UI changes.
+```
+
+The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately, then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. A bundled starter spec remains available; custom values require a compatibility/token migration note, and both themes must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). For the standard token names/selectors, the contrast check can read the CSS blocks directly: `node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`; warnings for missing/unsupported pairs are not full verification.
+
 ### UI change or redesign
 
 ```text
@@ -168,11 +192,11 @@ Optional: a separate design-intelligence skill, such as `ui-ux-pro-max`, can sug
 
 Two prompts maintain the project knowledge skills in `<repo>/.opencode/skills/` (`codebase-guide` and, rarely, a few specialized ones). They are prompts, not skills, and you run them explicitly:
 
-- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md`
-- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_6.md`
+- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md`
+- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md`
 
 ```text
-Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_6.md and execute it. Start at Phase 0.
+Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md and execute it. Start at Phase 0.
 ```
 
 (Use `@` with the file path, or paste the file's content. Edit `OUTPUT_LANGUAGE` at the top first if you want Bahasa Indonesia prose.)
@@ -251,6 +275,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - A failure caused by the feature being implemented stays in `feature-workflow`; an unrelated or independently reported defect is reported to the user and handled with `bugfix-workflow`.
 - The Create/Update prompts in `tasks/` never run in the same session as `ui-workflow` or any other workflow skill; they never touch `docs/ui/`.
 - `ui-workflow` never bypasses `feature-planning` for a multi-screen redesign. Its visual iterations (max 3 per screen) are not Loop Guard fix attempts; critical defects still are.
+- `design-spec` is documentation-only: after a current APP-MAP, it proposes a custom direction and the exact `docs/ui/DESIGN-SPEC.md` change, waits for explicit approval, writes only that file, and reports any contrast/tooling limits honestly. Its approval does not authorize UI implementation or bypass `feature-planning`.
 - `handoff` records the current state and prior attempts. It must not erase, stash, reset, or silently revert work.
 - `git-commit-push` obeys the user's exact authorization: a request to commit is not permission to push, and a request to update the changelog is not permission to commit. The changelog rule itself is in the skill, section 4.
 
@@ -260,7 +285,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - Do not put secrets, access tokens, credentials, or `.env` contents in plans, reports, logs, or handoff notes.
 - Do not run destructive commands, deploy, modify production data, or change Git history unless the user explicitly authorizes the specific action.
 - If a skill does not appear, check the path, exact filename `SKILL.md`, folder name, frontmatter, and OpenCode skill permissions/configuration.
-- When maintaining this package, preserve the eight skill IDs unless a deliberate migration is intended.
+- When maintaining this package, preserve the nine skill IDs unless a deliberate migration is intended.
 
 ## Repository layout and maintenance
 
@@ -272,7 +297,7 @@ This repository is the kit itself. Two different `AGENTS.md` files are involved:
 ```text
 AGENTS.md                      maintenance rules for this repo
 README.md  CHANGELOG.md  VERSION  LICENSE
-skills/<id>/SKILL.md           the 8 workflow skills
+skills/<id>/SKILL.md           the 9 workflow skills
 tasks/                         Create/Update prompts for codebase-guide
 templates/AGENTS.project.md    AGENTS.md to copy into projects
 project-template/docs/ui/      UI docs to copy into projects
