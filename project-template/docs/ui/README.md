@@ -6,7 +6,7 @@ This folder holds the UI design system and QA reference for the project. It is c
 
 | File | Purpose |
 |---|---|
-| `DESIGN-SPEC.md` | Design authority: starter Midnight Indigo dark + Cool Neutral light tokens, theme mechanics, anti-flash script, token pair list; customizable through `design-spec`. |
+| `DESIGN-SPEC.md` (per project, not shipped) | Design authority for the target project: tokens, theme mechanics, anti-flash script, token pair list. Created in `docs/ui/` by the `design-spec` skill after APP-MAP is current and the proposal is approved; its absence on a fresh copy is expected. |
 | `CREATE-DESIGN-SPEC.md` | Ready-to-use brief/approval prompts and output contract for `design-spec`: learn from APP-MAP, propose a requested theme/color/font direction, approve, then write the spec only. |
 | `RULES.md` | Non-negotiable UI rules: honesty, preservation, safety, dependencies, decision conflicts, Definition of Done. |
 | `QA.md` | Verification and report: QA Tier 1 / Tier 2, theme tests, contrast check, regression. |

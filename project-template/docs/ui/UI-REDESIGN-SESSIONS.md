@@ -23,9 +23,9 @@ Use the ui-workflow skill, section C: create docs/ui/APP-MAP.md from the code. D
 
 Before continuing, check APP-MAP §5 (feature list) yourself. Missing features here mean missing regression tests later. Ask the agent to add anything it missed.
 
-**Optional separate session — Custom design spec (after Inspect, before Plan)**
+**Separate session — Design spec (after Inspect, before Plan; only if missing or a new direction is requested)**
 
-For a custom theme, palette, typography, or other visual preferences, use `design-spec` now. It reads APP-MAP, presents a concrete direction, and writes only `docs/ui/DESIGN-SPEC.md` after explicit approval. Brief/approval prompts and the spec contract are in `docs/ui/CREATE-DESIGN-SPEC.md`. Skip this session to keep the existing spec. Spec approval does not approve redesign implementation; continue with the planning gate below.
+A fresh `docs/ui/` copy ships no `DESIGN-SPEC.md`. Skip this session only if the project already has an approved spec to keep. Otherwise use `design-spec` now for the theme, palette, typography, or other visual preferences: it reads APP-MAP, presents a concrete direction, and writes only `docs/ui/DESIGN-SPEC.md` after explicit approval. Brief/approval prompts and the spec contract are in `docs/ui/CREATE-DESIGN-SPEC.md`. Spec approval does not approve redesign implementation; continue with the planning gate below.
 
 **Session 2 — Plan**
 
@@ -41,7 +41,7 @@ Read the plan (max 8 tasks: baseline, tokens + themes, app shell + navigation, s
 The plan is approved. Use feature-workflow to implement task <N> only, following ui-workflow. Stop after its verification and report.
 ```
 
-Typical order: baseline → tokens, Light/Dark/System, anti-flash → app shell and navigation → screens (below) → regression. The agent ticks a task only after its verification passes. The screens task is the exception: it stays unticked until every screen is Verified.
+Typical order: baseline → tokens/theme mechanics as the approved spec defines them → app shell and navigation → screens (below) → regression. The agent ticks a task only after its verification passes. The screens task is the exception: it stays unticked until every screen is Verified.
 
 **Screens — one screen per session**
 

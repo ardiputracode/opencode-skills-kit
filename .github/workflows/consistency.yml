@@ -19,7 +19,5 @@ jobs:
           node-version: 20
       - name: Repository consistency
         run: node scripts/check-consistency.mjs
-      - name: Design token contrast
-        run: node project-template/docs/ui/tools/contrast-check.mjs project-template/docs/ui/DESIGN-SPEC.md
       - name: Contrast tool tests
         run: node --test tests/contrast-check.test.mjs

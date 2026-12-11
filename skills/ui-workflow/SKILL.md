@@ -1,23 +1,23 @@
 ---
 name: ui-workflow
-description: Use when changing how the app looks or is laid out - redesign, restyle, light/dark/system theme, design tokens, CSS, layout, navigation, or UI components and screens. Also use to create or refresh docs/ui/APP-MAP.md. Keeps every existing feature working and verifies the rendered result.
+description: Use when changing how the app looks or is laid out - redesign, restyle, theme, design tokens, CSS, layout, navigation, or UI components and screens. Also use to create or refresh docs/ui/APP-MAP.md. Keeps every existing feature working and verifies the rendered result.
 ---
 
 # UI Workflow
 
-Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (what the UI contains), `DESIGN-SPEC.md` (tokens and design rules), `RULES.md` (redesign rules), `QA.md` (how to verify), `tools/contrast-check.mjs`. If `docs/ui/` is missing, tell the user to copy `project-template/docs/ui/` from the skills package; do not invent these files.
+Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (what the UI contains), `DESIGN-SPEC.md` (tokens and design rules; created per project by `design-spec`, not shipped as a starter), `RULES.md` (redesign rules), `QA.md` (how to verify), `tools/contrast-check.mjs`. A freshly copied `docs/ui/` intentionally has no `DESIGN-SPEC.md` yet. If `docs/ui/` is missing, tell the user to copy `project-template/docs/ui/` from the skills package; do not invent these files.
 
 ## Route first
 
 - **A. Small UI change:** one component or screen, at most 3 files, no new navigation or theme work.
 - **B. Redesign:** several screens, a new layout or navigation, theme system, or a new design system. This is a large feature: start with `feature-planning` and wait for approval.
 - **C. APP-MAP missing** (only `APP-MAP.template.md` exists) or clearly stale: do section C before A or B.
-- **Design spec missing or a custom direction requested:** after APP-MAP is current, use `design-spec` to propose/create/update `docs/ui/DESIGN-SPEC.md` and wait for its approval before A or B. Do not invent a spec or replace the bundled palette automatically. Spec approval is not implementation approval.
+- **Design spec missing (expected on a fresh install) or a custom direction requested:** after APP-MAP is current, use `design-spec` to create/update `docs/ui/DESIGN-SPEC.md` from APP-MAP's purpose/tasks, the existing code's design system, and the user's direction, and wait for its approval before A or B. Do not invent a spec or apply any kit palette, theme set, font, or token naming automatically. Spec approval is not implementation approval.
 
 ## Always (A and B)
 
 1. Read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md` first. Read `RULES.md` and `QA.md` only for B or when verifying.
-2. Use the CSS tokens from `DESIGN-SPEC.md`. No hardcoded colors, no second theme mechanism.
+2. Use the tokens and theme mechanism defined by `DESIGN-SPEC.md` and the existing code. No hardcoded visual values, no second theme mechanism, and no kit-default modes, fonts, or token names.
 3. Preserve every feature in APP-MAP §5: routes, handlers, API calls, validation, persistence. A moved button keeps its behavior. Never replace working UI with a static mockup.
 4. Keep existing UI copy. New visible text is English (`AGENTS.md` section 1).
 5. Never claim a screen is verified unless it was actually run and, for visuals, the screenshot was actually viewed. Otherwise write `Not Verified` and say why.
@@ -27,17 +27,17 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 If the `ui-ux-pro-max` skill is installed, use it as research input (not authority):
 
-- During `design-spec` proposal, its design-system search feeds the proposal (see that skill). During A/B implementation, run targeted `--domain` / `--stack` searches only for a concrete component need (chart type, icons, form validation, focus behavior). Verify the returned domain/category fits this product and platform; retry once narrower if off-topic, then proceed without forcing a match.
-- `DESIGN-SPEC.md` and the user's explicit choices win. Use `design-spec` for an approved change of visual direction; suggestions alone cannot override it. Ideas for palettes, fonts, or layouts are not tokens: if no token fits, add tokens to both themes and run `contrast-check.mjs`.
-- Never pass `--persist`, `--tokens`, or `--preview` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), and add them to both themes.
+- Consult external design research only when the user asks for it or a concrete component need (chart type, icons, form validation, focus behavior) cannot be answered from APP-MAP, the project spec/code, and the user's direction. Verify any returned domain/category fits this product's purpose, tasks, and platform; retry once narrower if off-topic, then proceed without forcing a match.
+- Existing project facts, `DESIGN-SPEC.md`, and the user's explicit choices win. Use `design-spec` for an approved change of visual direction; suggestions alone cannot override them or introduce token names, theme modes, fonts, or values. If no token fits, add one following the project's existing naming/location and mode coverage, then run `contrast-check.mjs` only if it supports the project's names/selectors.
+- Never pass `--persist`, `--tokens`, or `--preview` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), covering every mode the project already defines for that role — do not invent additional modes.
 - This skill's process still applies: APP-MAP updates, QA tiers, `Verified` statuses, branch safety, and the report format.
 - Never install software for it. Its search script needs Python 3; if Python is missing, say so and continue without the external research. Keep queries generic: no secrets, credentials, private data, or local paths.
 
 ## A. Small change
 
 1. Restate the change in 3 lines or fewer. Find the existing component, shared styles, and tokens (`rg` first).
-2. Implement with existing tokens and shared components. Add a token only if none fits, and add it to both themes.
-3. Check Light and Dark (QA Tier 1 for that screen if Playwright exists; otherwise a short manual checklist for the user). If tokens changed, run `node docs/ui/tools/contrast-check.mjs <token css file>`.
+2. Implement with existing tokens and shared components. Add a token only if none fits, following the project's existing naming/location and covering every mode the project defines for that role.
+3. Check every visual mode the project spec/code defines (QA Tier 1 for that screen if Playwright exists; otherwise a short manual checklist for the user). If tokens changed, run `node docs/ui/tools/contrast-check.mjs <token css file>` only when the tool supports the project's token names/selectors.
 4. Update APP-MAP, then report using the `feature-workflow` report format plus a `UI map:` line (`unchanged` or what was updated).
 
 ## B. Redesign
@@ -49,8 +49,8 @@ Phases:
 1. **Safety.** `git status`; leave uncommitted work alone. Create branch `ui-redesign` once (deemed requested, `AGENTS.md` section 10). No commit or push unless asked. If the project is not a Git repo, ask the user for a backup copy first. Add `.ui-review/` to `.gitignore` without overwriting existing rules.
 2. **Inspect.** Section C. Ask the user to review the feature list (APP-MAP §5) before continuing.
 3. **Baseline.** Run the app and the existing build/tests. Record pre-existing problems in APP-MAP §9 so they are not blamed on the redesign. Capture "before" screenshots into `.ui-review/before/` if tooling allows.
-4. **Design system.** Tokens for Light and Dark, System mode, persistence with the project's existing storage, anti-flash script (DESIGN-SPEC §5). Run `contrast-check.mjs`. Test theme persistence and live system switching. If a custom direction is needed, it should already be approved via `design-spec` (which consults `ui-ux-pro-max` when installed); do not invent a new palette mid-redesign.
-5. **Screens.** App shell and navigation first, then screen by screen. For each: decide the composition from the screen's main task (DESIGN-SPEC §7), implement, reconnect all handlers, run QA Tier 1, fix, set its status in APP-MAP §4. Rethink layout and grouping; do not just recolor.
+4. **Design system.** Implement only the tokens and theme mechanics already defined in the approved spec/existing code (modes, selectors, storage, persistence, anti-flash, or switching, where the project has them). Run `contrast-check.mjs` only when it supports the project's names/selectors and defined pairs, and test persistence/switching only for modes the project defines. If a custom direction is needed, it should already be approved via `design-spec` from APP-MAP/code and the user's direction; do not invent a palette, theme set, or font mid-redesign.
+5. **Screens.** App shell and navigation first, then screen by screen. For each: decide the composition from the screen's purpose and primary task in APP-MAP and the project spec's screen principles where present, implement, reconnect all handlers, run QA Tier 1, fix, set its status in APP-MAP §4. Rethink layout and grouping; do not just recolor.
 6. **Regression.** Click-test every feature ID in APP-MAP §5, run build/lint/tests, QA Tier 2 on critical screens.
 7. **Close-out.** Final APP-MAP (refresh its stamp), compact report in the `QA.md` format, status COMPLETED / PARTIALLY COMPLETED / BLOCKED.
 
@@ -75,5 +75,5 @@ Limits: at most 3 visual iterations per screen; they are not "fix attempts" in t
 
 - Call a recolor a redesign (section B), or remove a feature to simplify the layout.
 - Mark a feature Verified without testing its behavior.
-- Hardcode colors, add a second theme mechanism, or rewrite existing UI copy.
+- Hardcode visual values the project draws from tokens, add a second theme mechanism, impose kit theme modes/fonts/token names, or rewrite existing UI copy.
 - Commit, push, or alter Git history unless the user explicitly asks.

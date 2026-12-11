@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.17)
+# OpenCode Skills — Full Set (v3.18)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -32,7 +32,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.17` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.18` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -72,7 +72,7 @@ New-Item -ItemType Directory -Force -Path "<your-repo>\docs" | Out-Null
 Copy-Item -Recurse -Force ".\project-template\docs\ui" "<your-repo>\docs\ui"
 ```
 
-Then ask the agent to run `ui-workflow` section C to fill `docs/ui/APP-MAP.md` from the real code. Check the feature list (APP-MAP §5) yourself before any redesign starts. Both UI skills go in the skills folder like the other seven; the UI docs are per project.
+Then ask the agent to run `ui-workflow` section C to fill `docs/ui/APP-MAP.md` from the real code. Check the feature list (APP-MAP §5) yourself before any redesign starts. No starter design spec is shipped: the copied `docs/ui/` has no `DESIGN-SPEC.md` until the `design-spec` skill creates it in your project after you approve its proposal, so run that before the first UI change rather than expecting a ready-made palette. Both UI skills go in the skills folder like the other seven; the UI docs are per project.
 
 ### AGENTS.md (recommended)
 
@@ -139,15 +139,16 @@ The plan is approved. Use feature-workflow to implement it.
 
 ### Creating or updating a design spec
 
-Use `design-spec` when you want the visual direction to follow your requested theme, style, colors, fonts, density, or references instead of keeping the bundled starter palette. `docs/ui/APP-MAP.md` must be current first; if it is missing or stale, run `ui-workflow` section C before this skill. The ready-to-use brief/approval prompts and output contract are in `project-template/docs/ui/CREATE-DESIGN-SPEC.md` (copied into a project as `docs/ui/CREATE-DESIGN-SPEC.md`).
+Use `design-spec` when your project has no approved design spec yet (the normal state after a fresh UI-docs copy, which ships none) or when you want the visual direction to follow your requested theme, style, colors, fonts, density, or references. `docs/ui/APP-MAP.md` must be current first; if it is missing or stale, run `ui-workflow` section C before this skill. The ready-to-use brief/approval prompts and output contract are in `project-template/docs/ui/CREATE-DESIGN-SPEC.md` (copied into a project as `docs/ui/CREATE-DESIGN-SPEC.md`).
 
 ```text
 Use the design-spec skill to create or update docs/ui/DESIGN-SPEC.md.
-Learn the application from docs/ui/APP-MAP.md. My preferences: minimal industrial,
-emerald primary with cool neutral surfaces, Inter UI font, compact density,
-subtle shadows, Light/Dark/System (default System). Propose unspecified details,
-ask only for important missing decisions, and present the design and exact file
-changes for approval before writing. Do not change UI code.
+Learn the application from docs/ui/APP-MAP.md and the code it links to. My preferences:
+<your requested style, colors, fonts, density, details, and theme modes — or
+"keep the project's existing ..." for anything already defined>. Ask grouped
+questions for important missing decisions instead of filling them with generic
+defaults, and present the design and exact file changes for approval before
+writing. Do not change UI code.
 ```
 
 After reviewing the proposal:
@@ -158,7 +159,7 @@ Write that spec only, run the available token contrast check, and report what re
 Do not implement UI changes.
 ```
 
-The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately, then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. A bundled starter spec remains available; custom values require a compatibility/token migration note, and both themes must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). For the standard token names/selectors, the contrast check can read the CSS blocks directly: `node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`; warnings for missing/unsupported pairs are not full verification. If the companion `ui-ux-pro-max` skill is installed, `design-spec` consults it during research (one design-system search built from APP-MAP, plus targeted domain/stack searches only for a concrete need); its results are proposals translated into both-theme tokens, never a second token source (no `--persist`/`--tokens`/`--preview`). Its search script needs Python 3.x; if Python is missing, the agent notes it and continues without the external research.
+The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately — with every concrete value tagged by source — then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. No starter spec is shipped and the skills supply no default palette, fonts, theme modes, scales, or token names: values come from the project's existing code/spec, APP-MAP's purpose/tasks, your direction/references, or labelled purpose-based proposals you select. An existing spec keeps its token names/selectors and defined modes unless an explicit migration is approved; custom values require a compatibility/token migration note, and every mode the project defines must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). The contrast check can read CSS blocks directly (`node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`) only when the project already uses the token names/selectors it understands; warnings for missing/unsupported pairs are not full verification, and project tokens are never renamed to fit the tool. Only when you ask for research/references or a concrete need arises, and if the companion `ui-ux-pro-max` skill is installed, `design-spec` consults it (one design-system search built from APP-MAP, plus targeted domain/stack searches only for that need); its results are proposals that become tokens only if you explicitly adopt them into the project's names/modes, never a second token source (no `--persist`/`--tokens`/`--preview`). Its search script needs Python 3.x; if Python is missing, the agent notes it and continues without the external research.
 
 ### UI change or redesign
 
@@ -186,7 +187,7 @@ The plan is approved. Use feature-workflow to implement task 1 only, following u
 
 Repeat per task in a new session. See the next section for the full sequence. Run the contrast check yourself at any time: `node docs/ui/tools/contrast-check.mjs <token css file>`.
 
-If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` consults it while proposing a spec and `ui-workflow` may run targeted domain/stack searches during a redesign for concrete component needs (charts, icons, form validation, focus behavior). `DESIGN-SPEC.md` and your explicit choices still win — translate a suggestion into tokens for both themes and run the contrast check; never use its `--persist`/`--tokens`/`--preview` modes. That skill needs Python 3.x for its search script; if Python is missing, the agent notes it and continues without the external research.
+If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` and `ui-workflow` consult it only when you ask for research/references or a concrete component need (charts, icons, form validation, focus behavior) cannot be answered from APP-MAP, the project spec/code, and your direction. Existing project facts, `DESIGN-SPEC.md`, and your explicit choices still win — only suggestions you explicitly adopt are translated into the project's token names/modes and checked; never use its `--persist`/`--tokens`/`--preview` modes. That skill needs Python 3.x for its search script; if Python is missing, the agent notes it and continues without the external research.
 
 ### Keeping codebase-guide current (tasks/)
 
@@ -275,7 +276,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - A failure caused by the feature being implemented stays in `feature-workflow`; an unrelated or independently reported defect is reported to the user and handled with `bugfix-workflow`.
 - The Create/Update prompts in `tasks/` never run in the same session as `ui-workflow` or any other workflow skill; they never touch `docs/ui/`.
 - `ui-workflow` never bypasses `feature-planning` for a multi-screen redesign. Its visual iterations (max 3 per screen) are not Loop Guard fix attempts; critical defects still are.
-- `design-spec` is documentation-only: after a current APP-MAP, it proposes a custom direction and the exact `docs/ui/DESIGN-SPEC.md` change, waits for explicit approval, writes only that file, and reports any contrast/tooling limits honestly. Its approval does not authorize UI implementation or bypass `feature-planning`. When `ui-ux-pro-max` is installed, both `design-spec` (proposal research) and `ui-workflow` (targeted redesign searches) consult it as input only - never `--persist`/`--tokens`/`--preview`, never installing its Python runtime, and `DESIGN-SPEC.md` plus explicit user choices always win.
+- `design-spec` is documentation-only: after a current APP-MAP, it documents a direction sourced from existing code/spec, APP-MAP's purpose/tasks, the user's direction/references, or labelled proposals the user selects, shows the exact `docs/ui/DESIGN-SPEC.md` change, waits for explicit approval, writes only that file, and reports any contrast/tooling limits honestly. It supplies no kit-default palette, fonts, theme modes, scales, or token names. Its approval does not authorize UI implementation or bypass `feature-planning`. When `ui-ux-pro-max` is installed, `design-spec` and `ui-workflow` consult it only on user-requested research or a concrete unanswered need, as input only - never `--persist`/`--tokens`/`--preview`, never installing its Python runtime, and existing project facts plus explicit user choices always win.
 - `handoff` records the current state and prior attempts. It must not erase, stash, reset, or silently revert work.
 - `git-commit-push` obeys the user's exact authorization: a request to commit is not permission to push, and a request to update the changelog is not permission to commit. The changelog rule itself is in the skill, section 4.
 
@@ -307,7 +308,7 @@ tests/                         contrast tool tests (repo only)
 extras/                        archive, not installed
 ```
 
-Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, and that `VERSION`, the README title and `CHANGELOG.md` agree. The second covers the shipped contrast tool. CI also runs the token contrast check against `DESIGN-SPEC.md`. Test skill changes in a throwaway project, not in this repo.
+Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, and that `VERSION`, the README title and `CHANGELOG.md` agree. The second covers the shipped contrast tool, including a repo-only passing-token fixture. CI runs the same consistency check and contrast-tool tests; there is no shipped starter `DESIGN-SPEC.md` left to contrast-check. Test skill changes in a throwaway project, not in this repo.
 
 ## License
 

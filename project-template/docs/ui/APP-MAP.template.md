@@ -57,7 +57,7 @@ Statuses: Pending / Verified / Partially / Not Verified / Pre-existing defect. O
 - Add a component: <where, naming, must use tokens only>
 - Buttons / forms / tables: <which shared components to reuse>
 - Dialog pattern: <component>
-- Rules: no hardcoded colors; both themes must be checked; UI text language stays <language>.
+- Rules: no hardcoded colors; every theme mode this project defines must be checked; UI text language stays <language>.
 
 ## 9. Baseline & known issues
 - Pre-existing defects (not caused by redesign): 

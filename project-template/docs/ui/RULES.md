@@ -31,7 +31,7 @@
 - [ ] 0 new console errors; 0 horizontal overflow on all tested screens.
 - [ ] Contrast script passes for every token pair in DESIGN-SPEC §9.
 - [ ] Every feature ID is Verified, or listed with reason as Not Verified / pre-existing defect.
-- [ ] Light, Dark, System work; persistence verified; no flash on reload.
+- [ ] Every theme mode the project defines works; persistence and no-flash verified where the project defines them.
 - [ ] `docs/ui/APP-MAP.md` updated to the final state.
 
 Status: **COMPLETED** (all above) / **PARTIALLY COMPLETED** (some open, listed) / **BLOCKED** (critical limitation).

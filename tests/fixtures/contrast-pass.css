@@ -1,0 +1,50 @@
+/* Minimal passing token set for the contrast-tool test; black/white values only, not a project palette. */
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #000000;
+  --input-bg: #000000;
+  --input-bg-in-card: #000000;
+  --text: #FFFFFF;
+  --text-2: #FFFFFF;
+  --text-muted: #FFFFFF;
+  --text-accent: #FFFFFF;
+  --brand: #000000;
+  --brand-hover: #000000;
+  --brand-accent: #FFFFFF;
+  --border-input: #FFFFFF;
+  --danger-solid: #000000;
+  --success: #FFFFFF;
+  --success-bg: #000000;
+  --warning: #FFFFFF;
+  --warning-bg: #000000;
+  --danger: #FFFFFF;
+  --danger-bg: #000000;
+  --info: #FFFFFF;
+  --info-bg: #000000;
+}
+
+:root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --input-bg-in-card: #FFFFFF;
+  --text: #000000;
+  --text-2: #000000;
+  --text-muted: #000000;
+  --text-accent: #000000;
+  --brand: #000000;
+  --brand-hover: #000000;
+  --brand-accent: #000000;
+  --border-input: #000000;
+  --danger-solid: #000000;
+  --success: #000000;
+  --success-bg: #FFFFFF;
+  --warning: #000000;
+  --warning-bg: #FFFFFF;
+  --danger: #000000;
+  --danger-bg: #FFFFFF;
+  --info: #000000;
+  --info-bg: #FFFFFF;
+}

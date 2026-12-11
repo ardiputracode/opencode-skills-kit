@@ -5,7 +5,7 @@ Verify the **rendered** app, not the source. Use Playwright if present or addabl
 Naming: `<screen>__<theme>__<size>__<state>.png`
 
 ## Tier 1 — every screen (run after each screen is redesigned)
-- Themes: Light and Dark. Size: 1280×800.
+- Themes: every visual mode the project spec/code defines (one mode if the project defines only one). Size: 1280×800.
 - Checks (automated):
   - `document.documentElement.scrollWidth <= document.documentElement.clientWidth`
   - no console errors / uncaught exceptions / failed critical requests
@@ -19,13 +19,14 @@ Naming: `<screen>__<theme>__<size>__<state>.png`
 - Add states where applicable: dialog open, dropdown open, empty, loading, error, validation, table with data, no-results, hover on primary button, keyboard focus.
 - Add axe-core if available (else computed-style + manual checks).
 
-## Theme tests (once, app-wide)
-1. Select each of Light / Dark / System; reload → selection restored, correct appearance, **no flash** (screenshot immediately after load or check `data-theme` before first paint).
-2. System: emulate `colorScheme: 'light'` then `'dark'` → appearance follows live; current page and typed input preserved.
-3. Open a dialog, dropdown, tooltip, toast and a dynamically rendered list in both themes → all themed.
+## Theme tests (once, app-wide; only mechanisms the project defines)
+1. For each mode/switching mechanism the project defines: select it, reload → selection restored and appearance correct, **no flash** where the project has an anti-flash contract (screenshot immediately after load or check the resolved theme attribute before first paint).
+2. If the project defines a system-following mode: emulate the OS light/dark schemes → appearance follows live; current page and typed input preserved.
+3. Open a dialog, dropdown, tooltip, toast and a dynamically rendered list in every defined mode → all themed.
+If the project defines no theme switching, record these as not applicable instead of inventing modes.
 
-## Contrast check (run after any token change, both themes)
-`node docs/ui/tools/contrast-check.mjs <path to the CSS file(s) holding the tokens>` — needs only Node, no browser. It reads `:root[data-theme="dark"]` and `[data-theme="light"]`, checks every pair in DESIGN-SPEC §9 and exits 1 on any FAIL. Fix the token and rerun. For computed styles of dynamic components, verify manually in the browser.
+## Contrast check (run after any token change, in every mode the project defines)
+`node docs/ui/tools/contrast-check.mjs <path to the CSS file(s) holding the tokens>` — needs only Node, no browser. Use it as evidence only when the project already uses the token names/selectors it understands (its standard names and `:root[data-theme="dark"]` / `[data-theme="light"]` blocks); it checks the pairs in DESIGN-SPEC §9 and exits 1 on any FAIL. Fix the token and rerun. For custom names/pairings the tool cannot check, verify manually in the browser and report the tool result as unsupported, never rename project tokens to fit the tool.
 
 ## Regression
 - Run existing build, lint, tests; compare with the baseline in APP-MAP §9.
@@ -41,8 +42,8 @@ Capture → inspect (composition, hierarchy, spacing, alignment, typography, con
 3. **Files:** created / modified / removed (paths only, one line each).
 4. **Coverage:**
 
-| Screen | Light | Dark | System L/D | Min size | Features verified |
-|---|---|---|---|---|---|
+| Screen | Defined mode(s) | Min size | Features verified |
+|---|---|---|---|
 
 5. **Checks:** build / lint / tests / console errors / overflow / contrast / axe / theme persistence / no-flash — each Pass / Fail / Not run (+ command used).
 6. **Features:** total N · Verified N · Partially N · Not Verified N · Regressions N (list them).
