@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.16)
+# OpenCode Skills — Full Set (v3.17)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -32,7 +32,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.16` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.17` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -158,7 +158,7 @@ Write that spec only, run the available token contrast check, and report what re
 Do not implement UI changes.
 ```
 
-The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately, then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. A bundled starter spec remains available; custom values require a compatibility/token migration note, and both themes must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). For the standard token names/selectors, the contrast check can read the CSS blocks directly: `node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`; warnings for missing/unsupported pairs are not full verification.
+The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately, then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. A bundled starter spec remains available; custom values require a compatibility/token migration note, and both themes must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). For the standard token names/selectors, the contrast check can read the CSS blocks directly: `node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`; warnings for missing/unsupported pairs are not full verification. If the companion `ui-ux-pro-max` skill is installed, `design-spec` consults it during research (one design-system search built from APP-MAP, plus targeted domain/stack searches only for a concrete need); its results are proposals translated into both-theme tokens, never a second token source (no `--persist`/`--tokens`/`--preview`). Its search script needs Python 3.x; if Python is missing, the agent notes it and continues without the external research.
 
 ### UI change or redesign
 
@@ -186,7 +186,7 @@ The plan is approved. Use feature-workflow to implement task 1 only, following u
 
 Repeat per task in a new session. See the next section for the full sequence. Run the contrast check yourself at any time: `node docs/ui/tools/contrast-check.mjs <token css file>`.
 
-Optional: a separate design-intelligence skill, such as `ui-ux-pro-max`, can suggest palettes, fonts, and layout patterns. `DESIGN-SPEC.md` still wins — translate a suggestion into tokens for both themes and run the contrast check. That skill needs Python 3.x for its search script; if Python is missing, skip it.
+If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` consults it while proposing a spec and `ui-workflow` may run targeted domain/stack searches during a redesign for concrete component needs (charts, icons, form validation, focus behavior). `DESIGN-SPEC.md` and your explicit choices still win — translate a suggestion into tokens for both themes and run the contrast check; never use its `--persist`/`--tokens`/`--preview` modes. That skill needs Python 3.x for its search script; if Python is missing, the agent notes it and continues without the external research.
 
 ### Keeping codebase-guide current (tasks/)
 
@@ -275,7 +275,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - A failure caused by the feature being implemented stays in `feature-workflow`; an unrelated or independently reported defect is reported to the user and handled with `bugfix-workflow`.
 - The Create/Update prompts in `tasks/` never run in the same session as `ui-workflow` or any other workflow skill; they never touch `docs/ui/`.
 - `ui-workflow` never bypasses `feature-planning` for a multi-screen redesign. Its visual iterations (max 3 per screen) are not Loop Guard fix attempts; critical defects still are.
-- `design-spec` is documentation-only: after a current APP-MAP, it proposes a custom direction and the exact `docs/ui/DESIGN-SPEC.md` change, waits for explicit approval, writes only that file, and reports any contrast/tooling limits honestly. Its approval does not authorize UI implementation or bypass `feature-planning`.
+- `design-spec` is documentation-only: after a current APP-MAP, it proposes a custom direction and the exact `docs/ui/DESIGN-SPEC.md` change, waits for explicit approval, writes only that file, and reports any contrast/tooling limits honestly. Its approval does not authorize UI implementation or bypass `feature-planning`. When `ui-ux-pro-max` is installed, both `design-spec` (proposal research) and `ui-workflow` (targeted redesign searches) consult it as input only - never `--persist`/`--tokens`/`--preview`, never installing its Python runtime, and `DESIGN-SPEC.md` plus explicit user choices always win.
 - `handoff` records the current state and prior attempts. It must not erase, stash, reset, or silently revert work.
 - `git-commit-push` obeys the user's exact authorization: a request to commit is not permission to push, and a request to update the changelog is not permission to commit. The changelog rule itself is in the skill, section 4.
 

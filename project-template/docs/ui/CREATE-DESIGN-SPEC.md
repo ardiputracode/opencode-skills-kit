@@ -49,6 +49,17 @@ Do not implement UI changes.
 
 An approval covers the presented proposal, not later material changes. Review an existing spec's proposed replacement or diff carefully before approving.
 
+## External research with ui-ux-pro-max (when installed)
+
+If the `ui-ux-pro-max` skill is installed (globally or in the project), `design-spec` consults it before proposing; you do not need to ask for it separately:
+
+1. Build ONE design-system query from APP-MAP — product type + documented users/context (for example "inventory operations dashboard compact emerald") plus your requested style, colors, and fonts — and run that skill's search in a non-writing mode.
+2. Add targeted searches only for a concrete need: `--domain color` / `typography` / `style` / `chart` / `ux` / `icons`, or `--stack` with the stack from APP-MAP §2. Check that the returned domain/category and top match actually fit this product and platform; if empty or off-topic, retry once narrower, then record "no verified match" instead of forcing a result.
+3. Never use its file-writing modes: no `--persist`, `--tokens`, `--preview`, or `--page`, and no second `design-system/` folder. Its search script needs Python 3; the agent must never install software for it. If Python is missing, the research is skipped and reported as such — the spec proposal still proceeds from APP-MAP and your brief.
+4. Keep queries generic (product type, style keywords, colors, fonts): never include secrets, credentials, private data, or local paths.
+
+Results enter the proposal as **Proposed** input only. Your explicit choices win conflicts; adopted ideas are translated into the project's existing semantic tokens for BOTH themes and contrast-checked (§9). `DESIGN-SPEC.md` remains the single design authority. If `ui-ux-pro-max` is not installed, nothing changes: skip this section and note it.
+
 ## Output contract
 
 The spec must be actionable for a later `ui-workflow` session. Keep sections **1–9** below: the kit refers to theme mechanics as §5, screen composition as §7, and contrast pairs as §9. Preserve valid project-specific content when updating an existing spec; do not replace it merely to match the starter's wording.
@@ -75,6 +86,7 @@ Under the title, record the approved direction, its approval in this session, an
 - If the existing project uses a different token/theme system, document the mapping and any required migration for approval. Do not create a competing implementation or claim that unrecognized selectors/tokens were checked by the bundled tool.
 - Keep exact requested brand colors as identity/accent values where possible. If they cannot provide accessible text/button pairings, propose separate accessible action shades or foregrounds and obtain approval instead of silently changing the request.
 - Reuse the project's icon set and existing font assets where they fit the brief. Requested new fonts/assets remain pending until an authorized implementation supplies them; do not download/install them in this workflow.
+- External suggestions (including `ui-ux-pro-max` results) never override your explicit choices or the project policy; present conflicts for a decision instead of adopting them silently.
 
 ### Verification boundary
 

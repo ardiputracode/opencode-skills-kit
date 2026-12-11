@@ -25,12 +25,13 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 ## Other design skills
 
-A separate design skill (for example `ui-ux-pro-max`) may be installed. Treat it as optional input, not authority:
+If the `ui-ux-pro-max` skill is installed, use it as research input (not authority):
 
-- `DESIGN-SPEC.md` wins. Use `design-spec` for an approved change of visual direction; optional suggestions alone cannot override it. Ideas for palettes, fonts, or layouts are not tokens: if no token fits, add tokens to both themes and run `contrast-check.mjs`.
-- Never pass `--persist` or `--tokens` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), and add them to both themes.
+- During `design-spec` proposal, its design-system search feeds the proposal (see that skill). During A/B implementation, run targeted `--domain` / `--stack` searches only for a concrete component need (chart type, icons, form validation, focus behavior). Verify the returned domain/category fits this product and platform; retry once narrower if off-topic, then proceed without forcing a match.
+- `DESIGN-SPEC.md` and the user's explicit choices win. Use `design-spec` for an approved change of visual direction; suggestions alone cannot override it. Ideas for palettes, fonts, or layouts are not tokens: if no token fits, add tokens to both themes and run `contrast-check.mjs`.
+- Never pass `--persist`, `--tokens`, or `--preview` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), and add them to both themes.
 - This skill's process still applies: APP-MAP updates, QA tiers, `Verified` statuses, branch safety, and the report format.
-- Never install software for it. If it needs a missing runtime (for example Python for a search script), say so and continue without it.
+- Never install software for it. Its search script needs Python 3; if Python is missing, say so and continue without the external research. Keep queries generic: no secrets, credentials, private data, or local paths.
 
 ## A. Small change
 
@@ -48,7 +49,7 @@ Phases:
 1. **Safety.** `git status`; leave uncommitted work alone. Create branch `ui-redesign` once (deemed requested, `AGENTS.md` section 10). No commit or push unless asked. If the project is not a Git repo, ask the user for a backup copy first. Add `.ui-review/` to `.gitignore` without overwriting existing rules.
 2. **Inspect.** Section C. Ask the user to review the feature list (APP-MAP §5) before continuing.
 3. **Baseline.** Run the app and the existing build/tests. Record pre-existing problems in APP-MAP §9 so they are not blamed on the redesign. Capture "before" screenshots into `.ui-review/before/` if tooling allows.
-4. **Design system.** Tokens for Light and Dark, System mode, persistence with the project's existing storage, anti-flash script (DESIGN-SPEC §5). Run `contrast-check.mjs`. Test theme persistence and live system switching.
+4. **Design system.** Tokens for Light and Dark, System mode, persistence with the project's existing storage, anti-flash script (DESIGN-SPEC §5). Run `contrast-check.mjs`. Test theme persistence and live system switching. If a custom direction is needed, it should already be approved via `design-spec` (which consults `ui-ux-pro-max` when installed); do not invent a new palette mid-redesign.
 5. **Screens.** App shell and navigation first, then screen by screen. For each: decide the composition from the screen's main task (DESIGN-SPEC §7), implement, reconnect all handlers, run QA Tier 1, fix, set its status in APP-MAP §4. Rethink layout and grouping; do not just recolor.
 6. **Regression.** Click-test every feature ID in APP-MAP §5, run build/lint/tests, QA Tier 2 on critical screens.
 7. **Close-out.** Final APP-MAP (refresh its stamp), compact report in the `QA.md` format, status COMPLETED / PARTIALLY COMPLETED / BLOCKED.
