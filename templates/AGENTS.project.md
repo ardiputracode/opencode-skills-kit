@@ -110,7 +110,10 @@ async function syncChangedFiles(sourcePath, destinationPath) {
 7. **Testability:** separate core logic from I/O when it helps testing; add or update tests when behavior changes.
 8. **Safe Refactoring:** avoid changes unrelated to the request and do not break behavior that already works.
 9. **Accurate Documentation:** keep comments/headers in sync with the real implementation, not only with old documentation.
-10. **Avoid Overengineering:** do not split every function into its own file without a reason; choose the simplest solution that stays maintainable.
+10. **Avoid Overengineering:** do not split every function into its own file without a reason; choose the simplest solution that stays maintainable. Judge modularity by cohesion and change-locality, not by file count: one small cohesive module beats many fragmented ones, and split only when a part is reused, independently testable, isolates I/O or side effects, or hides complexity behind a clear contract.
+11. **Reuse Before Creating:** search for an existing helper, component, utility, constant, or type that already does the job before creating a new one. Create a new abstraction only with a concrete reason (no fit, wrong contract, or real duplication); do not copy an existing logic block into a second place.
+12. **Follow Project Conventions:** when the project has a `codebase-guide` skill, its corroborated conventions (where shared code lives, error handling and logging style, validation style, test style, layering) are the project-specific standard for this section. Follow them instead of importing generic patterns from other stacks. If the guide conflicts with the code you read, the code wins: report the drift (section 7).
+13. **Performance-Aware by Existing Pattern:** avoid introducing a data-access or I/O call inside a loop, an unbounded fetch/read, or repeated expensive work per item/render when the project's established pattern already batches, paginates/limits, caches, or defers that work. Follow the mechanism the project already uses; do not add a new caching, pagination, or batching mechanism without the justification and approval in section 7. Do not apply generic performance advice that contradicts the code in front of you.
 
 ## 5. Mandatory Review Before Finishing
 
@@ -121,6 +124,11 @@ Before reporting the work as done, check the source files you **created or chang
 - [ ] Nontrivial logic blocks have **English** explanatory comments, without excessive commenting.
 - [ ] Identifier names, error messages, logs, and user-visible application text use **English** according to the rules.
 - [ ] The structure is modular and maintainable without overengineering.
+- [ ] Existing helpers, components, utilities, constants, and types were searched first and reused where they fit; anything newly created has a concrete reason, and no existing logic block was copied into a second place.
+- [ ] Inputs are validated at trust boundaries, and errors are handled and logged in the project's established style (no swallowed errors, no hardcoded secrets or config values that belong in configuration).
+- [ ] No new dependency, configuration mechanism, or performance mechanism (caching, pagination, batching) was introduced without justification and approval; no query/I/O-in-a-loop or unbounded fetch/read was introduced where the project's pattern avoids it.
+- [ ] If a changed file or function grew substantially, it was split along existing boundaries or the report states why it stays cohesive as it is.
+- [ ] Tests for the changed behavior were added or updated, following the nearest existing test style — or the report states why no test was added.
 - [ ] Outdated or incorrect old comments were fixed or removed.
 - [ ] Relevant tests/checks were run when available; report verification limits honestly.
 
@@ -149,7 +157,7 @@ This project uses nine workflow skills: `token-discipline`, `project-qa`, `featu
 | Switching model/session or resuming work | `handoff` (WRITE / READ) |
 | Changelog, commit, push, only when explicitly requested | `git-commit-push` (not shown in the skill list; load by ID) |
 
-Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
+Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_8.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_8.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
 
 ## 7. Exploration and Execution Efficiency
 
@@ -157,7 +165,7 @@ The full version is in the `token-discipline` skill.
 
 - Search first (`rg`/grep) before opening files. Read small ranges. Do not re-read unchanged files or repeat searches without new evidence.
 - Never read or print `.env`, credentials, keys, or tokens.
-- If the project has a `codebase-guide` skill, load it once before exploring code for tasks that need project knowledge, then follow its guidance about specialized skills or references. Do not load it for commits, handoffs, or trivial edits. If its content contradicts the code you read, the code is right: report the drift and suggest running the update-skill workflow.
+- If the project has a `codebase-guide` skill, load it once before exploring code for tasks that need project knowledge, then follow its guidance about specialized skills or references. Its corroborated conventions and anti-patterns, performance-sensitive paths, and configured verification commands are the project-specific standard for sections 4–5; apply them instead of generic advice. Do not load it for commits, handoffs, or trivial edits. If its content contradicts the code you read, the code is right: report the drift and suggest running the update-skill workflow.
 - Make the smallest change that solves the problem. No incidental refactors, no new dependencies without approval, no scope expansion without asking.
 - Find test/build/lint commands in the repo (manifest, scripts, Makefile, CI); do not invent commands. Run the narrowest check first and limit output.
 - No long-running servers or watch mode unless requested. No destructive commands, deployments, or production data changes without explicit approval.

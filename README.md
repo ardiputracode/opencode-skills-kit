@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.18)
+# OpenCode Skills — Full Set (v3.19)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -19,8 +19,8 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 | `token-discipline` | Any coding, debugging, refactoring, or code-review task | Keeps exploration, edits, output, and retries focused; does not replace task-specific instructions. |
 | `project-qa` | Asking how the current project works, where code lives, or what a change affects | Read-only; never edits files. |
 | `feature-planning` | A feature is large, cross-cutting, risky, or not yet clear | Creates a concise plan and waits for explicit approval; does not implement. |
-| `feature-workflow` | Adding or extending a feature | Implements small, low-risk changes directly; routes larger work through an approved plan. |
-| `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix. |
+| `feature-workflow` | Adding or extending a feature | Implements small, low-risk changes directly; routes larger work through an approved plan; reports reused vs newly created code and runs configured lint/typecheck when present. |
+| `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix; regression test shown red→green where feasible. |
 | `handoff` | The user requests a handoff, or work must stop under the Loop Guard | Writes or reads `.opencode/handoff.md`; does not reset or clean the working tree. |
 | `git-commit-push` | The user explicitly requests changelog, commit, push, or a clearly specified combination | Performs only the Git actions the user authorized; never assumes push. |
 | `design-spec` | Creating or updating `docs/ui/DESIGN-SPEC.md` from a requested theme, style, colors, fonts, or references | Reads APP-MAP first; waits for explicit approval; writes only the spec, never UI code or a second token source. |
@@ -32,7 +32,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.18` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.19` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -61,7 +61,7 @@ cp -R skills/* ~/.config/opencode/skills/
 
 ### Using these skills with generated codebase skills
 
-The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these nine workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.7 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_8.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_8.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these nine workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.8 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Since v5.8, a generated guide must also document — only where the traced code evidences them — corroborated conventions and anti-patterns, performance-sensitive paths (data-access/render loops, unbounded reads, and the batching/pagination/caching patterns actually in use), and the configured verification commands; areas without evidence are omitted, never padded with generic advice. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ### UI docs (needed for `design-spec` and `ui-workflow`)
 
@@ -193,11 +193,11 @@ If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` and
 
 Two prompts maintain the project knowledge skills in `<repo>/.opencode/skills/` (`codebase-guide` and, rarely, a few specialized ones). They are prompts, not skills, and you run them explicitly:
 
-- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md`
-- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md`
+- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_8.md`
+- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_8.md`
 
 ```text
-Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md and execute it. Start at Phase 0.
+Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_8.md and execute it. Start at Phase 0.
 ```
 
 (Use `@` with the file path, or paste the file's content. Edit `OUTPUT_LANGUAGE` at the top first if you want Bahasa Indonesia prose.)
@@ -216,7 +216,7 @@ Rules of thumb:
 - **One prompt per session, and never together with `ui-workflow`.** Both prompts are read-only analysis (no builds, no running the app, no Git changes besides reads) and only write under `.opencode/skills/`; `ui-workflow` runs the app and edits code and `docs/ui/`.
 - **Commit your source first** if you can. Both prompts stamp the result with the commit hash, and a clean tree makes the stamp reproducible.
 - **When to run which.** No `codebase-guide` yet: run Create. `feature-workflow` reported `Codebase guide: may need an update`, or a big redesign just finished: run Update.
-- **Division of labor.** `codebase-guide` explains how the code works (modules, flows, conventions, checks). `docs/ui/APP-MAP.md` is the UI inventory and regression baseline. The guide links to APP-MAP and does not copy it; the Update prompt never edits APP-MAP and will tell you when to refresh it with `ui-workflow` section C.
+- **Division of labor.** `codebase-guide` explains how the code works (modules, flows, corroborated conventions and anti-patterns, performance-sensitive paths, configured checks). It is the single project-specific source for those standards — do not duplicate them in a separate standards file. `docs/ui/APP-MAP.md` is the UI inventory and regression baseline. The guide links to APP-MAP and does not copy it; the Update prompt never edits APP-MAP and will tell you when to refresh it with `ui-workflow` section C.
 - **Recommended around a redesign:** Create the guide before Session 1 (cheaper, better inspection), run Update after the last redesign session, and refresh APP-MAP with section C.
 
 ### UI redesign, step by step (one session per phase)

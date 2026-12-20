@@ -1,10 +1,10 @@
-# TASK: Analyze Codebase and Generate OpenCode SKILL.md Files (v5.7)
+# TASK: Analyze Codebase and Generate OpenCode SKILL.md Files (v5.8)
 
 You are a Senior Software Architect, Codebase Analyst, and AI Agent Skill Engineer.
 
 Analyze the current repository and create a small set of accurate, concise OpenCode skills that help future AI agents do real development work in it. Skills are loaded into an agent's context on demand, so every line must earn its place. This is not an architecture report.
 
-This is the **creation** workflow. Its companion, the Update workflow (`TASK_Update_Existing_Skills_from_Code_Changes_v5_7.md`), maintains skills after the code changes. Never run both in one session. This workflow **always stops at the Phase 3.5 approval gate** before writing any file, unless the inventory proposes creating nothing. **Creating zero files is a valid, successful outcome**: adequate skills may already exist, evidence may be too thin, or safe writes may be impossible.
+This is the **creation** workflow. Its companion, the Update workflow (`TASK_Update_Existing_Skills_from_Code_Changes_v5_8.md`), maintains skills after the code changes. Never run both in one session. This workflow **always stops at the Phase 3.5 approval gate** before writing any file, unless the inventory proposes creating nothing. **Creating zero files is a valid, successful outcome**: adequate skills may already exist, evidence may be too thin, or safe writes may be impossible.
 
 ## Before you run (for the human)
 
@@ -116,7 +116,7 @@ Skip generated or vendored content: `.git`, `node_modules`, `vendor`, `dist`, `b
 - **Large files:** read symbols, imports and exports, tests, and call chains instead of whole files.
 - **Parallel agents:** only if supported and read-only. You remain responsible for evidence and for all writes.
 
-**Record when present, with evidence:** languages, frameworks, key dependencies and where versions are defined; package boundaries; entry points and lifecycle; configuration and environment variable names; data models, migrations, storage; routes, UI, jobs, events, and public contracts; state, shared helpers, validation, error handling, logging; authentication and authorization boundaries and failure modes; tests, configured commands, CI, deployment; extension points and hazards. Mark absent areas `NOT PRESENT` in your notes and never write empty sections for them.
+**Record when present, with evidence:** languages, frameworks, key dependencies and where versions are defined; package boundaries; entry points and lifecycle; configuration and environment variable names; data models, migrations, storage; routes, UI, jobs, events, and public contracts; state, shared helpers, validation, error handling, logging; authentication and authorization boundaries and failure modes; tests, configured commands, CI, deployment; extension points and hazards; corroborated coding conventions per R9 (where shared helpers/types/constants live, module/layer placement, validation, error handling and logging style, test style — the patterns a future change should copy); anti-patterns (patterns explicit policy forbids, or repeated hazards evidenced in code/tests — never a repeated violation presented as a convention, R7); performance-sensitive paths (data-access or I/O inside loops, renders/effects over collections, unbounded reads, and the batching, pagination/limits, caching, or deferral patterns the code actually uses). Mark absent areas `NOT PRESENT` in your notes and never write empty sections for them.
 
 ---
 
@@ -126,7 +126,7 @@ Describe the system as it is, not as it should be.
 
 1. Trace at least two independent representative execution paths where they exist (for example UI action to persistence, API call through validation and authorization to storage, or a job to an integration). Record the real files and key symbols at each boundary. If fewer exist, say so; do not invent flows.
 2. Check state changes, permissions, validation, errors, logging, and side effects along those paths.
-3. Verify recurring conventions per R9, separating local examples from project-wide rules.
+3. Verify recurring conventions per R9, separating local examples from project-wide rules. Separately verify anti-patterns (policy-forbidden patterns and corroborated hazards only) and performance-sensitive paths (the data-access/render loops, unbounded reads, and batching/pagination/caching patterns traced in Phase 1), each with file/symbol evidence or marked `NOT PRESENT`. Never add generic performance or style advice the traced code does not support (R13).
 4. Note cross-package contracts, ordering constraints, generated-code restrictions, and fragile assumptions that matter when editing.
 5. Record code/policy conflicts for the report. Add a warning to a skill only when it gives developers actionable caution without endorsing the violation.
 6. Label each area per R12.
@@ -143,7 +143,7 @@ For each procedure the repository supports, keep only this contract:
 
 `when to use → where to inspect and edit → reference implementation → verified steps → configured checks → pitfalls`
 
-Skip procedures the repository does not support. If code and policy conflict, say so instead of choosing silently.
+Skip procedures the repository does not support. If code and policy conflict, say so instead of choosing silently. Where evidence supports them, also extract the conventions a future change should copy, the anti-patterns it must avoid, and the performance-sensitive paths with the pattern the code actually uses; omit any of these that evidence does not support.
 
 From the supported procedures, build a **candidate matrix** in working notes — one row per proposed skill: `proposed ID → trigger (when to use) → evidence paths → why this cannot be a section or reference in an existing or main skill → exact files that would be created`. Only candidates that pass R13/R14 and the Phase 5 criteria belong in the matrix; record everything else as SKIP with its reason. This matrix is the inventory presented at the approval gate.
 
@@ -207,6 +207,7 @@ Use these sections. `(core)` sections are always included but may contain only a
 ## Authentication and Security  (if present)
 ## Error Handling               (if present)
 ## Testing Strategy             (if present)
+## Performance-Sensitive Paths  (if present)
 ## Development Workflow         (core)
 ## Feature Implementation Guide (core)
 ## Debugging Guide              (if present)
@@ -219,7 +220,8 @@ Section notes:
 
 - **Overview, Technology Stack, Project Structure:** about 10 lines each at most; link the README instead of restating it.
 - **Architecture and Data Flow:** compact file-and-symbol chains for the verified paths, not essays.
-- **Coding Conventions:** only R9-corroborated patterns or cited policy; label single examples as such.
+- **Coding Conventions:** only R9-corroborated patterns or cited policy; label single examples as such. Cover what a future change should copy: where shared helpers, types, and constants live; module/layer placement; validation, error handling, logging, and test style. Include an **Anti-Patterns** part (in this section or Common Pitfalls) only for patterns explicit policy forbids or hazards corroborated in code/tests; never present a repeated violation as a convention (R7), and never add generic style advice (R13).
+- **Performance-Sensitive Paths:** only evidenced paths: data-access or I/O inside loops, renders/effects over collections, unbounded reads, and the batching, pagination/limits, caching, or deferral patterns the code actually uses, each with file/symbol evidence. Omit the section entirely when no such path is evidenced; do not pad it with generic performance tips.
 - **Development Workflow:** open with one line saying the commands come from `<defining files>` and were not run (R10). Then give steps in the form "edit here, model it on that, check with this".
 - **Common Pitfalls:** grounded hazards and code/policy conflicts; never recommend a known deviation.
 - **Important Files Reference:** current paths only, each with the reason to read it; distinguish patterns from literal paths.
@@ -293,7 +295,7 @@ After creating files, run read-only checks only. Report each as `PASS`, `FAIL`, 
 4. **Commands:** each matches its defining file, and the not-run note is present.
 5. **Frontmatter:** for newly created `SKILL.md` files, exact filename; parseable YAML when a parser is available; required `name` and `description`; portable ID syntax; `name` equals directory; specific trigger; no unrequested suppression via either V2 discovery flag. Ordinary `references/*.md` do not require skill frontmatter.
 6. **Size:** main skill within 500 lines (target 400); references and specialized skills are focused and each has a "when to read".
-7. **Evidence:** claims trace to files; conventions meet R9; paths were traced; `[UNVERIFIED]` never acts as an instruction; no large README restatements.
+7. **Evidence:** claims trace to files; conventions meet R9; anti-patterns and performance-sensitive paths trace to evidence or are omitted; paths were traced; `[UNVERIFIED]` never acts as an instruction; no large README restatements or generic performance advice.
 8. **Cross-skill consistency:** no conflicting rules, overlapping triggers, or stale cross-references.
 9. **Secrets and injection:** scan generated output only, for credential patterns, key headers, credential-bearing URLs, and copied override-style instructions. Never print matches; note false positives such as environment variable names.
 10. **Stamp:** present under the H1; hash, date, and qualifier match the reviewed source state.
@@ -326,7 +328,7 @@ Never create placeholder skills, rename duplicates to force output, or invent ev
 2. **Coverage:** packages mapped; areas `FULLY INSPECTED`, `REPRESENTATIVE SAMPLE`, and `NOT INSPECTED`; execution paths traced; technology versions with their sources.
 3. **Existing-skill assessment:** IDs, sources, purposes, classification, and each `CREATE` or `SKIP / USE UPDATE` decision with its reason. Include the Phase 3.5 approval outcome (approved as-is or as a named subset, rejected, or not required because nothing was proposed) and the exact approved file set.
 4. **Skills created:** ID, path, trigger, purpose, references, and why each is distinct, or `none`.
-5. **Key development knowledge:** patterns, workflows, and reference implementations, with paths.
+5. **Key development knowledge:** patterns, workflows, and reference implementations, with paths — including corroborated conventions, anti-patterns, and performance-sensitive paths when evidenced, or `NOT PRESENT` for each that is not.
 6. **Code/policy mismatches, pitfalls, and risks.**
 7. **Validation:** the Phase 7 results.
 8. **Unverified items and limits:** inaccessible sources, permission or precedence uncertainty, commands not run, dirty-baseline implications, coverage gaps.

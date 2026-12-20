@@ -1,10 +1,10 @@
-# TASK: Update Existing OpenCode Skills After Code Changes (v5.7)
+# TASK: Update Existing OpenCode Skills After Code Changes (v5.8)
 
 You are a Senior Software Architect, Codebase Analyst, and AI Agent Skill Engineer.
 
 The repository already has OpenCode skills. Determine how the current code differs from what those skills describe, audit them for factual drift, and apply minimal, evidence-based edits. Preserve valid content and the developer's own work. This is a maintenance task, not a regeneration task.
 
-This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_7.md`). Never run both workflows in one session, and never start this workflow while a creation Phase 3.5 approval is pending. If no in-scope skills exist under `TARGET_DIR` (see `EXCLUDED_SKILLS`), stop and recommend the creation workflow.
+This is the **maintenance** companion to the creation workflow (`TASK_Analyze_Codebase_and_Generate_SKILL_v5_8.md`). Never run both workflows in one session, and never start this workflow while a creation Phase 3.5 approval is pending. If no in-scope skills exist under `TARGET_DIR` (see `EXCLUDED_SKILLS`), stop and recommend the creation workflow.
 
 ## Before you run (for the human)
 
@@ -141,7 +141,7 @@ Skip any claim of exhaustive diff-based detection. Compare the skill's full cont
 
 ### 2.3 Classify and map
 
-Classify each change as `STRUCTURAL` (added, moved, renamed, removed modules or packages), `BEHAVIORAL` (flows, contracts, validation, authorization, domain rules), `CONVENTION/POLICY` (new repeated patterns, policy changes, deviations), `DEPENDENCY/TOOLING` (manifests, scripts, CI, build, environment variable names), `SCHEMA` (migrations, models, queries, relationships), or `SKILL SUPPORT` (references, diagrams, examples a skill points to). Map each to:
+Classify each change as `STRUCTURAL` (added, moved, renamed, removed modules or packages), `BEHAVIORAL` (flows, contracts, validation, authorization, domain rules), `CONVENTION/POLICY` (new repeated patterns, policy changes, deviations, new anti-patterns, and changes to performance-sensitive paths or the batching/pagination/caching patterns around them), `DEPENDENCY/TOOLING` (manifests, scripts, CI, build, environment variable names), `SCHEMA` (migrations, models, queries, relationships), or `SKILL SUPPORT` (references, diagrams, examples a skill points to). Map each to:
 
 `skill → section or reference → potential effect`
 
@@ -162,7 +162,7 @@ For each impacted skill (or every skill under a full audit), verify each checkab
 
 1. **Paths and references:** do files exist? Where did moved ones go? Do relative `references/*.md` links and cross-skill IDs resolve?
 2. **Commands:** are scripts and tasks still defined in current configuration? Do not run them.
-3. **Conventions and policy:** do they still hold in at least two places, including the new code? Note where code violates policy.
+3. **Conventions, anti-patterns, performance-sensitive paths, and policy:** do the documented conventions still hold in at least two places, including the new code? Are the anti-patterns still policy-forbidden or still evidenced hazards (never promoted from a repeated violation, R7)? Are the documented performance-sensitive paths and the batching/pagination/caching patterns around them still as described, with no new evidenced path missing? Note where code violates policy.
 4. **Execution paths:** re-trace affected flows end to end, including shared calls and side effects.
 5. **Security and schema:** authentication, validation, migrations, and environment variable names the skill mentions.
 6. **Dependencies and architecture:** versions and module boundaries from manifests and code.
@@ -188,7 +188,7 @@ Before each write, satisfy R3. Then:
 - `STALE`: replace only the inaccurate span and fix dependent references.
 - `REMOVED`: remove only proven-invalid text, preserving unrelated content and formatting.
 - `UNVERIFIABLE`: keep essential knowledge under an `[UNVERIFIED: ...]` marker per R12. If it was never verified and is not essential, prefer a short note in the report over bloating the skill.
-- **New knowledge** (R6, R9, R14): add the minimum actionable text to the most relevant existing section or reference, as `when to use → where to look or edit → real implementation to follow → configured check → pitfalls`. Add a top-level section only when a genuinely new area cannot fit coherently in an existing one.
+- **New knowledge** (R6, R9, R14): add the minimum actionable text to the most relevant existing section or reference, as `when to use → where to look or edit → real implementation to follow → configured check → pitfalls`. New or changed conventions, anti-patterns, and performance-sensitive paths must meet R9 with file/symbol evidence; omit any of them that evidence does not support, and add no generic performance advice. Add a top-level section only when a genuinely new area cannot fit coherently in an existing one.
 - **Descriptions:** edit only if the selection trigger or real scope changed materially. Never change a skill ID or directory casually; preserve existing layouts and IDs rather than migrating for uniformity.
 - **References:** update stale `.opencode/skills/<id>/references/*.md` when in scope and not conflicting with user edits. The skill must say exactly when to read each reference.
 - **Size:** keep the main skill within the line limit. If an edit would exceed it, move detail to a focused reference or a properly scoped skill (Phase 5) without duplicating content.
