@@ -136,13 +136,14 @@ Before reporting the work as done, check the source files you **created or chang
 
 ## 6. Workflow Skills and Rule Priority
 
-This project uses nine workflow skills: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, `design-spec`, and `ui-workflow`. Sections 6–10 govern how to use them.
+This project uses ten workflow skills: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `handoff`, `git-commit-push`, `design-spec`, `ui-workflow`, and `external-research`. Sections 6–10 govern how to use them.
 
 - **Sections 1–5 apply in every workflow** and win over any skill or rule in sections 6–10, unless the user explicitly says otherwise.
 - File headers, function documentation, and comments (sections 2–3) in files that are actually created or changed are part of the deliverable, not scope creep. Do not touch other files just to add headers or comments. When editing a source file, read the top of the file so the header can be checked.
 - The section 5 review must be run by `feature-workflow` and `bugfix-workflow` before reporting done, and its result goes into the final report. `project-qa` is read-only and changes no files. `git-commit-push` does not edit source code: if a file about to be committed violates sections 2–3, report it and ask first; do not edit or commit silently.
 - The modularity principles (section 4) apply to code that is created or changed; do not refactor unrelated code.
 - If a skill is not available in this session, still follow sections 7–10.
+- When a task depends on third-party library facts and Context7 or Exa is available, load `external-research`. Both are optional; repository evidence wins and a missing tool never blocks the task.
 
 ### Choosing a skill
 
@@ -157,7 +158,7 @@ This project uses nine workflow skills: `token-discipline`, `project-qa`, `featu
 | Switching model/session or resuming work | `handoff` (WRITE / READ) |
 | Changelog, commit, push, only when explicitly requested | `git-commit-push` (not shown in the skill list; load by ID) |
 
-Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_8.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_8.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
+Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_9.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_9.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
 
 ## 7. Exploration and Execution Efficiency
 
