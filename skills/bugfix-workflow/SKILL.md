@@ -21,7 +21,7 @@ For a visual or layout defect, also follow `ui-workflow` section A: use the proj
 6. **Check the blast radius.** Search for direct callers, shared usage, and tests of the code being changed. Report similar patterns elsewhere. Fix other instances only when they are clearly part of the user's requested scope.
 7. **Make the minimal fix.** Change only what is needed. Do not refactor unrelated code, upgrade dependencies, swallow exceptions, disable checks, or delete tests to hide the failure.
 8. **Add a regression test** when the repository has a relevant test framework. Follow the nearest test convention. Where feasible, run it against the unfixed code first and confirm it fails (red), then confirm it passes after the fix (green); if the red state cannot be demonstrated (the test cannot run, or the defect is not testable this way), say why in the report instead of claiming it. Do not weaken the test to make it pass.
-9. **Verify.** Run the narrowest relevant test first, then related typecheck/lint or neighboring tests when warranted. Run the full suite only when shared code or the risk requires it.
+9. **Verify.** Run the narrowest relevant test first, then related typecheck/lint or neighboring tests when warranted. Run the full suite only when shared code or the risk requires it. When confirming the fix needs manual steps that automated tests cannot cover (prerequisites, several stages, or more than one role or machine), use `manual-runbook` after the checks; a small manual check stays inline in the report.
 10. **Handle failed verification.** Re-running the same check after a meaningful fix is expected. Attempt limits, stop signals, and the stop procedure come from the `token-discipline` Loop Guard; do not apply different limits here. When it fires, stop and use `handoff` WRITE if available.
 11. **Report** using the format below.
 
@@ -47,5 +47,6 @@ Do not change code merely to see whether a guess works.
 - **Cause:** file + function/component; state whether confirmed or suspected.
 - **Fix:** what changed and which files were touched.
 - **Verified:** exact commands/checks and results, or “not run” with the reason.
+- **Manual runbook:** path to the generated runbook, or `not needed` when automated checks and a short inline check cover the fix.
 - **Review:** result of the project `AGENTS.md` section 5 checklist on the changed files; name any item not met and why. Omit this line only when the project has no such checklist.
 - **Notes:** related risks, similar patterns, or required follow-up.

@@ -4,7 +4,7 @@ Step-by-step guide for redesigning a whole app with the `ui-workflow` skill. For
 
 ## Before you start
 
-1. The nine skills are installed (project-level `.opencode/skills/` or global), and a new OpenCode session was started so the skill list is refreshed.
+1. The workflow skills are installed (project-level `.opencode/skills/` or global), and a new OpenCode session was started so the skill list is refreshed.
 2. `docs/ui/` is copied into your project from `project-template/docs/ui/`.
 3. The project's `AGENTS.md` is `templates/AGENTS.project.md` (or merged with your own).
 4. Commit your own work first if you want a clean checkpoint. The agent creates the `ui-redesign` branch; it must leave uncommitted work alone and must not stash, reset, or clean the working tree. If the project is not a Git repository, make a backup copy before starting.

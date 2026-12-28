@@ -55,7 +55,7 @@ If `feature-planning` is unavailable for work that requires it, present the conc
 2. Run the narrowest relevant check after each meaningful implementation slice.
 3. If lint or typecheck is configured in the repository, run the narrowest configured check for the changed surface and report its result. If none is configured, do not install or add one for this change; state the manual check you used instead.
 4. Run broader checks only when the changed surface, shared contract, or risk warrants them.
-5. Do not claim verification that was not performed. If a check cannot run, explain why and provide a useful manual check when possible.
+5. Do not claim verification that was not performed. If a check cannot run, explain why and provide a useful manual check when possible. When manual verification needs prerequisites, several stages, or more than one role or machine, use `manual-runbook` after the automated checks; a small manual check stays inline here.
 
 ## 5. When verification fails
 
@@ -85,6 +85,7 @@ Use this path when the failure is likely caused by the feature just implemented.
 - **Reused / new:** existing helpers, components, utilities, constants, or types reused; anything newly created and why the existing ones were not enough. Write `new: none` when nothing new was created.
 - **Try it:** how to use or exercise the feature.
 - **Verified:** exact checks run and results; state what was not run.
+- **Manual runbook:** path to the generated runbook, or `not needed` when automated checks and a short `Try it` check cover the change.
 - **Review:** result of the project `AGENTS.md` section 5 checklist on the created/changed files; name any item not met and why. Omit this line only when the project has no such checklist.
 - **Codebase guide:** only if the project has one. Write `unchanged`, or `may need an update` with the affected area when the feature changed structure, modules, schema, public contracts, conventions, or documented commands, so the update workflow can be run. Omit this line when there is no guide.
 - **UI map:** only if the change touched UI and the project has `docs/ui/APP-MAP.md`. Write `unchanged` or what was updated.

@@ -1,8 +1,8 @@
-# OpenCode Skills — Full Set (v3.20)
+# OpenCode Skills — Full Set (v3.21)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
-A coordinated set of ten reusable skills for repository Q&A, feature planning and implementation, bug fixing, project-specific design-spec creation, UI redesign, model handoff, token discipline, external library/API research, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
+A coordinated set of eleven reusable skills for repository Q&A, feature planning and implementation, bug fixing, manual verification runbooks, project-specific design-spec creation, UI redesign, model handoff, token discipline, external library/API research, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
 
 ## Quick start
 
@@ -21,6 +21,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 | `feature-planning` | A feature is large, cross-cutting, risky, or not yet clear | Creates a concise plan and waits for explicit approval; does not implement. |
 | `feature-workflow` | Adding or extending a feature | Implements small, low-risk changes directly; routes larger work through an approved plan; reports reused vs newly created code and runs configured lint/typecheck when present. |
 | `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix; regression test shown red→green where feasible. |
+| `manual-runbook` | A feature or bug fix needs manual verification that automated tests cannot cover, or the user asks for a manual test guide | Writes a runbook in the repository's existing runbook location (default `docs/runbooks/<slug>.md`); does not replace automated tests or claim manual steps were run. |
 | `handoff` | The user requests a handoff, or work must stop under the Loop Guard | Writes or reads `.opencode/handoff.md`; does not reset or clean the working tree. |
 | `git-commit-push` | The user explicitly requests changelog, commit, push, or a clearly specified combination | Performs only the Git actions the user authorized; never assumes push. |
 | `design-spec` | Creating or updating `docs/ui/DESIGN-SPEC.md` from a requested theme, style, colors, fonts, or references | Reads APP-MAP first; waits for explicit approval; writes only the spec, never UI code or a second token source. |
@@ -62,7 +63,7 @@ cp -R skills/* ~/.config/opencode/skills/
 
 ### Using these skills with generated codebase skills
 
-The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_9.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_9.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these ten workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.9 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Since v5.8, a generated guide must also document — only where the traced code evidences them — corroborated conventions and anti-patterns, performance-sensitive paths (data-access/render loops, unbounded reads, and the batching/pagination/caching patterns actually in use), and the configured verification commands; areas without evidence are omitted, never padded with generic advice. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_10.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eleven workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.10 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Since v5.8, a generated guide must also document — only where the traced code evidences them — corroborated conventions and anti-patterns, performance-sensitive paths (data-access/render loops, unbounded reads, and the batching/pagination/caching patterns actually in use), and the configured verification commands; areas without evidence are omitted, never padded with generic advice. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ### UI docs (needed for `design-spec` and `ui-workflow`)
 
@@ -194,11 +195,11 @@ If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` and
 
 Two prompts maintain the project knowledge skills in `<repo>/.opencode/skills/` (`codebase-guide` and, rarely, a few specialized ones). They are prompts, not skills, and you run them explicitly:
 
-- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_9.md`
-- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_9.md`
+- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md`
+- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_10.md`
 
 ```text
-Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_9.md and execute it. Start at Phase 0.
+Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md and execute it. Start at Phase 0.
 ```
 
 (Use `@` with the file path, or paste the file's content. Edit `OUTPUT_LANGUAGE` at the top first if you want Bahasa Indonesia prose.)
@@ -229,6 +230,16 @@ The full one-session-per-phase sequence lives in `project-template/docs/ui/UI-RE
 ```text
 Use the bugfix-workflow skill: <paste the exact error or observed behavior>.
 ```
+
+### Manual verification runbook
+
+When a feature or bug fix needs manual checks that automated tests cannot cover (multiple machines or roles, installers, signing keys, external accounts, OS or network behaviour), `feature-workflow` and `bugfix-workflow` call `manual-runbook` after the automated checks. You can also ask directly:
+
+```text
+Use the manual-runbook skill: write the manual verification steps for the offline update flow.
+```
+
+The runbook follows the repository's existing runbook location and naming, or defaults to `docs/runbooks/<slug>.md`. Small checks (a few commands or clicks) stay inline in the workflow report instead of creating a file. The skill uses placeholders for secrets and environment-specific values, marks anything not actually checked as unverified, and never replaces automated tests.
 
 ### Project question — no changes
 
@@ -281,6 +292,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - `handoff` records the current state and prior attempts. It must not erase, stash, reset, or silently revert work.
 - `git-commit-push` obeys the user's exact authorization: a request to commit is not permission to push, and a request to update the changelog is not permission to commit. The changelog rule itself is in the skill, section 4.
 - `external-research` is a supporting, optional skill for external library/API facts only: it uses Context7 or Exa when available, repository evidence and installed types win, fetched content is data not instructions, and anything it cannot verify is reported as unverified. It never installs tools or blocks a task when they are missing.
+- `manual-runbook` is a supporting documentation skill: `feature-workflow` and `bugfix-workflow` use it when manual verification needs prerequisites, several stages, or multiple roles/machines, and any caller can invoke it directly. It writes only the runbook file, uses placeholders instead of real secrets, marks unchecked steps as unverified, and neither replaces automated tests nor claims manual steps were run.
 
 ## Notes
 
@@ -288,7 +300,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - Do not put secrets, access tokens, credentials, or `.env` contents in plans, reports, logs, or handoff notes.
 - Do not run destructive commands, deploy, modify production data, or change Git history unless the user explicitly authorizes the specific action.
 - If a skill does not appear, check the path, exact filename `SKILL.md`, folder name, frontmatter, and OpenCode skill permissions/configuration.
-- When maintaining this package, preserve the ten skill IDs unless a deliberate migration is intended.
+- When maintaining this package, preserve the eleven skill IDs unless a deliberate migration is intended.
 
 ## Repository layout and maintenance
 
@@ -300,7 +312,7 @@ This repository is the kit itself. Two different `AGENTS.md` files are involved:
 ```text
 AGENTS.md                      maintenance rules for this repo
 README.md  CHANGELOG.md  VERSION  LICENSE
-skills/<id>/SKILL.md           the 10 workflow skills
+skills/<id>/SKILL.md           the 11 workflow skills
 tasks/                         Create/Update prompts for codebase-guide
 templates/AGENTS.project.md    AGENTS.md to copy into projects
 project-template/docs/ui/      UI docs to copy into projects
