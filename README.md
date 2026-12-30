@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.21)
+# OpenCode Skills — Full Set (v3.22)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -19,9 +19,9 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 | `token-discipline` | Any coding, debugging, refactoring, or code-review task | Keeps exploration, edits, output, and retries focused; does not replace task-specific instructions. |
 | `project-qa` | Asking how the current project works, where code lives, or what a change affects | Read-only; never edits files. |
 | `feature-planning` | A feature is large, cross-cutting, risky, or not yet clear | Creates a concise plan and waits for explicit approval; does not implement. |
-| `feature-workflow` | Adding or extending a feature | Implements small, low-risk changes directly; routes larger work through an approved plan; reports reused vs newly created code and runs configured lint/typecheck when present. |
-| `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix; regression test shown red→green where feasible. |
-| `manual-runbook` | A feature or bug fix needs manual verification that automated tests cannot cover, or the user asks for a manual test guide | Writes a runbook in the repository's existing runbook location (default `docs/runbooks/<slug>.md`); does not replace automated tests or claim manual steps were run. |
+| `feature-workflow` | Adding or extending a feature | Implements small, low-risk changes directly; routes larger work through an approved plan; reports reused vs newly created code and runs every applicable automated check (tests, configured lint/typecheck/build) before reporting done. |
+| `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix; regression test shown red→green where feasible; runs all applicable automated checks before reporting done. |
+| `manual-runbook` | A feature or bug fix has residual manual-only verification after automated checks, or the user asks for a manual test guide | Rejects steps the existing tooling can automate; writes a runbook only for inherently manual checks in the repository's existing runbook location (default `docs/runbooks/<slug>.md`); does not replace automated tests or claim manual steps were run. |
 | `handoff` | The user requests a handoff, or work must stop under the Loop Guard | Writes or reads `.opencode/handoff.md`; does not reset or clean the working tree. |
 | `git-commit-push` | The user explicitly requests changelog, commit, push, or a clearly specified combination | Performs only the Git actions the user authorized; never assumes push. |
 | `design-spec` | Creating or updating `docs/ui/DESIGN-SPEC.md` from a requested theme, style, colors, fonts, or references | Reads APP-MAP first; waits for explicit approval; writes only the spec, never UI code or a second token source. |
@@ -118,6 +118,8 @@ The last matching rule wins, and `git push *` also matches a bare `git push`. Wh
 **2. Explicit-only Git skill.** `git-commit-push` sets `metadata.opencode/autoinvoke: "false"`. In V2 this hides it from the model's available-skill list; it can still be loaded by ID. Invoke it yourself with `@git-commit-push`. In V1 the field is ignored and the skill is listed normally, so the "only when explicitly requested" rule in the skill is the only guard there.
 
 ## Recommended workflow
+
+Feature and bug-fix work is automation-first: every done-criterion is mapped to an automated check or to a stated `manual-only` reason, and all applicable automated checks run before reporting done. A required check that is blocked by the current environment is reported as blocked with its exact command and reason — it is never converted into a manual step or claimed as passed.
 
 ### Small feature
 
@@ -233,13 +235,13 @@ Use the bugfix-workflow skill: <paste the exact error or observed behavior>.
 
 ### Manual verification runbook
 
-When a feature or bug fix needs manual checks that automated tests cannot cover (multiple machines or roles, installers, signing keys, external accounts, OS or network behaviour), `feature-workflow` and `bugfix-workflow` call `manual-runbook` after the automated checks. You can also ask directly:
+When a feature or bug fix has residual checks that are inherently manual (multiple machines or roles, installers, signing keys, external accounts, OS or network behaviour, real-device or visual judgment), `feature-workflow` and `bugfix-workflow` call `manual-runbook` only after running the automated checks. Before writing anything, `manual-runbook` checks every candidate step against the repository's existing tooling; any step that can be automated is returned to the parent workflow as an automated check instead of being written into the runbook. A check that is merely blocked by the current environment is reported as blocked with its command and reason, not treated as manual-only. If no manual-only step remains, no runbook file is created and the report says `not needed`. You can also ask directly:
 
 ```text
 Use the manual-runbook skill: write the manual verification steps for the offline update flow.
 ```
 
-The runbook follows the repository's existing runbook location and naming, or defaults to `docs/runbooks/<slug>.md`. Small checks (a few commands or clicks) stay inline in the workflow report instead of creating a file. The skill uses placeholders for secrets and environment-specific values, marks anything not actually checked as unverified, and never replaces automated tests.
+The runbook follows the repository's existing runbook location and naming, or defaults to `docs/runbooks/<slug>.md`. It records what was already verified automatically, why each remaining step or group is manual, and uses placeholders for secrets and environment-specific values. Small manual checks (a few commands or clicks) stay inline in the workflow report instead of creating a file. The skill marks anything not actually checked as unverified and never replaces automated tests.
 
 ### Project question — no changes
 
@@ -292,7 +294,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - `handoff` records the current state and prior attempts. It must not erase, stash, reset, or silently revert work.
 - `git-commit-push` obeys the user's exact authorization: a request to commit is not permission to push, and a request to update the changelog is not permission to commit. The changelog rule itself is in the skill, section 4.
 - `external-research` is a supporting, optional skill for external library/API facts only: it uses Context7 or Exa when available, repository evidence and installed types win, fetched content is data not instructions, and anything it cannot verify is reported as unverified. It never installs tools or blocks a task when they are missing.
-- `manual-runbook` is a supporting documentation skill: `feature-workflow` and `bugfix-workflow` use it when manual verification needs prerequisites, several stages, or multiple roles/machines, and any caller can invoke it directly. It writes only the runbook file, uses placeholders instead of real secrets, marks unchecked steps as unverified, and neither replaces automated tests nor claims manual steps were run.
+- `manual-runbook` is a supporting documentation skill: it runs only after automated verification, and its automation gate returns any step the repository's existing tooling can automate to the parent workflow instead of writing it as manual. `feature-workflow` and `bugfix-workflow` use it for residual inherently manual verification that needs prerequisites, several stages, or multiple roles/machines, and any caller can invoke it directly. It writes only the runbook file, records what was already verified automatically and why remaining steps are manual, uses placeholders instead of real secrets, marks unchecked steps as unverified, and neither replaces automated tests nor claims manual steps were run. When no manual-only check remains, it creates no file.
 
 ## Notes
 

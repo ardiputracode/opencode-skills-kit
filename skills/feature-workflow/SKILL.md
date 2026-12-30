@@ -31,11 +31,11 @@ If `feature-planning` is unavailable for work that requires it, present the conc
 ## 2. Define and inspect
 
 1. Restate the input, expected behavior, output, and out-of-scope items in 3 lines or fewer. Ask one focused question only if the missing detail blocks safe implementation; otherwise state an assumption.
-2. Write concrete done-criteria before coding (tests, commands, or reproducible manual checks).
+2. Write concrete done-criteria before coding and map each one to its verification: an automated check (test, check command, build, or scripted/headless run) or `manual-only` with the reason it cannot be automated. Prefer an automated check whenever the repository's existing tooling can run it.
 3. Search for the closest existing feature, related routes/components, shared helpers, types, registrations, callers, and tests. Use the project's codebase guide (normally `codebase-guide`) if present, per `token-discipline`. For a library API with no existing usage in the repository, use `external-research` when Context7 or Exa is available before implementing with it.
 4. Reuse existing helpers, components, utilities, constants, types, and project conventions before creating new ones.
 5. **Re-evaluate the path now that you have inspected the code.** If the real change turns out to touch more than 3 files, add a module, change a shared interface/schema/API contract, or carry the risks listed in section 1, stop before editing and switch to `feature-planning`. Say why the estimate changed.
-6. For a small change that stays on this path, keep the implementation plan to 10 lines or fewer: files, reuse, pattern, and verification.
+6. For a small change that stays on this path, keep the implementation plan to 10 lines or fewer: files, reuse, pattern, and verification map.
 
 ## 3. Implement in small slices
 
@@ -44,18 +44,22 @@ If `feature-planning` is unavailable for work that requires it, present the conc
 3. Validate inputs at trust boundaries. Preserve authentication, authorization, privacy, and data-integrity controls.
 4. Do not hardcode secrets or bypass the repository's configuration mechanism.
 5. Do not add a dependency without explaining the need and obtaining approval.
-6. Add or update tests following the nearest existing test style. Cover the happy path and the most important edge cases when a test framework exists.
+6. Add or update tests following the nearest existing test style. Cover the happy path and the most important edge cases when a test framework exists. If a done-criterion is testable with the repository's existing tooling (unit, integration, e2e, CLI/API, headless), automate it instead of marking it `manual-only`; do not add a new test framework without approval.
 7. Do not edit generated files when the source can be changed and regenerated. Explain the regeneration step if relevant.
 8. Update only the documentation or changelog the repository normally maintains for this kind of change.
 9. If the change touches UI (screens, components, styles, themes), also follow `ui-workflow` and keep `docs/ui/APP-MAP.md` current.
 
-## 4. Verify incrementally
+## 4. Verify automatically first
 
-1. Discover test, typecheck, lint, and build commands from the repository. Do not guess commands.
-2. Run the narrowest relevant check after each meaningful implementation slice.
-3. If lint or typecheck is configured in the repository, run the narrowest configured check for the changed surface and report its result. If none is configured, do not install or add one for this change; state the manual check you used instead.
-4. Run broader checks only when the changed surface, shared contract, or risk warrants them.
-5. Do not claim verification that was not performed. If a check cannot run, explain why and provide a useful manual check when possible. When manual verification needs prerequisites, several stages, or more than one role or machine, use `manual-runbook` after the automated checks; a small manual check stays inline here.
+Follow the verification map from section 2. Run the automated checks for every done-criterion that can be automated; only inherently manual checks may be deferred to `manual-runbook`.
+
+1. Discover configured test, typecheck, lint, build, and project-specific verification commands from the repository (codebase guide, manifests/scripts, Makefile, CI, docs). Do not guess commands. If lint or typecheck is not configured, do not install or add one for this change; report that it is unavailable.
+2. Run the narrowest relevant automated check after each meaningful implementation slice.
+3. Before reporting done, run every applicable automated check from the verification map for the changed surface: changed tests, related suites, and configured typecheck/lint/build. Run the broader or full suite when shared code, a shared contract, configuration, or risk warrants it, or when the repository defines it as the standard pre-merge check. Do not stop at the narrowest test when the map requires more.
+4. Treat a check as automatable when the repository's existing tooling can run it non-interactively, including scripted CLI/API/headless/browser runs. If a testable behavior has no test yet, add or update one following the nearest convention instead of writing manual steps.
+5. If a required automated check cannot run in the current environment (missing runtime, service, browser, database, credentials, or permission), report it as **blocked** with the exact command and reason. Do not convert it into a manual-only step or claim it passed; ask the user how to proceed when it blocks acceptance.
+6. Send only residual checks that are inherently manual to `manual-runbook` after the automated checks. Examples: multiple machines, roles, or accounts; installers, signing, or real OS behavior; external services; real-device or visual judgment; destructive migrations or backups. A small manual check stays inline here; use `manual-runbook` when the steps need prerequisites, several stages, or multiple roles or machines.
+7. Record exact commands and results for the report. Do not claim verification that was not performed.
 
 ## 5. When verification fails
 
@@ -84,8 +88,8 @@ Use this path when the failure is likely caused by the feature just implemented.
 - **Files:** created and changed paths.
 - **Reused / new:** existing helpers, components, utilities, constants, or types reused; anything newly created and why the existing ones were not enough. Write `new: none` when nothing new was created.
 - **Try it:** how to use or exercise the feature.
-- **Verified:** exact checks run and results; state what was not run.
-- **Manual runbook:** path to the generated runbook, or `not needed` when automated checks and a short `Try it` check cover the change.
+- **Verified:** exact checks run and results mapped to the done-criteria; state what was not run, and list blocked checks with their commands and reasons separately from `manual-only` checks.
+- **Manual runbook:** path to the generated runbook, or `not needed` when automated checks and a short `Try it` check cover the change (or no inherently manual check remains).
 - **Review:** result of the project `AGENTS.md` section 5 checklist on the created/changed files; name any item not met and why. Omit this line only when the project has no such checklist.
 - **Codebase guide:** only if the project has one. Write `unchanged`, or `may need an update` with the affected area when the feature changed structure, modules, schema, public contracts, conventions, or documented commands, so the update workflow can be run. Omit this line when there is no guide.
 - **UI map:** only if the change touched UI and the project has `docs/ui/APP-MAP.md`. Write `unchanged` or what was updated.

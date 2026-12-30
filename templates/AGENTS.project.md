@@ -130,7 +130,10 @@ Before reporting the work as done, check the source files you **created or chang
 - [ ] If a changed file or function grew substantially, it was split along existing boundaries or the report states why it stays cohesive as it is.
 - [ ] Tests for the changed behavior were added or updated, following the nearest existing test style — or the report states why no test was added.
 - [ ] Outdated or incorrect old comments were fixed or removed.
-- [ ] Relevant tests/checks were run when available; report verification limits honestly.
+- [ ] Every done-criterion is mapped to an automated check or to a stated `manual-only` reason, and all required automated checks for the changed surface (tests, configured typecheck/lint/build) were run.
+- [ ] Any required automated check that could not run is reported as blocked with its exact command and reason — not converted into a manual step and not claimed as passed.
+- [ ] Automatable checks were not downgraded into manual steps; any manual runbook contains only inherently manual verification.
+- [ ] Verification limits and unrun checks are reported honestly; no check is claimed as passed without evidence.
 
 **Do not consider a task done just because the code runs: the required file headers and comments are part of the deliverable.**
 
@@ -155,7 +158,7 @@ This project uses eleven workflow skills: `token-discipline`, `project-qa`, `fea
 | Create/update a design spec from APP-MAP and requested style, colors, fonts, or references (documentation only; approve before writing) | `design-spec` |
 | Changing the look: redesign, theme, layout, CSS, UI components (large redesign: `feature-planning` first) | `ui-workflow` |
 | Bug, error, crash, failing test | `bugfix-workflow` |
-| Manual verification of a feature or bug fix (prerequisites, several stages, or multiple roles/machines) | `manual-runbook` |
+| Residual manual-only verification after automated checks (prerequisites, several stages, or multiple roles/machines) | `manual-runbook` |
 | Switching model/session or resuming work | `handoff` (WRITE / READ) |
 | Changelog, commit, push, only when explicitly requested | `git-commit-push` (not shown in the skill list; load by ID) |
 
@@ -169,7 +172,7 @@ The full version is in the `token-discipline` skill.
 - Never read or print `.env`, credentials, keys, or tokens.
 - If the project has a `codebase-guide` skill, load it once before exploring code for tasks that need project knowledge, then follow its guidance about specialized skills or references. Its corroborated conventions and anti-patterns, performance-sensitive paths, and configured verification commands are the project-specific standard for sections 4–5; apply them instead of generic advice. Do not load it for commits, handoffs, or trivial edits. If its content contradicts the code you read, the code is right: report the drift and suggest running the update-skill workflow.
 - Make the smallest change that solves the problem. No incidental refactors, no new dependencies without approval, no scope expansion without asking.
-- Find test/build/lint commands in the repo (manifest, scripts, Makefile, CI); do not invent commands. Run the narrowest check first and limit output.
+- Find test/build/lint commands in the repo (manifest, scripts, Makefile, CI, codebase guide); do not invent commands. Run the narrowest check first and limit output, then run all automatable checks the change requires before reporting done. If a required automated check cannot run here, report it as blocked with its exact command and reason; do not convert it into a manual step.
 - No long-running servers or watch mode unless requested. No destructive commands, deployments, or production data changes without explicit approval.
 - Do not claim a check passed if it was not run.
 
