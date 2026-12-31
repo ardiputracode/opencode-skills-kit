@@ -1,6 +1,6 @@
 ---
 name: feature-planning
-description: Use before implementing a large, cross-cutting, risky, or ambiguous feature, including work spanning more than three files, a new module, data model/API/schema changes, or multi-screen UI flows. Produces a concise plan and waits for explicit approval.
+description: Use before implementing a large, cross-cutting, risky, or ambiguous feature, including work spanning more than five production source files, a new module, data model/API/schema changes, or multi-screen UI flows. Produces a concise plan and waits for explicit approval.
 ---
 
 # Feature Planning
@@ -11,14 +11,14 @@ Follow `token-discipline`. This skill creates or updates a plan only. Do not imp
 
 Use this skill before coding when one or more applies:
 
-- The likely change touches more than 3 files.
+- The likely change touches more than 5 production source files. Exclude tests, docs, plans, generated files, lockfiles, and manifests/config from this count; assess those through the risk criteria instead.
 - It adds a module or substantial subsystem.
 - It changes a data model, database schema, API contract, or shared interface.
 - It spans multiple screens or a multi-step user flow.
 - Requirements, acceptance criteria, or important constraints are ambiguous.
 - The change has meaningful security, data-integrity, migration, or compatibility risk.
 
-A small, low-risk change touching at most 3 files can go directly through `feature-workflow`.
+A small, low-risk change touching at most 5 production source files can go directly through `feature-workflow`, even when it crosses layers (for example a Tauri command's handler, registration, wrapper, and UI).
 
 For a UI redesign, `ui-workflow` section B gives the task template and saves the plan as `docs/plans/ui-redesign.md`.
 
@@ -28,7 +28,7 @@ For a UI redesign, `ui-workflow` section B gives the task template and saves the
 2. **Explore the existing project.** Find the closest existing feature and inspect relevant conventions, interfaces, tests, and configuration. Use the project's codebase guide (normally `codebase-guide`) if present, per `token-discipline`. Keep exploration focused; around 10 relevant file reads is a guideline, not a reason to omit necessary evidence.
 3. **Consider options.** Present at most 2 viable approaches with a concise trade-off, then recommend one. Skip the comparison if there is only one sensible approach. If an option depends on unverified library behavior, use `external-research` when Context7 or Exa is available, and record any remaining unverified assumption in Risks and open questions (step 6).
 4. **Describe the design.** Cover only applicable items: data model/schema and migration or compatibility impact; public interfaces and API signatures; UI flow and empty/loading/error states; validation, authorization, error handling, performance, and security.
-5. **Create ordered tasks.** Use at most 8 tasks. Each task must identify the files or components likely to change and a concrete verification method. Prefer an exact automated command discovered from the repository (codebase guide, manifests/scripts, Makefile, CI, docs); do not invent commands. Mark a task's verification as `manual-only` only when it is inherently manual or cannot be automated with the existing tooling (for example multiple machines or roles, real OS/installer behavior, an external account, or visual/device judgment), and state why; `manual-runbook` produces those steps during implementation. A check that is merely blocked by the current environment is not `manual-only`: record its command and the missing prerequisite instead.
+5. **Create ordered tasks.** Use at most 8 tasks. Each task must identify the files or components likely to change and a concrete verification method. Prefer an exact automated command discovered from the repository (codebase guide, manifests/scripts, Makefile, CI, docs); do not invent commands. Follow the verification gate in `token-discipline`: map each task to an automated check or a stated `manual-only` reason, and record any blocked check with its command and missing prerequisite. `manual-runbook` produces residual manual steps during implementation.
 6. **Record risks and open questions.** List up to 5 material risks or unresolved decisions. Do not pad the list with generic concerns.
 7. **Save the plan.** Use the repository's existing plan/spec directory if one exists; otherwise use `docs/plans/<feature-name>.md`. Keep the plan to about 60 lines or fewer. Do not overwrite an unrelated existing plan; inspect a matching plan and update it only when the user is continuing that same feature. Write the plan in English unless the user explicitly asks for Indonesian.
 8. **Mark it as draft.** Set `Status: draft` until the user approves. Do not treat silence or a request to “show the plan” as approval.

@@ -1,0 +1,25 @@
+/* Single-mode project: only a light token block exists. */
+:root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --input-bg: #FFFFFF;
+  --input-bg-in-card: #FFFFFF;
+  --text: #000000;
+  --text-2: #000000;
+  --text-muted: #000000;
+  --text-accent: #000000;
+  --brand: #000000;
+  --brand-hover: #000000;
+  --brand-accent: #000000;
+  --border-input: #000000;
+  --danger-solid: #000000;
+  --success: #000000;
+  --success-bg: #FFFFFF;
+  --warning: #000000;
+  --warning-bg: #FFFFFF;
+  --danger: #000000;
+  --danger-bg: #FFFFFF;
+  --info: #000000;
+  --info-bg: #FFFFFF;
+}

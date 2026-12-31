@@ -6,7 +6,7 @@
 ## 1. Overview
 - Purpose: <one sentence>
 - Users & context: <who, where, how often>
-- Platform: <web / Electron / other> · Run: `<cmd>` · Build: `<cmd>` · Test: `<cmd>`
+- Platform: <web / Electron / Tauri / other> · Run: `<cmd>` · Build: `<cmd>` · Test: `<cmd>`
 - Persistence & external services: <localStorage / DB / Firebase / Supabase / Jira / Open WebUI API…>
 
 ## 2. Stack

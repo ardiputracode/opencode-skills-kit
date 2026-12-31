@@ -1,0 +1,25 @@
+/* Single-mode project: only a dark token block exists. */
+:root[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #000000;
+  --input-bg: #000000;
+  --input-bg-in-card: #000000;
+  --text: #FFFFFF;
+  --text-2: #FFFFFF;
+  --text-muted: #FFFFFF;
+  --text-accent: #FFFFFF;
+  --brand: #000000;
+  --brand-hover: #000000;
+  --brand-accent: #FFFFFF;
+  --border-input: #FFFFFF;
+  --danger-solid: #000000;
+  --success: #FFFFFF;
+  --success-bg: #000000;
+  --warning: #FFFFFF;
+  --warning-bg: #000000;
+  --danger: #FFFFFF;
+  --danger-bg: #000000;
+  --info: #FFFFFF;
+  --info-bg: #000000;
+}

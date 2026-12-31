@@ -1,6 +1,9 @@
 # QA — Verification & Report
 
-Verify the **rendered** app, not the source. Use Playwright if present or addable as a dev dependency (for Electron: `_electron.launch()`). Keep scripts in `.ui-review/`, screenshots in `.ui-review/screenshots/`, baseline in `.ui-review/before/`. If you cannot run a browser or view images, say so and mark the affected items Not Verified.
+Verify the **rendered** app, not the source. Use Playwright if present or addable as a dev dependency (for Electron: `_electron.launch()`; for Tauri: see the Tauri QA section below). Keep scripts in `.ui-review/`, screenshots in `.ui-review/screenshots/`, baseline in `.ui-review/before/`. If you cannot run a browser, attach to the app, or view images, say so and mark the affected items Not Verified.
+
+## Running the app for QA
+- You may start the app or its dev server for a QA check even though AGENTS.md section 7 forbids leaving long-running servers. Start only what the check needs, stop it before finishing, and record the exact start command and that it was stopped. Never leave a dev server, watch mode, or app process running after QA.
 
 Naming: `<screen>__<theme>__<size>__<state>.png`
 
@@ -19,6 +22,12 @@ Naming: `<screen>__<theme>__<size>__<state>.png`
 - Add states where applicable: dialog open, dropdown open, empty, loading, error, validation, table with data, no-results, hover on primary button, keyboard focus.
 - Add axe-core if available (else computed-style + manual checks).
 
+## Tauri QA (desktop webview)
+Tauri apps run in the OS webview, not Electron, so choose a route that matches the platform and verify its current setup against the official Tauri/Playwright documentation before using it:
+- **Windows WebView2 via CDP (Playwright):** start the app with WebView2 remote debugging enabled for that run (for example through the WebView2 additional-browser-arguments environment/configuration used by the project), connect Playwright with `chromium.connectOverCDP()` to the local debugging endpoint, then run the Tier 1/2 checks. Keep the endpoint local, never ship debugging flags in production builds, and stop the app and any helper process when QA ends. This gives DOM, console, overflow, and accessibility checks similar to a browser.
+- **`tauri-driver` (WebDriver):** use for app startup and native-window flows. Install `tauri-driver`; on Windows it uses a matching Microsoft Edge Driver (`msedgedriver.exe`) on `PATH` or passed with `--native-driver`; Linux needs the WebKitWebDriver/display setup described by Tauri. It supports Windows and Linux natively, not macOS.
+- If the tooling or driver is missing, or the flow cannot be exercised through the selected route, mark those items Not Verified with the exact reason instead of claiming the desktop app was tested.
+
 ## Theme tests (once, app-wide; only mechanisms the project defines)
 1. For each mode/switching mechanism the project defines: select it, reload → selection restored and appearance correct, **no flash** where the project has an anti-flash contract (screenshot immediately after load or check the resolved theme attribute before first paint).
 2. If the project defines a system-following mode: emulate the OS light/dark schemes → appearance follows live; current page and typed input preserved.
@@ -26,7 +35,7 @@ Naming: `<screen>__<theme>__<size>__<state>.png`
 If the project defines no theme switching, record these as not applicable instead of inventing modes.
 
 ## Contrast check (run after any token change, in every mode the project defines)
-`node docs/ui/tools/contrast-check.mjs <path to the CSS file(s) holding the tokens>` — needs only Node, no browser. Use it as evidence only when the project already uses the token names/selectors it understands (its standard names and `:root[data-theme="dark"]` / `[data-theme="light"]` blocks); it checks the pairs in DESIGN-SPEC §9 and exits 1 on any FAIL. Fix the token and rerun. For custom names/pairings the tool cannot check, verify manually in the browser and report the tool result as unsupported, never rename project tokens to fit the tool.
+`node docs/ui/tools/contrast-check.mjs <path to the CSS file(s) holding the tokens>` — needs only Node, no browser. Use it as evidence only when the project already uses the token names/selectors it understands (its standard names and `:root[data-theme="dark"]` / `[data-theme="light"]` blocks). It checks each supported block that exists: both modes when both are present, or the single defined mode when only one is present. It checks the pairs in DESIGN-SPEC §9 and exits 1 on any FAIL, or on **Not Verified** when no supported theme block or zero recognized token pairs are found. Fix the token and rerun. A `WARN` or partial result is not full coverage. For custom names/pairings the tool cannot check, verify manually in the browser and report the tool result as unsupported, never rename project tokens to fit the tool.
 
 ## Regression
 - Run existing build, lint, tests; compare with the baseline in APP-MAP §9.

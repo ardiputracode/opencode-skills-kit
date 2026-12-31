@@ -1,0 +1,10 @@
+/* Both theme blocks exist, but none of the tokens use names the tool recognizes. */
+:root[data-theme="dark"] {
+  --background: #000000;
+  --foreground: #FFFFFF;
+}
+
+:root[data-theme="light"] {
+  --background: #FFFFFF;
+  --foreground: #000000;
+}

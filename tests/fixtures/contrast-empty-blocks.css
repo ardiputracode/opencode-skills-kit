@@ -1,0 +1,6 @@
+/* Supported theme blocks exist but contain no tokens. */
+:root[data-theme="dark"] {
+}
+
+:root[data-theme="light"] {
+}

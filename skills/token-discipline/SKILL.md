@@ -30,7 +30,7 @@ Efficiency guardrails, not permission to skip necessary evidence or verification
 13. Discover test/build/lint commands from manifests, scripts, `Makefile`, CI config, `AGENTS.md`, or docs. Never invent commands.
 14. Run the narrowest relevant check first; broaden only when the changed surface or risk requires it.
 15. Keep output small: the relevant error and a short tail, not full logs.
-16. Do not start long-running servers, watch modes, or interactive processes unless asked. If a command hangs, stop it once, report, and do not poll.
+16. Do not start long-running servers, watch modes, or interactive processes unless asked. During UI/QA, an app or dev server may be started for a check and must be stopped before finishing; never leave it running. If a command hangs, stop it once, report, and do not poll.
 17. Never run destructive commands or modify production data without explicit approval.
 
 ## Reasoning and reporting
@@ -38,6 +38,14 @@ Efficiency guardrails, not permission to skip necessary evidence or verification
 18. Keep plans concise and separate facts from hypotheses. Think carefully for architecture, root cause, security, or data integrity; stay brief for mechanical edits. Do not re-derive decisions already in an approved plan or handoff note unless new evidence contradicts them.
 19. In long tasks, write a compact state note at a checkpoint: goal, done, key decisions, next step.
 20. Final report: what changed, files touched, checks run with results, remaining limits. Never claim a check passed if it was not run.
+
+## Verification gate
+
+This is the single source for the automation-first rule; other skills and the project `AGENTS.md` refer here.
+
+- Map every done-criterion to an automated check (test, check command, build, or scripted/CLI/API/headless run) or a stated `manual-only` reason when existing tooling cannot automate it. Run all applicable automated checks for the changed surface before reporting done; never install a test framework just for the change.
+- A required check that cannot run here is **blocked**: report its exact command and reason, never downgrade it to manual-only, and never claim it passed. Ask the user when it blocks acceptance.
+- Report partial coverage and warnings honestly. Only inherently manual checks go to `manual-runbook`; if none remain, no runbook is needed.
 
 ## Loop Guard
 

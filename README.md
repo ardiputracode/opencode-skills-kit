@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.22)
+# OpenCode Skills — Full Set (v3.23)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -32,9 +32,9 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 ## Install
 
-Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/` and `tests/` are repo only; they are not in the extracted ZIP).
+Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/`, `tests/`, and `evals/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.20` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.23` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Project-level install — Windows PowerShell
 
@@ -127,7 +127,7 @@ Feature and bug-fix work is automation-first: every done-criterion is mapped to 
 Use the feature-workflow skill: add a Copy button to the result panel.
 ```
 
-A low-risk change touching at most three files can proceed with a brief plan. Larger or cross-cutting work is routed to `feature-planning` and pauses until the plan is explicitly approved.
+A low-risk change touching at most five production source files (tests, docs, plans, generated files, lockfiles, and manifests/config excluded) can proceed with a brief plan, including small cross-layer features such as a Tauri command. Larger or cross-cutting work is routed to `feature-planning` and pauses until the plan is explicitly approved.
 
 ### Larger feature
 
@@ -163,7 +163,7 @@ Write that spec only, run the available token contrast check, and report what re
 Do not implement UI changes.
 ```
 
-The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately — with every concrete value tagged by source — then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. No starter spec is shipped and the skills supply no default palette, fonts, theme modes, scales, or token names: values come from the project's existing code/spec, APP-MAP's purpose/tasks, your direction/references, or labelled purpose-based proposals you select. An existing spec keeps its token names/selectors and defined modes unless an explicit migration is approved; custom values require a compatibility/token migration note, and every mode the project defines must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). The contrast check can read CSS blocks directly (`node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`) only when the project already uses the token names/selectors it understands; warnings for missing/unsupported pairs are not full verification, and project tokens are never renamed to fit the tool. Only when you ask for research/references or a concrete need arises, and if the companion `ui-ux-pro-max` skill is installed, `design-spec` consults it (one design-system search built from APP-MAP, plus targeted domain/stack searches only for that need); its results are proposals that become tokens only if you explicitly adopt them into the project's names/modes, never a second token source (no `--persist`/`--tokens`/`--preview`). Its search script needs Python 3.x; if Python is missing, the agent notes it and continues without the external research.
+The skill reads APP-MAP and the linked styling code, so you do not need to repeat the app description. It presents observed facts, your requests, proposals, and unknowns separately — with every concrete value tagged by source — then waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`. No starter spec is shipped and the skills supply no default palette, fonts, theme modes, scales, or token names: values come from the project's existing code/spec, APP-MAP's purpose/tasks, your direction/references, or labelled purpose-based proposals you select. An existing spec keeps its token names/selectors and defined modes unless an explicit migration is approved; custom values require a compatibility/token migration note, and every mode the project defines must be checked. Spec approval is not implementation approval — later UI work still follows `ui-workflow` (and planning for a large redesign). The contrast check can read CSS blocks directly (`node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md`) only when the project already uses the token names/selectors it understands. It checks whichever supported mode block exists (one or both), reports **Not Verified** with a non-zero exit when no supported block or zero recognized token pairs are found, and treats warnings for missing/unsupported pairs as incomplete coverage, not full verification; project tokens are never renamed to fit the tool. Only when you ask for research/references or a concrete need arises, and if the companion `ui-ux-pro-max` skill is installed, `design-spec` consults it (one design-system search built from APP-MAP, plus targeted domain/stack searches only for that need); its results are proposals that become tokens only if you explicitly adopt them into the project's names/modes, never a second token source (no `--persist`/`--tokens`/`--preview`). Its search script needs Python 3.x; if Python is missing, the agent notes it and continues without the external research.
 
 ### UI change or redesign
 
@@ -189,7 +189,7 @@ After reviewing the plan:
 The plan is approved. Use feature-workflow to implement task 1 only, following ui-workflow. Stop after verification.
 ```
 
-Repeat per task in a new session. See the next section for the full sequence. Run the contrast check yourself at any time: `node docs/ui/tools/contrast-check.mjs <token css file>`.
+Repeat per task in a new session. See the next section for the full sequence. Run the contrast check yourself at any time: `node docs/ui/tools/contrast-check.mjs <token css file>`. QA covers browser, Electron, and Tauri apps: on Windows, attach Playwright to WebView2 over CDP or use `tauri-driver` (see `docs/ui/QA.md`). QA may start the app or a dev server for a check but must stop it before finishing.
 
 If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` and `ui-workflow` consult it only when you ask for research/references or a concrete component need (charts, icons, form validation, focus behavior) cannot be answered from APP-MAP, the project spec/code, and your direction. Existing project facts, `DESIGN-SPEC.md`, and your explicit choices still win — only suggestions you explicitly adopt are translated into the project's token names/modes and checked; never use its `--persist`/`--tokens`/`--preview` modes. That skill needs Python 3.x for its search script; if Python is missing, the agent notes it and continues without the external research.
 
@@ -304,6 +304,10 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - If a skill does not appear, check the path, exact filename `SKILL.md`, folder name, frontmatter, and OpenCode skill permissions/configuration.
 - When maintaining this package, preserve the eleven skill IDs unless a deliberate migration is intended.
 
+## Behavior evals (repo only)
+
+`scripts/check-consistency.mjs` verifies repository consistency; it cannot prove a model follows the instructions. The `evals/` folder has 10 behavior scenarios (commit-only, changelog-only, draft-plan stop, blocked checks, Loop Guard, small Tauri-style feature, missing UI docs, unrecognized contrast tokens, single-mode contrast, and QA dev server) with fixtures, prompts, pass/fail criteria, and a results matrix in `evals/RESULTS.md`. Run each scenario in a fresh throwaway project and fresh session, record the exact model/version and evidence, and never claim a pass that was not executed. The scenarios cover Muse Glimmer and Qwen4; they are not run in CI.
+
 ## Repository layout and maintenance
 
 This repository is the kit itself. Two different `AGENTS.md` files are involved:
@@ -320,11 +324,12 @@ templates/AGENTS.project.md    AGENTS.md to copy into projects
 project-template/docs/ui/      UI docs to copy into projects
 scripts/check-consistency.mjs  repo consistency check
 tests/                         contrast tool tests (repo only)
+evals/                         behavior scenarios and results (repo only)
 .github/workflows/             CI checks (repo only)
 extras/                        archive, not installed
 ```
 
-Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, and that `VERSION`, the README title and `CHANGELOG.md` agree. The second covers the shipped contrast tool, including a repo-only passing-token fixture. CI runs the same consistency check and contrast-tool tests; there is no shipped starter `DESIGN-SPEC.md` left to contrast-check. Test skill changes in a throwaway project, not in this repo.
+Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, that `VERSION`, the README title/the release-folder reference and `CHANGELOG.md` agree, and that the eval scenarios/results files exist. The second covers the shipped contrast tool, including fixtures for failing, passing, single-mode, empty-block, and unrecognized-token cases. CI runs the same consistency check and contrast-tool tests; behavior evals need live models and are run separately. There is no shipped starter `DESIGN-SPEC.md` left to contrast-check. Test skill changes in a throwaway project, not in this repo.
 
 ## License
 

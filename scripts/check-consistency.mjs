@@ -69,6 +69,10 @@ if (title !== version) fail(`README title version "${title}" differs from VERSIO
 else pass(`README title matches VERSION ${version}`);
 if (!new RegExp(`^## ${version.replace(/\./g, '\\.')}\\b`, 'm').test(read('CHANGELOG.md'))) fail(`CHANGELOG.md has no entry for ${version}`);
 else pass(`CHANGELOG.md has entry for ${version}`);
+const releaseFolders = [...read('README.md').matchAll(/opencode-skills-full-v(\d+(?:\.\d+)+)/g)].map((m) => m[1]);
+if (releaseFolders.length === 0) warn('README.md: no opencode-skills-full-v<version> reference found');
+else if (releaseFolders.some((v) => v !== version)) fail(`README.md: release folder version ${[...new Set(releaseFolders)].join(', ')} differs from VERSION ${version}`);
+else pass(`README.md: release folder version matches VERSION ${version}`);
 
 // 6. UI documents required in the project template.
 const uiFiles = ['RULES.md', 'CREATE-DESIGN-SPEC.md', 'QA.md', 'APP-MAP.template.md', 'tools/contrast-check.mjs'];
@@ -78,6 +82,14 @@ if (missingUi.length) {
 } else {
   pass('project-template/docs/ui files present');
 }
+
+// 7. Behavior evaluation scenarios (repo-only, configurable count 8-10).
+const evalDir = join(root, 'evals', 'scenarios');
+const scenarioFiles = existsSync(evalDir) ? readdirSync(evalDir).filter((f) => /^\d\d-.*\.md$/.test(f)).sort() : [];
+if (scenarioFiles.length < 8 || scenarioFiles.length > 10) fail(`evals/scenarios: expected 8-10 numbered scenario files, found ${scenarioFiles.length}`);
+else pass(`evals/scenarios: ${scenarioFiles.length} scenario files present`);
+if (!existsSync(join(root, 'evals', 'RESULTS.md'))) fail('evals/RESULTS.md missing');
+else pass('evals/RESULTS.md present');
 
 console.log(`\n${fails} fail, ${warns} warn`);
 process.exit(fails ? 1 : 0);

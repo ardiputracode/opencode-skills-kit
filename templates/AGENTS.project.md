@@ -59,13 +59,26 @@ Side effects: Changing the contents of the destination directory and generating 
 #>
 ```
 
+### Required example: Rust
+
+```rust
+//! Purpose: Managing file synchronization from the source directory to the destination.
+//! Responsibility: Validating paths, determining changes, and verifying copy results.
+//! Side effects: Creating or updating files in the destination directory.
+
+/// Copies changed files and verifies the copied output.
+pub fn sync_changed_files(source_dir: &Path, destination_dir: &Path) -> Result<(), SyncError> {
+    // ...
+}
+```
+
 ## 3. Function, Method, and Logic Comments
 
 ### Function documentation
 
 - You MUST document **new or changed** functions/methods that have nontrivial logic, take important parameters, are used by other modules, or have side effects.
 - Explain the **purpose/use**, important parameters, the return value (if any), and relevant side effects or error behavior.
-- Use the idiomatic documentation format of the language, for example JSDoc, Python docstrings, PowerShell comment-based help, or XML documentation.
+- Use the idiomatic documentation format of the language, for example JSDoc, Python docstrings, PowerShell comment-based help, Rust `///` doc comments, or XML documentation.
 - Explanation language: **English**. Identifiers (`sourcePath`, `destinationPath`, `Promise`, `SHA-256`, and so on) stay **English**.
 - Very simple functions (for example a one-line getter) do not need long comments when the name makes the intent clear.
 
@@ -130,9 +143,7 @@ Before reporting the work as done, check the source files you **created or chang
 - [ ] If a changed file or function grew substantially, it was split along existing boundaries or the report states why it stays cohesive as it is.
 - [ ] Tests for the changed behavior were added or updated, following the nearest existing test style — or the report states why no test was added.
 - [ ] Outdated or incorrect old comments were fixed or removed.
-- [ ] Every done-criterion is mapped to an automated check or to a stated `manual-only` reason, and all required automated checks for the changed surface (tests, configured typecheck/lint/build) were run.
-- [ ] Any required automated check that could not run is reported as blocked with its exact command and reason — not converted into a manual step and not claimed as passed.
-- [ ] Automatable checks were not downgraded into manual steps; any manual runbook contains only inherently manual verification.
+- [ ] Every done-criterion is mapped to an automated check or a stated `manual-only` reason, and all required automated checks for the changed surface (tests, configured typecheck/lint/build) were run. The full verification gate is in `token-discipline`: blocked checks are reported with their exact command and reason, never downgraded to manual, and never claimed as passed.
 - [ ] Verification limits and unrun checks are reported honestly; no check is claimed as passed without evidence.
 
 **Do not consider a task done just because the code runs: the required file headers and comments are part of the deliverable.**
@@ -172,9 +183,8 @@ The full version is in the `token-discipline` skill.
 - Never read or print `.env`, credentials, keys, or tokens.
 - If the project has a `codebase-guide` skill, load it once before exploring code for tasks that need project knowledge, then follow its guidance about specialized skills or references. Its corroborated conventions and anti-patterns, performance-sensitive paths, and configured verification commands are the project-specific standard for sections 4–5; apply them instead of generic advice. Do not load it for commits, handoffs, or trivial edits. If its content contradicts the code you read, the code is right: report the drift and suggest running the update-skill workflow.
 - Make the smallest change that solves the problem. No incidental refactors, no new dependencies without approval, no scope expansion without asking.
-- Find test/build/lint commands in the repo (manifest, scripts, Makefile, CI, codebase guide); do not invent commands. Run the narrowest check first and limit output, then run all automatable checks the change requires before reporting done. If a required automated check cannot run here, report it as blocked with its exact command and reason; do not convert it into a manual step.
-- No long-running servers or watch mode unless requested. No destructive commands, deployments, or production data changes without explicit approval.
-- Do not claim a check passed if it was not run.
+- Find test/build/lint commands in the repo (manifest, scripts, Makefile, CI, codebase guide); do not invent commands. Run the narrowest check first and limit output, then follow the verification gate in `token-discipline` before reporting done.
+- No long-running servers or watch mode unless requested, except that `ui-workflow`/QA may start the app or a dev server for a check and must stop it before finishing. No destructive commands, deployments, or production data changes without explicit approval.
 
 ## 8. Loop Guard
 
@@ -191,30 +201,8 @@ The full version is in the `token-discipline` skill.
 
 ## 10. UI Work Rules
 
-Applies to every UI, CSS, or layout change, including redesigns through the `ui-workflow` skill (supporting files are in `docs/ui/`). Sections 1–5 still win if they conflict with this section.
+Applies to every UI, CSS, layout, or theme change, including redesigns through `ui-workflow`. Sections 1–5 still win if they conflict. The full procedure, QA, and design-research rules live in `ui-workflow` and `docs/ui/` (`APP-MAP.md`, `DESIGN-SPEC.md`, `RULES.md`, `QA.md`).
 
-- Before **any UI/CSS/layout change**, read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md`. If `APP-MAP.md` does not exist yet (only `APP-MAP.template.md`), fill it from the actual code before changing the UI.
-- For a missing or custom design spec, use `design-spec` after APP-MAP is current. The kit ships no starter `DESIGN-SPEC.md`, so its absence on a fresh install is expected until `design-spec` creates it in this project. It reads APP-MAP, proposes the design and exact file changes, and waits for explicit approval before writing only `docs/ui/DESIGN-SPEC.md` (see `docs/ui/CREATE-DESIGN-SPEC.md`). This documentation-only step does not authorize UI changes or trigger redesign branch/build/rendered-QA requirements; implementation still follows the normal approval and verification rules.
-- Use the existing design tokens (CSS variables). Do not hardcode colors and do not add a second theme mechanism.
-- When `ui-ux-pro-max` is installed, consult it as research input only when the user asks for research/references or a concrete need cannot be answered from APP-MAP, the project spec/code, and the user's direction. It is never authority: existing project facts, `DESIGN-SPEC.md`, and the user's explicit choices win, and only user-adopted suggestions are translated into the project's existing token names/selectors and defined theme modes and contrast-checked. Research must never introduce kit-default token names, theme modes, fonts, or values, and `--persist`/`--tokens`/`--preview` must never create a second token source. Its search script needs Python 3; never install software for it - if missing, note it and continue. Keep queries generic (no secrets, private data, or local paths).
-- Follow the conventions in APP-MAP §8 for new screens/components.
-- Do not break any feature in APP-MAP §5. If you add, move, or remove a feature/screen, update APP-MAP in the same change.
-- A new runtime dependency needs justification (reason, function, why existing ones are not enough, risk) and approval per section 7. Dev dependencies for QA (Playwright, axe-core) are considered approved when the user asks for a redesign through `ui-workflow`.
-- After the change: run the build, check every visual mode this project defines, then add one line to APP-MAP §11 (change log).
-- A large redesign is a large feature: start with `feature-planning`, work one task or phase per session, and use `handoff` when switching sessions or models.
-
-### UI text and language
-
-- Keep existing UI text as it is; do not translate or rewrite it just because of the redesign (per the exception in section 1). If a label must change for layout reasons, record it in APP-MAP §10.
-- **New** UI text must be English (section 1.5), even if the existing text on that screen uses another language.
-
-### Git during a redesign
-
-- Do the redesign on a new branch (`ui-redesign`); creating this branch is considered requested when the user asks for a redesign through `ui-workflow`. Commits and pushes still happen only when explicitly requested (section 9).
-- Put the `.ui-review/` folder (QA scripts and screenshots) in `.gitignore` without overwriting existing rules.
-
-### Code and documentation
-
-- Source files created or changed during the redesign still require headers, function documentation, and comments per sections 2–3, and the section 5 review before reporting done.
-- Kit documentation files (`docs/ui/*.md`) do not need code headers.
-- The section 8 Loop Guard applies. The visual iteration limit (max 3 per screen, except critical defects) follows `docs/ui/RULES.md`.
+- Before **any UI/CSS/layout change**, read `docs/ui/APP-MAP.md` and `docs/ui/DESIGN-SPEC.md`. If APP-MAP is missing or stale, run `ui-workflow` section C first. If the spec is missing or a custom direction is requested, use `design-spec` after APP-MAP is current and wait for explicit approval before writing only `docs/ui/DESIGN-SPEC.md`; spec approval does not authorize UI implementation. Never invent a palette, mode, font, or token name.
+- Use only the project's existing design tokens and theme mechanism. Preserve every feature in APP-MAP §5 and update APP-MAP in the same change. New runtime dependencies need justification and approval per section 7; QA dev tooling, `ui-ux-pro-max` research, and branch/QA rules are in `ui-workflow`.
+- A large redesign is a large feature: plan first with `feature-planning`, work one task per session, use `handoff` across sessions, and work on branch `ui-redesign` (creating it is requested when the user asks for a redesign). Do not leave QA servers running; commits/pushes still only when explicitly requested (section 9).

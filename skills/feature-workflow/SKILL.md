@@ -11,14 +11,14 @@ Follow `token-discipline` throughout. This workflow is for feature work, not ind
 
 Use `feature-planning` first, and wait for explicit approval, if any of these apply:
 
-- The likely change touches more than 3 files.
+- The likely change touches more than 5 production source files. Exclude tests, docs, plans, generated files, lockfiles, and manifests/config from this count; assess those through the risk criteria instead.
 - It adds a module or substantial subsystem.
 - It changes a data model, database schema, API contract, or shared interface.
 - It spans multiple screens or a multi-step UI flow.
 - Requirements or acceptance criteria are materially ambiguous.
 - It carries meaningful security, data-integrity, migration, or compatibility risk.
 
-For a low-risk change touching at most 3 files, continue with this workflow using a brief plan. Do not force a planning phase for a genuinely small change.
+For a low-risk change touching at most 5 production source files, continue with this workflow using a brief plan. Do not force a planning phase for a genuinely small change, including a small cross-layer feature such as a Tauri command (handler, registration, wrapper, UI) with its test.
 
 If a matching plan already exists, read it. Follow it only if its scope matches the request and it is approved:
 
@@ -31,10 +31,10 @@ If `feature-planning` is unavailable for work that requires it, present the conc
 ## 2. Define and inspect
 
 1. Restate the input, expected behavior, output, and out-of-scope items in 3 lines or fewer. Ask one focused question only if the missing detail blocks safe implementation; otherwise state an assumption.
-2. Write concrete done-criteria before coding and map each one to its verification: an automated check (test, check command, build, or scripted/headless run) or `manual-only` with the reason it cannot be automated. Prefer an automated check whenever the repository's existing tooling can run it.
+2. Write concrete done-criteria before coding and map each one to its verification: an automated check or `manual-only` with the reason, per the verification gate in `token-discipline`.
 3. Search for the closest existing feature, related routes/components, shared helpers, types, registrations, callers, and tests. Use the project's codebase guide (normally `codebase-guide`) if present, per `token-discipline`. For a library API with no existing usage in the repository, use `external-research` when Context7 or Exa is available before implementing with it.
 4. Reuse existing helpers, components, utilities, constants, types, and project conventions before creating new ones.
-5. **Re-evaluate the path now that you have inspected the code.** If the real change turns out to touch more than 3 files, add a module, change a shared interface/schema/API contract, or carry the risks listed in section 1, stop before editing and switch to `feature-planning`. Say why the estimate changed.
+5. **Re-evaluate the path now that you have inspected the code.** If the real change turns out to touch more than 5 production source files (excluding tests, docs, plans, generated files, lockfiles, and manifests/config), add a module, change a shared interface/schema/API contract, or carry the risks listed in section 1, stop before editing and switch to `feature-planning`. Say why the estimate changed.
 6. For a small change that stays on this path, keep the implementation plan to 10 lines or fewer: files, reuse, pattern, and verification map.
 
 ## 3. Implement in small slices
@@ -51,15 +51,13 @@ If `feature-planning` is unavailable for work that requires it, present the conc
 
 ## 4. Verify automatically first
 
-Follow the verification map from section 2. Run the automated checks for every done-criterion that can be automated; only inherently manual checks may be deferred to `manual-runbook`.
+Follow the verification gate in `token-discipline` and the map from section 2.
 
-1. Discover configured test, typecheck, lint, build, and project-specific verification commands from the repository (codebase guide, manifests/scripts, Makefile, CI, docs). Do not guess commands. If lint or typecheck is not configured, do not install or add one for this change; report that it is unavailable.
-2. Run the narrowest relevant automated check after each meaningful implementation slice.
-3. Before reporting done, run every applicable automated check from the verification map for the changed surface: changed tests, related suites, and configured typecheck/lint/build. Run the broader or full suite when shared code, a shared contract, configuration, or risk warrants it, or when the repository defines it as the standard pre-merge check. Do not stop at the narrowest test when the map requires more.
-4. Treat a check as automatable when the repository's existing tooling can run it non-interactively, including scripted CLI/API/headless/browser runs. If a testable behavior has no test yet, add or update one following the nearest convention instead of writing manual steps.
-5. If a required automated check cannot run in the current environment (missing runtime, service, browser, database, credentials, or permission), report it as **blocked** with the exact command and reason. Do not convert it into a manual-only step or claim it passed; ask the user how to proceed when it blocks acceptance.
-6. Send only residual checks that are inherently manual to `manual-runbook` after the automated checks. Examples: multiple machines, roles, or accounts; installers, signing, or real OS behavior; external services; real-device or visual judgment; destructive migrations or backups. A small manual check stays inline here; use `manual-runbook` when the steps need prerequisites, several stages, or multiple roles or machines.
-7. Record exact commands and results for the report. Do not claim verification that was not performed.
+1. Discover configured test, typecheck, lint, build, and project-specific verification commands from the repository (codebase guide, manifests/scripts, Makefile, CI, docs); do not guess. If lint or typecheck is not configured, do not install or add one for this change; report it as unavailable.
+2. Run the narrowest relevant automated check after each meaningful slice. Before reporting done, run every applicable automated check for the changed surface: changed tests, related suites, and configured typecheck/lint/build. Run the broader or full suite when shared code, a shared contract, configuration, or risk warrants it, or when the repository defines it as the standard pre-merge check.
+3. Treat a check as automatable when the existing tooling can run it non-interactively, including scripted CLI/API/headless/browser runs. If testable behavior has no test yet, add or update one following the nearest convention.
+4. A required check that cannot run here is **blocked**: report its exact command and reason per the verification gate, and ask the user how to proceed when it blocks acceptance.
+5. Send only residual inherently manual checks to `manual-runbook` after the automated checks (for example multiple machines, roles, or accounts; installers/signing/real OS behavior; external services; real-device or visual judgment; destructive migrations or backups). A small manual check stays inline. Record exact commands and results in the report.
 
 ## 5. When verification fails
 

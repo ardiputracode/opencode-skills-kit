@@ -1,7 +1,9 @@
 // Purpose: compute WCAG contrast ratios from CSS tokens (no browser, no dependencies).
 // Usage: node docs/ui/tools/contrast-check.mjs <file.css> [file2.css ...]
-// Reads the :root[data-theme="dark"] and :root[data-theme="light"] blocks and checks the token pairs
-// from DESIGN-SPEC section 9. Exit code 1 if any pair fails; missing tokens are skipped (WARN).
+// Reads the supported [data-theme="dark"] and [data-theme="light"] blocks that exist and checks
+// the token pairs from DESIGN-SPEC section 9 for each detected mode (one or both).
+// Exit 1 on any failure or Not Verified (no supported pairs checked); exit 0 only when at least
+// one pair was checked and all checked pairs passed (partial coverage is reported as a warning).
 import { readFileSync } from 'node:fs';
 
 const files = process.argv.slice(2);
@@ -11,14 +13,16 @@ if (files.length === 0) {
 }
 const css = files.map((f) => readFileSync(f, 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 
-// Collect --name: value; tokens from every matching theme block.
+// Collect --name: value; tokens from every matching theme block and report whether one exists.
 function readTheme(theme) {
   const re = new RegExp(`\\[data-theme=["']${theme}["']\\]\\s*\\{([^}]*)\\}`, 'g');
   const vars = {};
+  let found = false;
   for (const m of css.matchAll(re)) {
+    found = true;
     for (const d of m[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) vars[d[1]] = d[2].trim();
   }
-  return vars;
+  return { vars, found };
 }
 
 // Parse #rgb, #rrggbb, #rrggbbaa, rgb() and rgba().
@@ -62,14 +66,16 @@ const ratio = (a, b) => {
 
 const WHITE = { r: 255, g: 255, b: 255, a: 1 };
 let failures = 0;
+let passed = 0;
+let warnings = 0;
+let checked = 0;
+const modes = [];
 
 for (const theme of ['dark', 'light']) {
-  const v = readTheme(theme);
-  if (Object.keys(v).length === 0) {
-    console.log(`[${theme}] FAIL: no tokens found for data-theme="${theme}"`);
-    failures++;
-    continue;
-  }
+  const { vars: v, found } = readTheme(theme);
+  if (!found) continue;
+  modes.push(theme);
+
   const get = (name) => (name === '#fff' ? WHITE : parseColor(v[name]));
   const bgs = ['--bg', '--surface', '--surface-2'];
   const checks = []; // [label, fgToken, bgToken, minimum]
@@ -96,6 +102,7 @@ for (const theme of ['dark', 'light']) {
     let bg = get(bgToken);
     if (!fg || !bg) {
       console.log(`WARN  ${label}: token missing or unparsable`);
+      warnings++;
       continue;
     }
     // Semi-transparent backgrounds are blended over --surface (or --bg if --surface is missing).
@@ -103,9 +110,29 @@ for (const theme of ['dark', 'light']) {
     const solidFg = fg.a < 1 ? over(fg, bg) : fg;
     const r = ratio(solidFg, bg);
     const ok = r >= min;
-    if (!ok) failures++;
+    checked++;
+    if (ok) passed++;
+    else failures++;
     console.log(`${ok ? 'PASS' : 'FAIL'}  ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${label}`);
   }
 }
-console.log(failures ? `\n${failures} failure(s)` : '\nAll checks passed');
-process.exit(failures ? 1 : 0);
+
+if (modes.length === 0) {
+  console.log('Not Verified: no supported theme block found ([data-theme="dark"] or [data-theme="light"]).');
+  process.exit(1);
+}
+console.log(`\nModes checked: ${modes.join(', ')} (${modes.length === 1 ? 'single mode' : `${modes.length} modes`})`);
+if (checked === 0) {
+  console.log(`Not Verified: 0 contrast pairs checked (${warnings} warning(s)). No recognized token pairs were available.`);
+  process.exit(1);
+}
+if (failures > 0) {
+  console.log(`${failures} failure(s), ${passed} passed, ${warnings} warning(s)`);
+  process.exit(1);
+}
+if (warnings > 0) {
+  console.log(`PASS (partial): ${passed} passed, ${warnings} warning(s) skipped; not full coverage`);
+  process.exit(0);
+}
+console.log(`All ${passed} checks passed`);
+process.exit(0);

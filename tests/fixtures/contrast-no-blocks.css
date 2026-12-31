@@ -1,0 +1,5 @@
+/* No supported theme blocks at all. */
+:root {
+  --background: #000000;
+  --foreground: #FFFFFF;
+}

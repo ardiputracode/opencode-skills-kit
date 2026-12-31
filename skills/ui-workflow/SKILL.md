@@ -9,7 +9,7 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 ## Route first
 
-- **A. Small UI change:** one component or screen, at most 3 files, no new navigation or theme work.
+- **A. Small UI change:** one component or screen, low risk, within the `feature-workflow` size threshold, no new navigation or theme work.
 - **B. Redesign:** several screens, a new layout or navigation, theme system, or a new design system. This is a large feature: start with `feature-planning` and wait for approval.
 - **C. APP-MAP missing** (only `APP-MAP.template.md` exists) or clearly stale: do section C before A or B.
 - **Design spec missing (expected on a fresh install) or a custom direction requested:** after APP-MAP is current, use `design-spec` to create/update `docs/ui/DESIGN-SPEC.md` from APP-MAP's purpose/tasks, the existing code's design system, and the user's direction, and wait for its approval before A or B. Do not invent a spec or apply any kit palette, theme set, font, or token naming automatically. Spec approval is not implementation approval.
@@ -21,7 +21,7 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 3. Preserve every feature in APP-MAP §5: routes, handlers, API calls, validation, persistence. A moved button keeps its behavior. Never replace working UI with a static mockup.
 4. Keep existing UI copy. New visible text is English (`AGENTS.md` section 1).
 5. Never claim a screen is verified unless it was actually run and, for visuals, the screenshot was actually viewed. Otherwise write `Not Verified` and say why.
-6. Update `docs/ui/APP-MAP.md` in the same change (screens, features, token location, one line in §11).
+6. Follow APP-MAP §8 conventions for new screens/components, and update `docs/ui/APP-MAP.md` in the same change (screens, features, token location, one line in §11).
 
 ## Other design skills
 
@@ -66,8 +66,9 @@ Limits: at most 3 visual iterations per screen; they are not "fix attempts" in t
 
 ## Tooling and environment
 
-- Dev-only tooling (Playwright, axe-core) is allowed for this skill; runtime dependencies still need approval. `contrast-check.mjs` needs only Node.
-- If a browser cannot run or screenshots cannot be viewed, mark the affected items `Not Verified` and ask the user to inspect `.ui-review/screenshots/`.
+- Dev-only tooling (Playwright, axe-core) is allowed for this skill; runtime dependencies still need approval. `contrast-check.mjs` needs only Node and supports one or both supported theme blocks; it exits non-zero on FAIL or when zero pairs are checked (`Not Verified`).
+- For QA, start only the app/dev server needed for the check and stop it before finishing; never leave a server, watch mode, or app process running. QA.md covers Tauri: Playwright over WebView2 CDP on Windows or `tauri-driver`, with Not Verified when the route or driver is unavailable.
+- If a browser or the Tauri app cannot be attached to, or screenshots cannot be viewed, mark the affected items `Not Verified` and ask the user to inspect `.ui-review/screenshots/`.
 - On Windows/PowerShell: create test scripts with the write tool (no heredocs), run commands one at a time, and check the result before continuing.
 - Never test destructive actions on real data; use mocks or test data.
 

@@ -1,6 +1,6 @@
 # AGENTS.md — Guide for AI agents maintaining this repository
 
-This repository is an **OpenCode skills kit**, not an application. It contains Markdown and one Node script. There is no build. The kit is installed into other projects.
+This repository is an **OpenCode skills kit**, not an application. It contains Markdown and dependency-free Node scripts. There is no build. The kit is installed into other projects.
 
 ## Two kinds of AGENTS.md (do not mix them up)
 
@@ -20,6 +20,7 @@ This repository is an **OpenCode skills kit**, not an application. It contains M
 - `project-template/docs/ui/`: UI docs copied into each project (`CREATE-DESIGN-SPEC`, `RULES`, `QA`, `APP-MAP.template`, `tools/contrast-check.mjs`; no shipped starter `DESIGN-SPEC` — the `design-spec` skill creates it per project).
 - `scripts/check-consistency.mjs`: repository consistency checker.
 - `tests/`: tests for the shipped contrast tool.
+- `evals/`: behavior evaluation scenarios and recorded model results (repo only, not shipped).
 - `.github/workflows/`: CI checks (consistency, contrast, tests).
 - `extras/`: archive, not installed.
 - `README.md` (user documentation), `CHANGELOG.md`, `VERSION`, `LICENSE`.
@@ -47,6 +48,7 @@ Everything in this repository is written in **English**, unless the user explici
 - [ ] `node --test tests/contrast-check.test.mjs` passes.
 - [ ] The skill list is identical everywhere (rule 2).
 - [ ] `CHANGELOG.md`, `VERSION`, and the README title agree.
+- [ ] Behavior changes have eval scenario updates and recorded results (use `NOT RUN` when a model is unavailable; never claim an unexecuted pass).
 - [ ] No changes outside the request; changes to `tasks/` and `templates/` are named explicitly in the report.
 
 ## Release zip

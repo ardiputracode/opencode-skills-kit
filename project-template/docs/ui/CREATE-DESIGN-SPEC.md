@@ -95,7 +95,7 @@ Run the bundled tool only as evidence for the pairs in §9 and only when this pr
 node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md
 ```
 
-The tool reads CSS token blocks directly from the Markdown file and checks a fixed set of pairs; missing or unsupported values produce warnings that must not be mistaken for full coverage. Define §9 from this project's pairs and modes — do not shape project token names to fit the tool — and record checks for custom pairings or changed foreground roles separately. A passing exit code alone is not enough when warnings remain.
+The tool reads the supported CSS token blocks directly from the Markdown file that exist (dark, light, or the single defined mode) and checks a fixed set of pairs. If no supported block or zero recognized pairs are found, it reports **Not Verified** and exits non-zero. Missing or unsupported values produce warnings that must not be mistaken for full coverage. Define §9 from this project's pairs and modes — do not shape project token names to fit the tool — and record checks for custom pairings or changed foreground roles separately. A passing exit code alone is not enough when warnings remain.
 
 Do not copy any example or fixture's passing-contrast claim onto a new palette. Record only checks actually run against the new values. Contrast of rendered overlays, font loading, focus behavior, theme persistence, no-flash, responsiveness, and feature behavior remain **Not Verified** until tested in the implemented app.
 
