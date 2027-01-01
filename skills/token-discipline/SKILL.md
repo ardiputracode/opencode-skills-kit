@@ -56,6 +56,8 @@ Prevents unproductive retries. It never prohibits verifying after a fix.
 - A **fix attempt** is one materially different code/config change followed by the relevant check. The initial reproduction or diagnostic run is not a fix attempt.
 - Re-running the same check after a meaningful change is expected, not a retry.
 - Re-running with no change in code, input, or diagnosis is an unjustified retry.
+- Undoing a failed attempt's own edits (editing them back) is not an A → B → A flip-flop.
+- Repeated runs to measure an intermittent failure rate are not unjustified retries.
 
 **Limit:** at most **3 fix attempts per distinct problem**.
 

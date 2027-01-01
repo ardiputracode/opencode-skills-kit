@@ -5,14 +5,14 @@ description: Use when changing how the app looks or is laid out - redesign, rest
 
 # UI Workflow
 
-Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (what the UI contains), `DESIGN-SPEC.md` (tokens and design rules; created per project by `design-spec`, not shipped as a starter), `RULES.md` (redesign rules), `QA.md` (how to verify), `tools/contrast-check.mjs`. A freshly copied `docs/ui/` intentionally has no `DESIGN-SPEC.md` yet. If `docs/ui/` is missing, tell the user to copy `project-template/docs/ui/` from the skills package; do not invent these files.
+Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (UI inventory), `DESIGN-SPEC.md` (tokens/rules; created per project by `design-spec`, not shipped), `RULES.md` (redesign rules), `QA.md` (verification), `tools/contrast-check.mjs`. Freshly copied `docs/ui/` has no `DESIGN-SPEC.md`. If `docs/ui/` is missing, tell the user to copy `project-template/docs/ui/` from the kit; do not invent these files.
 
 ## Route first
 
 - **A. Small UI change:** one component or screen, low risk, within the `feature-workflow` size threshold, no new navigation or theme work.
 - **B. Redesign:** several screens, a new layout or navigation, theme system, or a new design system. This is a large feature: start with `feature-planning` and wait for approval.
 - **C. APP-MAP missing** (only `APP-MAP.template.md` exists) or clearly stale: do section C before A or B.
-- **Design spec missing (expected on a fresh install) or a custom direction requested:** after APP-MAP is current, use `design-spec` to create/update `docs/ui/DESIGN-SPEC.md` from APP-MAP's purpose/tasks, the existing code's design system, and the user's direction, and wait for its approval before A or B. Do not invent a spec or apply any kit palette, theme set, font, or token naming automatically. Spec approval is not implementation approval.
+- **Design spec missing (expected on a fresh install) or a custom direction requested:** after APP-MAP is current, use `design-spec` to create/update `docs/ui/DESIGN-SPEC.md` from APP-MAP purpose/tasks, existing code's design system, and user direction; wait for its approval before A or B. Do not invent a spec or apply kit palettes, themes, fonts, or token names automatically. Spec approval is not implementation approval.
 
 ## Always (A and B)
 
@@ -25,52 +25,38 @@ Follow `token-discipline`. Project UI docs live in `docs/ui/`: `APP-MAP.md` (wha
 
 ## Other design skills
 
-If the `ui-ux-pro-max` skill is installed, use it as research input (not authority):
+If `ui-ux-pro-max` is installed, use it as research input only, never as authority. Read `references/design-research.md` when the user asks for research or a concrete component need cannot be answered from APP-MAP, project spec/code, and user direction.
 
-- Consult external design research only when the user asks for it or a concrete component need (chart type, icons, form validation, focus behavior) cannot be answered from APP-MAP, the project spec/code, and the user's direction. Verify any returned domain/category fits this product's purpose, tasks, and platform; retry once narrower if off-topic, then proceed without forcing a match.
-- Existing project facts, `DESIGN-SPEC.md`, and the user's explicit choices win. Use `design-spec` for an approved change of visual direction; suggestions alone cannot override them or introduce token names, theme modes, fonts, or values. If no token fits, add one following the project's existing naming/location and mode coverage, then run `contrast-check.mjs` only if it supports the project's names/selectors.
-- Never pass `--persist`, `--tokens`, or `--preview` from another design skill: they create a second token source outside `DESIGN-SPEC.md` and can erode the project's design identity. Add new tokens only for roles that have no token yet (for example chart series colors), covering every mode the project already defines for that role — do not invent additional modes.
+- Existing project facts, `DESIGN-SPEC.md`, and explicit user choices win; suggestions never override them or add token names, modes, fonts, or values. Add a token only for an uncovered role, following project naming/location and covering every mode defined for that role.
+- Never pass `--persist`, `--tokens`, or `--preview` (they create a second token source outside `DESIGN-SPEC.md`). Never install software for it; if its Python 3 runtime is missing, say so and continue without research. Keep queries generic: no secrets, credentials, private data, or local paths.
 - This skill's process still applies: APP-MAP updates, QA tiers, `Verified` statuses, branch safety, and the report format.
-- Never install software for it. Its search script needs Python 3; if Python is missing, say so and continue without the external research. Keep queries generic: no secrets, credentials, private data, or local paths.
 
 ## A. Small change
 
 1. Restate the change in 3 lines or fewer. Find the existing component, shared styles, and tokens (`rg` first).
-2. Implement with existing tokens and shared components. Add a token only if none fits, following the project's existing naming/location and covering every mode the project defines for that role.
-3. Check every visual mode the project spec/code defines (QA Tier 1 for that screen if Playwright exists; otherwise a short manual checklist for the user). If tokens changed, run `node docs/ui/tools/contrast-check.mjs <token css file>` only when the tool supports the project's token names/selectors.
+2. Implement with existing tokens/shared components. Add a token only if none fits, following project naming/location and covering every defined mode for that role.
+3. Check every visual mode the project defines (QA Tier 1 if Playwright exists; otherwise a short manual checklist for the user). If tokens changed, run `node docs/ui/tools/contrast-check.mjs <token css file>` only when it supports the project's names/selectors.
 4. Update APP-MAP, then report using the `feature-workflow` report format plus a `UI map:` line (`unchanged` or what was updated).
 
 ## B. Redesign
 
-Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks). Suggested tasks: 1 inspect + APP-MAP, 2 baseline, 3 tokens + themes, 4 app shell + navigation, 5 screens (one task; per-screen checklist lives in APP-MAP §4 status column), 6 regression + QA, 7 close-out. After approval, implement through `feature-workflow`, **one task per session**; the screens task stays unticked until every screen in APP-MAP §4 is Verified, and each screen gets its own session. Use `handoff` when switching sessions or models. A standalone session-by-session guide is in `docs/ui/UI-REDESIGN-SESSIONS.md` (shipped from `project-template/docs/ui/` in this kit).
+Plan first with `feature-planning` at `docs/plans/ui-redesign.md` (max 8 tasks), wait for approval, then implement through `feature-workflow`, one task per session; the screens task stays unticked until every APP-MAP §4 screen is Verified. Read `references/redesign.md` before planning or implementing a redesign for the task list, phases, session guide, and iteration limits.
 
-Phases:
-
-1. **Safety.** `git status`; leave uncommitted work alone. Create branch `ui-redesign` once (deemed requested, `AGENTS.md` section 10). No commit or push unless asked. If the project is not a Git repo, ask the user for a backup copy first. Add `.ui-review/` to `.gitignore` without overwriting existing rules.
-2. **Inspect.** Section C. Ask the user to review the feature list (APP-MAP §5) before continuing.
-3. **Baseline.** Run the app and the existing build/tests. Record pre-existing problems in APP-MAP §9 so they are not blamed on the redesign. Capture "before" screenshots into `.ui-review/before/` if tooling allows.
-4. **Design system.** Implement only the tokens and theme mechanics already defined in the approved spec/existing code (modes, selectors, storage, persistence, anti-flash, or switching, where the project has them). Run `contrast-check.mjs` only when it supports the project's names/selectors and defined pairs, and test persistence/switching only for modes the project defines. If a custom direction is needed, it should already be approved via `design-spec` from APP-MAP/code and the user's direction; do not invent a palette, theme set, or font mid-redesign.
-5. **Screens.** App shell and navigation first, then screen by screen. For each: decide the composition from the screen's purpose and primary task in APP-MAP and the project spec's screen principles where present, implement, reconnect all handlers, run QA Tier 1, fix, set its status in APP-MAP §4. Rethink layout and grouping; do not just recolor.
-6. **Regression.** Click-test every feature ID in APP-MAP §5, run build/lint/tests, QA Tier 2 on critical screens.
-7. **Close-out.** Final APP-MAP (refresh its stamp), compact report in the `QA.md` format, status COMPLETED / PARTIALLY COMPLETED / BLOCKED.
-
-Limits: at most 3 visual iterations per screen; they are not "fix attempts" in the Loop Guard. Critical defects (broken feature, new console error, horizontal overflow, unreadable text) must be fixed; if the Loop Guard fires, stop and use `handoff` (WRITE). Remaining cosmetic issues go to APP-MAP §9.
+- **Safety:** check `git status`; leave uncommitted work alone. Create branch `ui-redesign` once (deemed requested, `AGENTS.md` section 10). Never commit, push, or alter history unless explicitly asked. If not a Git repo, ask for a backup copy first. Add `.ui-review/` to `.gitignore` without overwriting existing rules.
+- Run Section C first; ask the user to review APP-MAP §5 before continuing.
+- Implement only tokens/theme mechanics from the approved spec/existing code; never invent a palette, theme set, or font mid-redesign. Run `contrast-check.mjs` only if it supports the project's names/selectors and defined pairs.
+- At most 3 visual iterations per screen (not Loop Guard fix attempts); critical defects must be fixed. If the Loop Guard fires, stop and use `handoff` WRITE; remaining cosmetic issues go to APP-MAP §9.
 
 ## C. Create or refresh APP-MAP
 
-1. Copy `docs/ui/APP-MAP.template.md` to `docs/ui/APP-MAP.md` (keep the template file).
-2. Fill it only from code you read: entry points, routing and navigation, screens, forms, tables, handlers, API calls, persistence, styling system, run/build/test commands. Use `rg` first and read small ranges; the `codebase-guide` skill helps but the code wins.
-3. List features as F-001, F-002, ... with the handler or API call behind each. Write `unknown` instead of guessing.
-4. Fill the stamp under the H1 (`> Last verified against commit <short-hash> on <YYYY-MM-DD>.`) from `git rev-parse --short HEAD` and the local date; advance it only after the whole file was checked against the code.
-5. Do not change UI code in this step.
+When `docs/ui/APP-MAP.md` is missing or stale, follow `references/app-map.md`: build it only from code read (code wins over `codebase-guide`), list feature IDs with handlers/API calls, write `unknown` instead of guessing, and advance the `Last verified` stamp only after checking the whole file. Do not change UI code in this step.
 
 ## Tooling and environment
 
-- Dev-only tooling (Playwright, axe-core) is allowed for this skill; runtime dependencies still need approval. `contrast-check.mjs` needs only Node and supports one or both supported theme blocks; it exits non-zero on FAIL or when zero pairs are checked (`Not Verified`).
-- For QA, start only the app/dev server needed for the check and stop it before finishing; never leave a server, watch mode, or app process running. QA.md covers Tauri: Playwright over WebView2 CDP on Windows or `tauri-driver`, with Not Verified when the route or driver is unavailable.
-- If a browser or the Tauri app cannot be attached to, or screenshots cannot be viewed, mark the affected items `Not Verified` and ask the user to inspect `.ui-review/screenshots/`.
-- On Windows/PowerShell: create test scripts with the write tool (no heredocs), run commands one at a time, and check the result before continuing.
-- Never test destructive actions on real data; use mocks or test data.
+- Dev-only tooling (Playwright, axe-core) is allowed; runtime dependencies still need approval. Start only the app/dev server needed for a check and stop it before finishing; never leave a server, watcher, or app process running.
+- If a browser/Tauri app cannot be attached to, or screenshots cannot be viewed, mark affected items `Not Verified` and ask the user to inspect `.ui-review/screenshots/`.
+- Never test destructive actions on real data; use mocks/test data.
+- Read `references/qa-tooling.md` for contrast-check behavior, Tauri/Playwright QA, and PowerShell test-script rules.
 
 ## Never
 

@@ -1,0 +1,8 @@
+# External Research with `ui-ux-pro-max`
+
+Read this when `ui-ux-pro-max` is installed and the user asks for research/references or a concrete component need cannot be answered from APP-MAP, existing code/spec, and the user's direction.
+
+- Build ONE design-system query from APP-MAP (purpose + documented users/context/tasks + requested style/colors/fonts) and run that skill's search without writing files. Add targeted domain searches (`color`, `typography`, `style`, `chart`, `ux`, `icons`) or a stack search (`--stack` from APP-MAP §2) only for that concrete need.
+- Quality-control each result: verify the returned domain/category and top match fit this product and platform. If empty or off-topic, retry once with a narrower query; if it still fails, record "no verified match" instead of forcing a result.
+- Never run its `--persist`, `--tokens`, `--preview`, or `--page` modes, and never install software for it. Its search script needs Python 3 (`python --version` on Windows, `python3 --version` elsewhere); if Python is unavailable, note that and continue without the external research. Keep queries generic: no secrets, credentials, private data, or local paths.
+- Treat findings as **Proposed** input only. Observed project facts and the user's explicit requests win conflicts. Only if the user explicitly adopts a finding, translate it into the project's existing token names/selectors and defined theme modes (or modes the user approves) and verify it (section 5); external findings never introduce token names, theme modes, fonts, or values by themselves. `DESIGN-SPEC.md` stays the single authority.

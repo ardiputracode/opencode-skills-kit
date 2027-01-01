@@ -61,37 +61,16 @@ Follow the verification gate in `token-discipline` and the map from section 2.
 
 ## 5. When verification fails
 
-Use this path when the failure is likely caused by the feature just implemented. Start from your own diff rather than launching a repository-wide bug hunt.
+Use this path when the failure is likely caused by the feature just implemented. Start from your own diff rather than a repository-wide bug hunt. Read `references/verification-failures.md` when classifying the failure or choosing a response.
 
-1. Read `git diff --stat`, then inspect only the changed lines/files relevant to the failure. Do not discard, stash, reset, or revert work to create a clean comparison.
-2. Classify the failure:
-   - **A — New-code defect:** incorrect logic, typo, missing wiring/registration, wrong type, or import.
-   - **B — Contract regression:** the change broke an existing caller, signature, behavior, shared state, or configuration contract.
-   - **C — Outdated expectation:** the test expectation conflicts with an intentional behavior specified by the user or approved plan.
-   - **D — Unrelated/pre-existing:** the failure does not involve the changed code or feature contract.
-3. Respond by class:
-   - **A:** correct the new code.
-   - **B:** preserve the old contract where possible; change callers only when the contract change is intended and in scope. Search for affected callers before editing them.
-   - **C:** update the test only when the requirement or approved plan clearly changes the expected behavior. Explain the change.
-   - **D:** do not fix it as part of this feature. Record it, tell the user, and offer to handle it with `bugfix-workflow` as a separate task. Continue only if the feature can be safely verified independently.
-4. Re-run the same failing check after a meaningful fix. This is expected verification, not an unchanged retry.
-5. Apply the `token-discipline` Loop Guard (limits, stop signals, and stop procedure are defined there). Record each fix attempt briefly: `Attempt N — class: ... — change: ... — result: ...`.
-6. When the Loop Guard fires, stop and follow its stop procedure (`handoff` WRITE if available).
-7. If a fix requires files or behavior outside the approved scope, pause and ask before expanding the change.
-8. If an approved plan exists, tick a task only after its verification passes. Add a short fix note when the task required a correction.
+- Inspect `git diff --stat` and only the changed lines/files relevant to the failure. Never discard, stash, reset, or revert work to create a clean comparison.
+- Classify **A** new-code defect, **B** contract regression, **C** outdated expectation, or **D** unrelated/pre-existing, and respond by class as detailed in the reference. Do not fix class D here; record it and hand it to `bugfix-workflow` as a separate task. Change callers or tests only when the contract or requirement change is intended and in scope.
+- Re-run the same failing check after a meaningful fix and apply the `token-discipline` Loop Guard; log each attempt briefly. When the Loop Guard fires, stop and use `handoff` WRITE if available.
+- Ask before expanding scope outside the approved work. Tick an approved plan task only after its verification passes.
 
 ## 6. Report
 
-- **Added/changed:** one-line summary of the feature.
-- **Files:** created and changed paths.
-- **Reused / new:** existing helpers, components, utilities, constants, or types reused; anything newly created and why the existing ones were not enough. Write `new: none` when nothing new was created.
-- **Try it:** how to use or exercise the feature.
-- **Verified:** exact checks run and results mapped to the done-criteria; state what was not run, and list blocked checks with their commands and reasons separately from `manual-only` checks.
-- **Manual runbook:** path to the generated runbook, or `not needed` when automated checks and a short `Try it` check cover the change (or no inherently manual check remains).
-- **Review:** result of the project `AGENTS.md` section 5 checklist on the created/changed files; name any item not met and why. Omit this line only when the project has no such checklist.
-- **Codebase guide:** only if the project has one. Write `unchanged`, or `may need an update` with the affected area when the feature changed structure, modules, schema, public contracts, conventions, or documented commands, so the update workflow can be run. Omit this line when there is no guide.
-- **UI map:** only if the change touched UI and the project has `docs/ui/APP-MAP.md`. Write `unchanged` or what was updated.
-- **Follow-ups:** known gaps or risks, if any.
+Use the full format in `references/reporting.md`. Include Added/changed, Files, Reused/new, Try it, Verified, Manual runbook, Review (the project `AGENTS.md` section 5 checklist), optional Codebase guide and UI map lines, and Follow-ups. In Verified, map exact checks and results to the done-criteria; report unrun checks, blocked checks (with command and reason), and `manual-only` checks honestly. Never claim a check passed without evidence.
 
 ## Never
 

@@ -1,8 +1,8 @@
-# OpenCode Skills — Full Set (v3.23)
+# OpenCode Skills — Full Set (v3.25)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
-A coordinated set of eleven reusable skills for repository Q&A, feature planning and implementation, bug fixing, manual verification runbooks, project-specific design-spec creation, UI redesign, model handoff, token discipline, external library/API research, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
+A coordinated set of twelve reusable skills for repository Q&A, feature planning and implementation, bug fixing, code review, manual verification runbooks, project-specific design-spec creation, UI redesign, model handoff, token discipline, external library/API research, and Git operations, plus `templates/AGENTS.project.md` (the always-on rules you copy into each project as `AGENTS.md`) and a `project-template/` folder with the UI docs.
 
 ## Quick start
 
@@ -21,6 +21,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 | `feature-planning` | A feature is large, cross-cutting, risky, or not yet clear | Creates a concise plan and waits for explicit approval; does not implement. |
 | `feature-workflow` | Adding or extending a feature | Implements small, low-risk changes directly; routes larger work through an approved plan; reports reused vs newly created code and runs every applicable automated check (tests, configured lint/typecheck/build) before reporting done. |
 | `bugfix-workflow` | Fixing a defect, error, crash, or failing test | Reproduces and diagnoses before making the smallest justified fix; regression test shown red→green where feasible; runs all applicable automated checks before reporting done. |
+| `code-review` | Explicitly reviewing a diff or completed work | Read-only; compares the change with its plan or done-criteria and reports findings by severity with `file:line`; not for how-code-works questions (`project-qa`). |
 | `manual-runbook` | A feature or bug fix has residual manual-only verification after automated checks, or the user asks for a manual test guide | Rejects steps the existing tooling can automate; writes a runbook only for inherently manual checks in the repository's existing runbook location (default `docs/runbooks/<slug>.md`); does not replace automated tests or claim manual steps were run. |
 | `handoff` | The user requests a handoff, or work must stop under the Loop Guard | Writes or reads `.opencode/handoff.md`; does not reset or clean the working tree. |
 | `git-commit-push` | The user explicitly requests changelog, commit, push, or a clearly specified combination | Performs only the Git actions the user authorized; never assumes push. |
@@ -34,7 +35,29 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/`, `tests/`, and `evals/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.23` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.25` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+
+### Install script — Windows PowerShell (install.ps1, recommended)
+
+The kit ships `install.ps1` at its root (Windows PowerShell 5.1). It is a **preview by default**: it lists the new, changed, and obsolete files it would write and changes nothing unless you pass `-Apply`. It only ever touches this kit's own skill folders: `codebase-guide`, project-generated skills, and any other non-kit skills are left untouched.
+
+```powershell
+# Preview a global install (~/.config/opencode/skills), then apply it
+.\install.ps1
+.\install.ps1 -Apply
+
+# Preview/apply a project-level install (<repo>/.opencode/skills)
+.\install.ps1 -ProjectPath "<your-repo>"
+.\install.ps1 -ProjectPath "<your-repo>" -Apply
+```
+
+Obsolete files inside the kit's skill folders (files the kit no longer ships) are removed only with `-Apply`. `-Apply` also overwrites local edits to kit skills and deletes extra files inside kit skill folders, so preview first and back up any custom edits. With `-ProjectPath`, the script warns when the project's `AGENTS.md` is missing the kit's `Kit version:` line or has an older one; it never modifies `AGENTS.md` — merge `templates/AGENTS.project.md` manually when that warning appears. The manual commands below do the same thing.
+
+If script execution is blocked, run PowerShell with an execution-policy bypass:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
 
 ### Project-level install — Windows PowerShell
 
@@ -63,7 +86,7 @@ cp -R skills/* ~/.config/opencode/skills/
 
 ### Using these skills with generated codebase skills
 
-The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_10.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these eleven workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.10 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Since v5.8, a generated guide must also document — only where the traced code evidences them — corroborated conventions and anti-patterns, performance-sensitive paths (data-access/render loops, unbounded reads, and the batching/pagination/caching patterns actually in use), and the configured verification commands; areas without evidence are omitted, never padded with generic advice. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
+The codebase prompts (`tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_11.md` and `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_11.md`) generate project knowledge into `<repo>/.opencode/skills/`. Recommended layout: install these twelve workflow skills **globally** (`~/.config/opencode/skills/`) and keep the project folder for generated skills only. The v5.11 prompts exclude these workflow skills explicitly, so a project-level install is safe too. Since v5.8, a generated guide must also document — only where the traced code evidences them — corroborated conventions and anti-patterns, performance-sensitive paths (data-access/render loops, unbounded reads, and the batching/pagination/caching patterns actually in use), and the configured verification commands; areas without evidence are omitted, never padded with generic advice. Creation always stops for approval of the proposed skill inventory before writing any file. Dependencies run one way: the workflow skills load the project's codebase guide if present; the generated guide does not refer to them.
 
 ### UI docs (needed for `design-spec` and `ui-workflow`)
 
@@ -108,12 +131,19 @@ Two guards that do not depend on the model following instructions.
   "permissions": [
     { "action": "shell", "resource": "git push *", "effect": "ask" },
     { "action": "shell", "resource": "git commit *", "effect": "ask" },
-    { "action": "shell", "resource": "git reset *", "effect": "ask" }
+    { "action": "shell", "resource": "git reset *", "effect": "ask" },
+    { "action": "shell", "resource": "git clean *", "effect": "ask" },
+    { "action": "shell", "resource": "git checkout *", "effect": "ask" },
+    { "action": "shell", "resource": "git restore *", "effect": "ask" },
+    { "action": "shell", "resource": "git stash *", "effect": "ask" },
+    { "action": "shell", "resource": "git rebase *", "effect": "ask" }
   ]
 }
 ```
 
-The last matching rule wins, and `git push *` also matches a bare `git push`. When prompted, choose **Allow once**: **Allow always** saves a permanent pattern for the project. Use `"deny"` instead of `"ask"` for anything the agent should never run.
+The last matching rule wins, and `git push *` also matches a bare `git push`. When prompted, choose **Allow once**: **Allow always** saves a permanent pattern for the project. Use `"deny"` instead of `"ask"` for anything the agent should never run. See the official [OpenCode Permissions documentation](https://opencode.ai/docs/permissions).
+
+Pattern matching is an extra layer, not a full guarantee: the shell scanner extracts subcommands best-effort, and some commands cannot be analyzed safely (dynamic evaluation, malformed syntax), so these patterns do not catch every spelling of a destructive command. Treat them as a backstop, not as the only guard; the `git-commit-push` skill's explicit-only rule remains the primary control.
 
 **2. Explicit-only Git skill.** `git-commit-push` sets `metadata.opencode/autoinvoke: "false"`. In V2 this hides it from the model's available-skill list; it can still be loaded by ID. Invoke it yourself with `@git-commit-push`. In V1 the field is ignored and the skill is listed normally, so the "only when explicitly requested" rule in the skill is the only guard there.
 
@@ -197,11 +227,11 @@ If the design-intelligence skill `ui-ux-pro-max` is installed, `design-spec` and
 
 Two prompts maintain the project knowledge skills in `<repo>/.opencode/skills/` (`codebase-guide` and, rarely, a few specialized ones). They are prompts, not skills, and you run them explicitly:
 
-- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md`
-- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_10.md`
+- **Create** (once per project): `tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_11.md`
+- **Update** (after structural, schema, policy, or public-contract changes): `tasks/TASK_Update_Existing_Skills_from_Code_Changes_v5_11.md`
 
 ```text
-Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md and execute it. Start at Phase 0.
+Read @tasks/TASK_Analyze_Codebase_and_Generate_SKILL_v5_11.md and execute it. Start at Phase 0.
 ```
 
 (Use `@` with the file path, or paste the file's content. Edit `OUTPUT_LANGUAGE` at the top first if you want Bahasa Indonesia prose.)
@@ -302,7 +332,7 @@ The Git skill does not interpret a vague request such as “publish it” as per
 - Do not put secrets, access tokens, credentials, or `.env` contents in plans, reports, logs, or handoff notes.
 - Do not run destructive commands, deploy, modify production data, or change Git history unless the user explicitly authorizes the specific action.
 - If a skill does not appear, check the path, exact filename `SKILL.md`, folder name, frontmatter, and OpenCode skill permissions/configuration.
-- When maintaining this package, preserve the eleven skill IDs unless a deliberate migration is intended.
+- When maintaining this package, preserve the twelve skill IDs unless a deliberate migration is intended.
 
 ## Behavior evals (repo only)
 
@@ -317,8 +347,10 @@ This repository is the kit itself. Two different `AGENTS.md` files are involved:
 
 ```text
 AGENTS.md                      maintenance rules for this repo
+install.ps1                    Windows installer (preview; -Apply to write)
 README.md  CHANGELOG.md  VERSION  LICENSE
-skills/<id>/SKILL.md           the 11 workflow skills
+skills/<id>/SKILL.md           the 12 workflow skills
+skills/<id>/references/        on-demand detail for some skills
 tasks/                         Create/Update prompts for codebase-guide
 templates/AGENTS.project.md    AGENTS.md to copy into projects
 project-template/docs/ui/      UI docs to copy into projects
@@ -329,7 +361,7 @@ evals/                         behavior scenarios and results (repo only)
 extras/                        archive, not installed
 ```
 
-Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that all skill IDs appear in the template, the task prompts and this README, task cross-references, that `VERSION`, the README title/the release-folder reference and `CHANGELOG.md` agree, and that the eval scenarios/results files exist. The second covers the shipped contrast tool, including fixtures for failing, passing, single-mode, empty-block, and unrecognized-token cases. CI runs the same consistency check and contrast-tool tests; behavior evals need live models and are run separately. There is no shipped starter `DESIGN-SPEC.md` left to contrast-check. Test skill changes in a throwaway project, not in this repo.
+Before committing a change to the kit: `node scripts/check-consistency.mjs` and `node --test tests/contrast-check.test.mjs`. The first checks skill frontmatter, that referenced `references/*.md` files exist, that all skill IDs appear in the template, the task prompts and this README, task cross-references, that `VERSION`, the README title/the release-folder reference, the template's `Kit version:` line and `CHANGELOG.md` agree, and that the eval scenarios/results files exist. The second covers the shipped contrast tool, including fixtures for failing, passing, single-mode, empty-block, and unrecognized-token cases. CI runs the same consistency check and contrast-tool tests; behavior evals need live models and are run separately. There is no shipped starter `DESIGN-SPEC.md` left to contrast-check. Test skill changes in a throwaway project, not in this repo.
 
 ## License
 

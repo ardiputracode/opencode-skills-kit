@@ -14,7 +14,7 @@ This repository is an **OpenCode skills kit**, not an application. It contains M
 
 ## Repository map
 
-- `skills/<id>/SKILL.md`: 11 workflow skills (English, kept short because they are loaded into model context).
+- `skills/<id>/SKILL.md`: 12 workflow skills (English, kept short because they are loaded into model context).
 - `tasks/`: Create and Update prompts for `codebase-guide` (the version is in the file name).
 - `templates/AGENTS.project.md`: always-on rules for user projects.
 - `project-template/docs/ui/`: UI docs copied into each project (`CREATE-DESIGN-SPEC`, `RULES`, `QA`, `APP-MAP.template`, `tools/contrast-check.mjs`; no shipped starter `DESIGN-SPEC` — the `design-spec` skill creates it per project).
@@ -58,5 +58,5 @@ From the repository root (PowerShell), after the checks pass and only when the u
 ```powershell
 $v = (Get-Content VERSION).Trim()
 New-Item -ItemType Directory -Force dist | Out-Null
-Compress-Archive -Force -DestinationPath "dist\opencode-skills-full-v$v.zip" -Path skills,tasks,templates,project-template,extras,README.md,CHANGELOG.md,VERSION,LICENSE
+Compress-Archive -Force -DestinationPath "dist\opencode-skills-full-v$v.zip" -Path skills,tasks,templates,project-template,extras,README.md,CHANGELOG.md,VERSION,LICENSE,install.ps1
 ```

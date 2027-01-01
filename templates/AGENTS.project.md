@@ -1,5 +1,7 @@
 # Project Coding Guidelines
 
+Kit version: 3.25
+
 These instructions apply to coding agents that create, modify, or refactor code in this project, including OpenCode and Claude Code. Follow the project's existing architecture and conventions. The actual code is the primary source of truth.
 
 ## 1. Language Conventions
@@ -11,7 +13,7 @@ These instructions apply to coding agents that create, modify, or refactor code 
 5. **All user-visible application text:** MUST be English (including buttons, labels, menus, placeholders, tooltips, dialogs, notifications, validation messages, status text, onboarding, installer, and help text).
 6. **All other written output:** plans (`docs/plans/`), handoff notes, changelog entries, commit messages (subject and body), and project documents MUST be written in English, unless the user explicitly asks for Indonesian in that request.
 
-> The code examples in sections 2 and 3 contain English comments on purpose: they show the required comment language.
+> The code example in section 2 contains English comments on purpose: it shows the required comment language.
 
 ### User-facing text exceptions
 
@@ -21,174 +23,91 @@ These instructions apply to coding agents that create, modify, or refactor code 
 
 ## 2. Mandatory File Header Comments (MANDATORY)
 
-**Whenever you create a new source code file, you MUST add an explanatory comment at the top of the file.** The rule also applies to existing project source files that you edit or refactor: if the file has no adequate header, add one; if it already has one, review it and update it so it is accurate.
+**Every new source file MUST have an explanatory top comment.** When editing/refactoring an existing source file, add a missing header or review/update an inaccurate one. It must state **Purpose** (why the file exists), **Responsibility** (feature/process/component handled), and, if relevant, **Flow / important integration** (dependencies, inputs/outputs, side effects).
 
-The header must answer:
+- **English**, in the language's comment format, concise (usually **2–6 lines**), placed as early as possible **after** any shebang, encoding/copyright/license header, or directive (e.g. `#Requires`), without breaking syntax/ordering.
+- Describe **actual behavior**, not plans/unimplemented claims; no generic "Utility file" headers.
+- No duplicate headers; update old headers when file function changes.
+- **Exceptions:** formats without comments (e.g. JSON) and generated/minified/vendor/third-party files; document elsewhere.
 
-- **Purpose:** why does this file exist?
-- **Responsibility:** which feature, process, or component does this file handle?
-- **Flow / important integration (if relevant):** what are the main dependencies, important inputs/outputs, or side effects?
-
-Requirements:
-
-- Write it **in English**, using the valid comment format for the file's programming language.
-- Keep it concise (usually **2–6 lines of explanation**); add detail only when needed.
-- Place it as close to the start of the file as possible, **after** a shebang, encoding declaration, copyright/license header, or any special directive that must come first (for example `#Requires`). Do not break the syntax or the mandatory ordering of that language.
-- Describe the **actual behavior of the code**, not plans or claims that are not implemented.
-- Do not write generic headers such as "Utility file" without describing the concrete responsibility.
-- Do not duplicate headers. Update an old header when the file's function changes.
-- **Exceptions:** do not insert comments into formats that do not support comments (for example standard JSON), generated/minified code, vendor files, or third-party files. If needed, put the explanation in separate documentation.
-
-### Required example: JavaScript / TypeScript
+Comment formats: JS/TS JSDoc `/** ... */`; PowerShell `<# ... #>`; Rust `//!` (file), `///` (items); Python docstrings/`#`.
 
 ```javascript
-/**
- * Purpose: Managing file synchronization from the source directory to the destination.
- * Responsibility: Validating paths, determining changes, and verifying copy results.
- * Side effects: Creating or updating files in the destination directory.
- */
-```
-
-### Required example: PowerShell
-
-```powershell
-<#
-Purpose: Running the directory synchronization process based on user configuration.
-Responsibility: Validating paths, starting the copy, and recording verification results.
-Side effects: Changing the contents of the destination directory and generating a log file.
-#>
-```
-
-### Required example: Rust
-
-```rust
-//! Purpose: Managing file synchronization from the source directory to the destination.
-//! Responsibility: Validating paths, determining changes, and verifying copy results.
-//! Side effects: Creating or updating files in the destination directory.
-
-/// Copies changed files and verifies the copied output.
-pub fn sync_changed_files(source_dir: &Path, destination_dir: &Path) -> Result<(), SyncError> {
-    // ...
-}
+/** Purpose: Sync files.
+ * Responsibility: Validate paths, verify copies.
+ * Side effects: Writes destination files. */
 ```
 
 ## 3. Function, Method, and Logic Comments
 
-### Function documentation
-
-- You MUST document **new or changed** functions/methods that have nontrivial logic, take important parameters, are used by other modules, or have side effects.
-- Explain the **purpose/use**, important parameters, the return value (if any), and relevant side effects or error behavior.
-- Use the idiomatic documentation format of the language, for example JSDoc, Python docstrings, PowerShell comment-based help, Rust `///` doc comments, or XML documentation.
-- Explanation language: **English**. Identifiers (`sourcePath`, `destinationPath`, `Promise`, `SHA-256`, and so on) stay **English**.
-- Very simple functions (for example a one-line getter) do not need long comments when the name makes the intent clear.
-
-### Comments inside code
-
-- Add a comment before **important or non-obvious logic blocks**: security validation, multi-step processes, data processing, algorithm decisions, fallbacks, error handling, cleanup, or external integrations.
-- Prefer explaining the **reason and context (why)** over repeating obvious syntax (what).
-- Do not comment every line or write repetitive comments.
-- When you change logic, **update or remove** comments that no longer match.
-
-### Example: function and inline comments (JavaScript)
-
-```javascript
-/**
- * Copying changed files and verifying the integrity of the results.
- * @param {string} sourcePath - Source directory path.
- * @param {string} destinationPath - Destination directory path.
- * @returns {Promise<void>} Resolves after verification succeeds.
- * @throws {Error} If copying or verification fails.
- */
-async function syncChangedFiles(sourcePath, destinationPath) {
-  // Validate paths before the write operation to prevent an unsafe destination.
-  validatePaths(sourcePath, destinationPath);
-
-  // Avoid re-copying if the file contents are already identical.
-  const changes = await findChangedFiles(sourcePath, destinationPath);
-  await copyFiles(changes);
-
-  // Make sure the file at the destination matches the source after the copy process.
-  await verifyHashes(changes);
-}
-```
+- **Function documentation:** **new or changed** functions/methods with nontrivial logic, important parameters, cross-module use, or side effects MUST document purpose/use, important parameters, return value (if any), side effects, and error behavior in the idiomatic format (JSDoc, docstrings, PowerShell comment-based help, Rust `///`, XML docs), in **English** with English identifiers. Very simple functions (e.g. one-line getters) need no long comment when the name is clear.
+- **Code comments:** comment before **important or non-obvious logic blocks** (security validation, multi-step/data processing, algorithm decisions, fallbacks, error handling, cleanup, external integrations). Explain **why/context**, not obvious syntax; do not comment every line or repeat comments; when logic changes, **update or remove** comments that no longer match.
 
 ## 4. Modularity and Maintainability
 
-1. **Single Responsibility:** aim for one main responsibility per function/class/module; split only when it genuinely improves clarity.
-2. **Separation of Concerns:** separate UI, business logic, data access, configuration, and external integrations where relevant.
-3. **Low Coupling, High Cohesion:** minimize hidden dependencies and global state; put related code in the appropriate module.
-4. **DRY, with judgment:** reuse existing functions/helpers; extract real duplication, do not create unnecessary abstractions.
-5. **Readability:** prefer descriptive names, simple flow, and structure other developers can follow.
-6. **Clear Contracts:** make inputs, outputs, side effects, and failure modes easy to understand; keep existing APIs stable.
-7. **Testability:** separate core logic from I/O when it helps testing; add or update tests when behavior changes.
-8. **Safe Refactoring:** avoid changes unrelated to the request and do not break behavior that already works.
-9. **Accurate Documentation:** keep comments/headers in sync with the real implementation, not only with old documentation.
-10. **Avoid Overengineering:** do not split every function into its own file without a reason; choose the simplest solution that stays maintainable. Judge modularity by cohesion and change-locality, not by file count: one small cohesive module beats many fragmented ones, and split only when a part is reused, independently testable, isolates I/O or side effects, or hides complexity behind a clear contract.
-11. **Reuse Before Creating:** search for an existing helper, component, utility, constant, or type that already does the job before creating a new one. Create a new abstraction only with a concrete reason (no fit, wrong contract, or real duplication); do not copy an existing logic block into a second place.
-12. **Follow Project Conventions:** when the project has a `codebase-guide` skill, its corroborated conventions (where shared code lives, error handling and logging style, validation style, test style, layering) are the project-specific standard for this section. Follow them instead of importing generic patterns from other stacks. If the guide conflicts with the code you read, the code wins: report the drift (section 7).
-13. **Performance-Aware by Existing Pattern:** avoid introducing a data-access or I/O call inside a loop, an unbounded fetch/read, or repeated expensive work per item/render when the project's established pattern already batches, paginates/limits, caches, or defers that work. Follow the mechanism the project already uses; do not add a new caching, pagination, or batching mechanism without the justification and approval in section 7. Do not apply generic performance advice that contradicts the code in front of you.
+- One main responsibility per function/class/module; split only for clarity, reuse, testability, I/O or side-effect isolation, or a clear contract; prefer cohesion/change-locality over file count; avoid overengineering.
+- Separate UI, business logic, data access, config, and external integrations; minimize hidden dependencies/global state; keep related code together.
+- Reuse existing code: search helpers/components/utilities/constants/types first; extract real duplication without needless abstractions; new abstractions need a concrete reason (no fit, wrong contract, or duplication); never copy a logic block.
+- Descriptive names and simple flow; clear inputs, outputs, side effects, and failure modes; keep APIs stable; separate core logic from I/O when it helps testing; add/update tests on behavior changes; avoid unrelated changes or breaking working behavior; sync comments/headers with implementation, not old docs.
+- Follow `codebase-guide` corroborated conventions (shared code location, error handling/logging, validation, test style, layering) over generic stack patterns; if guide conflicts with code, code wins — report drift (section 7).
+- Avoid data-access/I/O in loops, unbounded fetches/reads, and repeated expensive per-item/render work where existing code batches/paginates/limits/caches/defers; use that mechanism; no new caching/pagination/batching without justification/approval (section 7); no generic performance advice against the code.
 
 ## 5. Mandatory Review Before Finishing
 
-Before reporting the work as done, check the source files you **created or changed**:
+Before reporting done, check the source files you **created or changed**:
 
-- [ ] There is an **explanatory header at the top** of every file that can hold comments; the header describes the actual purpose and responsibility.
-- [ ] Relevant functions/methods have **English** documentation with parameters, output, and side effects as needed.
-- [ ] Nontrivial logic blocks have **English** explanatory comments, without excessive commenting.
-- [ ] Identifier names, error messages, logs, and user-visible application text use **English** according to the rules.
-- [ ] The structure is modular and maintainable without overengineering.
-- [ ] Existing helpers, components, utilities, constants, and types were searched first and reused where they fit; anything newly created has a concrete reason, and no existing logic block was copied into a second place.
-- [ ] Inputs are validated at trust boundaries, and errors are handled and logged in the project's established style (no swallowed errors, no hardcoded secrets or config values that belong in configuration).
-- [ ] No new dependency, configuration mechanism, or performance mechanism (caching, pagination, batching) was introduced without justification and approval; no query/I/O-in-a-loop or unbounded fetch/read was introduced where the project's pattern avoids it.
-- [ ] If a changed file or function grew substantially, it was split along existing boundaries or the report states why it stays cohesive as it is.
-- [ ] Tests for the changed behavior were added or updated, following the nearest existing test style — or the report states why no test was added.
-- [ ] Outdated or incorrect old comments were fixed or removed.
-- [ ] Every done-criterion is mapped to an automated check or a stated `manual-only` reason, and all required automated checks for the changed surface (tests, configured typecheck/lint/build) were run. The full verification gate is in `token-discipline`: blocked checks are reported with their exact command and reason, never downgraded to manual, and never claimed as passed.
-- [ ] Verification limits and unrun checks are reported honestly; no check is claimed as passed without evidence.
+- [ ] Headers/docs/comments follow sections 2–3 (accurate, English, params/output/side effects as needed, no excessive/stale comments).
+- [ ] Identifiers, error messages, logs, and user-visible text use **English**.
+- [ ] Structure follows section 4 (modular, no overengineering, reuse searched, new abstractions justified, no copied logic).
+- [ ] Inputs validated at trust boundaries; errors handled/logged in project style (no swallowed errors, hardcoded secrets, or misplaced config values).
+- [ ] No new dependency/config/performance mechanism (caching, pagination, batching) without justification/approval; no query/I/O-in-a-loop or unbounded fetch/read where the project pattern avoids it.
+- [ ] Substantially grown files/functions split along existing boundaries or report why they stay cohesive.
+- [ ] Tests added/updated in nearest style for changed behavior — or report why none.
+- [ ] Every done-criterion maps to an automated check or stated `manual-only` reason; required automated checks for the changed surface (tests, configured typecheck/lint/build) ran. Per `token-discipline`: blocked checks reported with exact command/reason (never manual-only/claimed passed); limits/unrun checks reported honestly, no unverified pass.
 
-**Do not consider a task done just because the code runs: the required file headers and comments are part of the deliverable.**
+**Code running is not "done": required headers/comments are part of the deliverable.**
 
 ## 6. Workflow Skills and Rule Priority
 
-This project uses eleven workflow skills: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `manual-runbook`, `handoff`, `git-commit-push`, `design-spec`, `ui-workflow`, and `external-research`. Sections 6–10 govern how to use them.
+This project uses twelve workflow skills: `token-discipline`, `project-qa`, `feature-planning`, `feature-workflow`, `bugfix-workflow`, `manual-runbook`, `handoff`, `git-commit-push`, `code-review`, `design-spec`, `ui-workflow`, and `external-research`. Sections 6–10 govern use.
 
-- **Sections 1–5 apply in every workflow** and win over any skill or rule in sections 6–10, unless the user explicitly says otherwise.
-- File headers, function documentation, and comments (sections 2–3) in files that are actually created or changed are part of the deliverable, not scope creep. Do not touch other files just to add headers or comments. When editing a source file, read the top of the file so the header can be checked.
-- The section 5 review must be run by `feature-workflow` and `bugfix-workflow` before reporting done, and its result goes into the final report. `project-qa` is read-only and changes no files. `git-commit-push` does not edit source code: if a file about to be committed violates sections 2–3, report it and ask first; do not edit or commit silently.
-- The modularity principles (section 4) apply to code that is created or changed; do not refactor unrelated code.
-- If a skill is not available in this session, still follow sections 7–10.
-- When a task depends on third-party library facts and Context7 or Exa is available, load `external-research`. Both are optional; repository evidence wins and a missing tool never blocks the task.
+- **Priority:** sections 1–5 apply in every workflow and win over any skill/rule in sections 6–10 unless the user explicitly says otherwise.
+- Headers/docs/comments (sections 2–3) in changed/created files are deliverable, not scope creep; don't touch other files to add them. Read a file's top when editing to check its header.
+- `feature-workflow`/`bugfix-workflow` must run the section 5 review before done, with its result in the final report. `project-qa`/`code-review` are read-only. `git-commit-push` doesn't edit source: if a file to be committed violates sections 2–3, report and ask first, never edit/commit silently.
+- Section 4 applies to created/changed code; no unrelated refactors.
+- Without a skill, still follow sections 7–10.
+- For third-party library facts with Context7/Exa, load `external-research`; optional, repo evidence wins, missing tool never blocks.
 
 ### Choosing a skill
 
 | Task | Skill |
 |---|---|
-| Question about how the project works (no edits) | `project-qa` |
-| Large, cross-module, risky, or unclear feature (thresholds are in the skill) | `feature-planning`, then wait for approval |
-| Small low-risk feature, or implementing an approved plan | `feature-workflow` |
-| Create/update a design spec from APP-MAP and requested style, colors, fonts, or references (documentation only; approve before writing) | `design-spec` |
-| Changing the look: redesign, theme, layout, CSS, UI components (large redesign: `feature-planning` first) | `ui-workflow` |
-| Bug, error, crash, failing test | `bugfix-workflow` |
-| Residual manual-only verification after automated checks (prerequisites, several stages, or multiple roles/machines) | `manual-runbook` |
-| Switching model/session or resuming work | `handoff` (WRITE / READ) |
-| Changelog, commit, push, only when explicitly requested | `git-commit-push` (not shown in the skill list; load by ID) |
+| Project question | `project-qa` |
+| Large/cross-module/risky/unclear feature | `feature-planning` (wait for approval) |
+| Small low-risk feature/approved plan | `feature-workflow` |
+| Create/update design spec | `design-spec` (approve first) |
+| UI redesign/theme/layout/CSS | `ui-workflow` (`feature-planning` first for redesign) |
+| Bug/error/crash/failing test | `bugfix-workflow` |
+| Explicit diff/completed-work review | `code-review` (prefer new model/session) |
+| Residual manual-only verification after automated checks | `manual-runbook` |
+| Switch model/session/resume | `handoff` (WRITE/READ) |
+| Changelog/commit/push, explicitly requested only | `git-commit-push` (load by ID) |
 
-Creating or updating project-knowledge skills (`codebase-guide` and similar) is done with the prompts `TASK_Analyze_Codebase_and_Generate_SKILL_v5_10.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_10.md` from the `tasks/` folder of the skills kit repository (these files are not in this project). They run only on the user's explicit request, in a separate session (never combined with `ui-workflow` or other work). The creation prompt stops at its Phase 3.5 approval gate and writes no skill file before the user approves the proposed inventory. They are not skills.
+Project-knowledge skills (`codebase-guide` etc.) use `TASK_Analyze_Codebase_and_Generate_SKILL_v5_11.md` or `TASK_Update_Existing_Skills_from_Code_Changes_v5_11.md` from the kit repo's `tasks/` folder, not this project. Run only on explicit request in a separate session (never with `ui-workflow` or other work); creation stops at its Phase 3.5 approval gate and writes nothing until user approves inventory. Not skills.
 
 ## 7. Exploration and Execution Efficiency
 
-The full version is in the `token-discipline` skill.
+Full version + verification gate: `token-discipline`.
 
-- Search first (`rg`/grep) before opening files. Read small ranges. Do not re-read unchanged files or repeat searches without new evidence.
-- Never read or print `.env`, credentials, keys, or tokens.
-- If the project has a `codebase-guide` skill, load it once before exploring code for tasks that need project knowledge, then follow its guidance about specialized skills or references. Its corroborated conventions and anti-patterns, performance-sensitive paths, and configured verification commands are the project-specific standard for sections 4–5; apply them instead of generic advice. Do not load it for commits, handoffs, or trivial edits. If its content contradicts the code you read, the code is right: report the drift and suggest running the update-skill workflow.
-- Make the smallest change that solves the problem. No incidental refactors, no new dependencies without approval, no scope expansion without asking.
-- Find test/build/lint commands in the repo (manifest, scripts, Makefile, CI, codebase guide); do not invent commands. Run the narrowest check first and limit output, then follow the verification gate in `token-discipline` before reporting done.
-- No long-running servers or watch mode unless requested, except that `ui-workflow`/QA may start the app or a dev server for a check and must stop it before finishing. No destructive commands, deployments, or production data changes without explicit approval.
+- Search first (`rg`/grep) before opening files; read small ranges; don't re-read unchanged files or repeat searches without evidence. Never read/print `.env`, credentials, keys, tokens.
+- Load `codebase-guide` once before exploring for project-knowledge tasks, then follow its pointers to specialized skills/references; skip for commits, handoffs, trivial edits. Its corroborated conventions/anti-patterns, performance-sensitive paths, and configured verification commands are the sections 4–5 standard; apply them over generic advice. If it conflicts with code, code wins: report drift and suggest update-skill workflow.
+- Make the smallest change: no incidental refactors, new dependency/config/performance mechanism without justification/approval, or scope expansion without asking.
+- Find test/build/lint commands in repo (manifest, scripts, Makefile, CI, codebase guide); never invent them. Run the narrowest check first, limit output, follow `token-discipline`'s verification gate before reporting done.
+- No long-running servers/watchers unless requested; `ui-workflow`/QA may start the app or dev server for a check and must stop it before finishing. No destructive commands/deployments/production data changes without explicit approval.
 
 ## 8. Loop Guard
 
-- At most 3 substantially different fix attempts per problem. Re-running a check after a real change is fine; repeating without a change is not. Fixing a header or comment is not a fix attempt.
+- At most 3 substantially different fix attempts per problem. Re-running a check after a real change is fine; repeating without a change is not. Fixing a header or comment is not a fix attempt. Undoing a failed attempt is not a flip-flop; repeated runs to measure an intermittent failure rate are not unjustified retries.
 - Stop when: 3 attempts fail, the same edit is flip-flopped (A → B → A), the diff grows without progress, or a required decision/permission is missing.
 - When stopping: make no further code changes, do not delete or weaken tests to make them pass, then use the `handoff` skill (WRITE) or report the goal, attempts, hypotheses, and what is needed.
 

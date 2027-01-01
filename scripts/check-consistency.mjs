@@ -1,5 +1,5 @@
-// Purpose: check the consistency of the OpenCode skills kit repository (skill frontmatter, skill lists, versions, task references).
-// Responsibility: read repository files, compare the skill list across documents, and report PASS/WARN/FAIL.
+// Purpose: check the consistency of the OpenCode skills kit repository (skill frontmatter, reference links, skill lists, versions, task references).
+// Responsibility: read repository files, compare the skill list across documents, verify referenced files exist, and report PASS/WARN/FAIL.
 // Side effects: none (read-only). Exit code 1 if any FAIL.
 // Usage: node scripts/check-consistency.mjs  (run from the repository root)
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -31,6 +31,17 @@ for (const id of ids) {
   else pass(`${p}: frontmatter ok (description ${desc.length} chars)`);
 }
 
+// 1b. Relative references/*.md paths mentioned in SKILL.md must resolve.
+for (const id of ids) {
+  const p = `skills/${id}/SKILL.md`;
+  if (!existsSync(join(root, p))) continue;
+  const text = read(p).replace(/\r\n/g, '\n');
+  const refs = [...new Set([...text.matchAll(/references\/[A-Za-z0-9._\/-]+\.md/g)].map((m) => m[0]))].sort();
+  const missing = refs.filter((rel) => !existsSync(join(root, 'skills', id, rel)));
+  if (missing.length) fail(`${p}: missing reference file(s) ${missing.join(', ')}`);
+  else if (refs.length) pass(`${p}: ${refs.length} reference(s) resolve`);
+}
+
 // 2. The skill list must appear in every document that references it.
 const taskFiles = existsSync(join(root, 'tasks')) ? readdirSync(join(root, 'tasks')).filter((f) => f.endsWith('.md')) : [];
 const listDocs = ['templates/AGENTS.project.md', 'README.md', ...taskFiles.map((f) => `tasks/${f}`)];
@@ -43,7 +54,7 @@ for (const doc of listDocs) {
 }
 
 // 3. Skill count wording (warning only, depends on phrasing).
-const en = { 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve' };
+const en = { 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 12: 'twelve' };
 if (en[ids.length]) {
   if (!read('README.md').includes(`${en[ids.length]} reusable skills`)) warn(`README.md: expected "${en[ids.length]} reusable skills"`);
   else pass('README.md: skill count wording matches');
@@ -73,6 +84,9 @@ const releaseFolders = [...read('README.md').matchAll(/opencode-skills-full-v(\d
 if (releaseFolders.length === 0) warn('README.md: no opencode-skills-full-v<version> reference found');
 else if (releaseFolders.some((v) => v !== version)) fail(`README.md: release folder version ${[...new Set(releaseFolders)].join(', ')} differs from VERSION ${version}`);
 else pass(`README.md: release folder version matches VERSION ${version}`);
+const kitLine = (read('templates/AGENTS.project.md').match(/^Kit version:\s*([\d.]+)\s*$/m) || [])[1];
+if (kitLine !== version) fail(`templates/AGENTS.project.md Kit version "${kitLine}" differs from VERSION "${version}"`);
+else pass(`templates/AGENTS.project.md Kit version matches VERSION ${version}`);
 
 // 6. UI documents required in the project template.
 const uiFiles = ['RULES.md', 'CREATE-DESIGN-SPEC.md', 'QA.md', 'APP-MAP.template.md', 'tools/contrast-check.mjs'];
