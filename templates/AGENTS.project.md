@@ -1,6 +1,6 @@
 # Project Coding Guidelines
 
-Kit version: 3.25
+Kit version: 3.26
 
 These instructions apply to coding agents that create, modify, or refactor code in this project, including OpenCode and Claude Code. Follow the project's existing architecture and conventions. The actual code is the primary source of truth.
 

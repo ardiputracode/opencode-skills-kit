@@ -48,17 +48,29 @@ For PUSH ONLY, inspect the current branch, upstream, and outgoing commits first.
 
 For CHANGELOG ONLY, update the changelog because it is the requested task. For COMMIT ONLY and COMMIT AND PUSH, update it only when the user explicitly requested the changelog update or documented repository policy requires an entry for this type of change. The mere existence of a changelog, or a customary but optional practice, is not authorization to edit it. If an optional changelog update seems appropriate, ask first; if the user does not authorize it, proceed without changing the changelog and report that choice. Do not create a changelog solely to make an otherwise routine commit unless the user or documented project policy requires one.
 
-When authorized, follow `references/changelog-and-commit-format.md` for changelog selection, headings, and entry style. Keep these limits:
+When authorized and actually editing the changelog, read `references/changelog-format.md` for changelog selection, headings, and entry style. Keep these limits:
 
 - Write entries in English unless the user explicitly asks for Indonesian (even when existing entries use another language).
-- Create a changelog only when the user explicitly requested one or documented project policy requires it; if policy requires an entry but no changelog exists, stop and ask rather than inventing a convention.
+- Create a changelog only when the user explicitly requested one or documented project policy requires it; if policy requires an entry but no changelog exists, stop and ask how the repository expects changelog entries to be recorded rather than inventing a convention.
 - Use only changes present in the actual diff; never invent features, fixes, dates, or versions. Do not bump versions or create release headings/tags unless requested or required by a documented project convention.
 
 ## 5. Commit
 
 Only for COMMIT ONLY and COMMIT AND PUSH:
 
-Follow `references/changelog-and-commit-format.md` for commit message style, subject/body structure, and bullet grouping. Write the message in English unless the user explicitly asks for Indonesian, use a `type(scope): summary` subject of 72 characters or fewer, and include a body unless the change is trivial. Derive every bullet from the staged diff, not from conversation memory.
+Commit message:
+
+1. Review `git log --oneline -5` to learn the repository's `type(scope)` and wording style. Do not copy a terse history: the body requirement below applies regardless.
+2. Write the commit message in English unless the user explicitly asks for Indonesian. Prefer Conventional Commits when no clear local convention exists.
+3. **Subject:** `type(scope): summary`, imperative mood, 72 characters or fewer. It must name the main change, not just the area. Types include `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, and `chore`.
+4. **Body (required unless the change is trivial, such as a typo or a one-line fix):**
+   - a blank line after the subject, then one or two sentences on what changed and why;
+   - then bullets grouped under `Added:`, `Fixed:`, and `Improved:` (omit empty groups), one bullet per meaningful change, naming the area or file and its effect;
+   - wrap lines at about 72 columns.
+
+   Derive every bullet from the staged diff (`git diff --cached --stat` plus the content), not from memory of the conversation. Do not pad with formatting-only noise or claim anything the diff does not show. A large commit can have 10 or more bullets; a small one may have 2–3.
+
+Commit procedure:
 
 1. Stage specific reviewed paths using `git add <path> ...`; never `git add .` or `git add -A`. Re-check `git status --short` and the staged diff before committing.
 2. Commit with the full message. Write it to a temporary file outside the working tree (for example in the system temp directory) using the write tool, not a shell redirect or here-string. Run `git commit -F <file>`, then delete the file. Do not pass a multi-line body through a single `-m`. Never stage the temporary file.
@@ -78,7 +90,14 @@ Only for COMMIT AND PUSH or PUSH ONLY:
 
 ## 7. Report accurately
 
-Use `references/report-format.md`. Report only actions that actually completed: mode, changes, changelog, commit (short hash and full message, or “not created”), push (remote/branch and result, or “not pushed” with the reason), and any remaining blockers.
+Report only actions that actually completed:
+
+- **Mode:** changelog only / commit only / push only / commit and push.
+- **Changes:** summary grouped as Added / Fixed / Improved, at the same level of detail as the commit body.
+- **Changelog:** file and the entry text added/updated, or why none was changed.
+- **Commit:** short hash and the full message (subject and body) in a code block, or “not created”.
+- **Push:** remote/branch and result, or “not pushed” with the reason.
+- **Remaining:** hook failures, rejected pushes, unresolved branch/remote decisions, or other blockers.
 
 ## Never
 

@@ -1,4 +1,4 @@
-# OpenCode Skills — Full Set (v3.25)
+# OpenCode Skills — Full Set (v3.26)
 
 [![Consistency](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml/badge.svg)](https://github.com/ardiputracode/opencode-skills-kit/actions/workflows/consistency.yml)
 
@@ -35,7 +35,7 @@ Release history: [CHANGELOG.md](./CHANGELOG.md).
 
 Requirements: OpenCode V1 or V2. The skills have no runtime dependencies. The optional maintenance and QA scripts (`scripts/check-consistency.mjs`, `project-template/docs/ui/tools/contrast-check.mjs`, and `tests/`) need Node.js 18 or newer (`scripts/`, `tests/`, and `evals/` are repo only; they are not in the extracted ZIP).
 
-Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.25` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
+Extract the ZIP first. Run the commands below from the extracted `opencode-skills-full-v3.26` directory. Prefer Git? Clone `https://github.com/ardiputracode/opencode-skills-kit.git` and run the same commands from the cloned folder.
 
 ### Install script — Windows PowerShell (install.ps1, recommended)
 
@@ -350,7 +350,7 @@ AGENTS.md                      maintenance rules for this repo
 install.ps1                    Windows installer (preview; -Apply to write)
 README.md  CHANGELOG.md  VERSION  LICENSE
 skills/<id>/SKILL.md           the 12 workflow skills
-skills/<id>/references/        on-demand detail for some skills
+skills/<id>/references/        conditional detail read only when a SKILL.md says to
 tasks/                         Create/Update prompts for codebase-guide
 templates/AGENTS.project.md    AGENTS.md to copy into projects
 project-template/docs/ui/      UI docs to copy into projects

@@ -56,9 +56,7 @@ Present in chat, before writing any file:
 
 ## 5. Check and report
 
-Read `references/verification.md` before running contrast checks or writing the report.
-
-- Run `node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md` only for project-defined pairs when the project already uses token names/selectors the tool understands. Never rename project tokens to satisfy it.
-- Check expected tokens/pairs in every defined theme mode. Report unsupported custom pairs/selectors and missing tooling `Not Verified` with the reason; zero exit with missing/unparsable-token warnings is not complete verification.
-- Record actual results in the spec's verification section. On failure, report pairs and propose a correction; obtain revised approval rather than weakening checks. Contrast checks never verify rendered UI, font loading, keyboard behavior, theme persistence, or responsive layouts — leave those `Not Verified` until tested and do not advance APP-MAP statuses.
+- Run `node docs/ui/tools/contrast-check.mjs docs/ui/DESIGN-SPEC.md` only as evidence for project-defined pairs when the project already uses token names/selectors the tool understands; it can read CSS blocks in Markdown without creating a CSS file. Never rename project tokens solely to satisfy the tool.
+- Check expected tokens/pairs in every defined theme mode. The bundled tool supports one or both `[data-theme]` blocks, exits non-zero on FAIL, and reports `Not Verified` when it finds no supported block or zero recognized pairs. Report unsupported custom pairs/selectors and missing tooling `Not Verified` with the reason; zero exit with missing/unparsable-token warnings is not complete verification.
+- Record actual results in the spec's verification section. On failure, report pairs and propose a correction; obtain revised approval for design changes rather than weakening checks. Contrast checks never verify rendered UI, font loading, keyboard behavior, theme persistence, or responsive layouts — leave those `Not Verified` until implementation is actually tested; do not advance APP-MAP statuses.
 - Report the written path (or pending approval/blocker), approval outcome, compatibility/migration notes, checks run, and remaining limits. Stop; do not start UI implementation.
